@@ -1,20 +1,20 @@
 /* ==========================================================================
-   Hero: Concept 1 — Card Peek & Expand Transition
-   Pure craftsmanship: the first project card peeks up in the hero and
-   expands into full screen to seamlessly dock into the #work gallery.
+   Hero: Minimal, Spacious & Aesthetic with Interactive Kinetic Typography
+   Strictly minimal: luxurious whitespace, calibrated typography, zero clutter.
    ========================================================================== */
 
 :root {
-  --hero-inset: clamp(10px, 1.4vw, 18px);
-  --hero-radius: clamp(16px, 2vw, 26px);
+  --hero-inset: clamp(12px, 1.6vw, 22px);
+  --hero-radius: clamp(18px, 2.2vw, 28px);
   --hero-paper: #FAF7F2;
-  --hero-border: rgba(22, 21, 19, 0.08);
+  --hero-border: rgba(22, 21, 19, 0.07);
   --hero-ink: #161513;
-  --hero-ink-muted: #666056;
+  --hero-ink-muted: #6B655B;
+  --hero-ink-faint: #9C958A;
   --hero-accent: #B66A4B;
 }
 
-/* Natural height hero with smooth sticky handover */
+/* Full-viewport framed sanctuary with generous negative space */
 .hero,
 .motion .hero {
   position: relative;
@@ -49,7 +49,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Hero Canvas Layout
+   Hero Canvas & Luxurious Spacing
    -------------------------------------------------------------------------- */
 .hero__canvas {
   display: flex;
@@ -57,200 +57,167 @@
   justify-content: space-between;
   min-height: calc(100vh - var(--hero-inset) * 2);
   min-height: calc(100svh - var(--hero-inset) * 2);
-  padding: clamp(32px, 5vw, 60px) clamp(28px, 5vw, 64px) 0;
+  padding: clamp(48px, 8vh, 96px) clamp(36px, 7vw, 110px);
   box-sizing: border-box;
-  gap: clamp(24px, 4vh, 48px);
 }
 
-/* Header Area: Name, Role, Bio */
-.hero__header {
+/* --------------------------------------------------------------------------
+   Hero Body: Centered & Unhurried
+   -------------------------------------------------------------------------- */
+.hero__body {
+  margin: auto 0;
+  max-width: 48rem;
   display: flex;
   flex-direction: column;
-  gap: clamp(14px, 2vh, 22px);
-  max-width: 58rem;
-  will-change: transform, opacity;
+  gap: clamp(20px, 3vh, 32px);
 }
 
-.hero__title-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: clamp(18px, 3vw, 36px);
-  row-gap: 6px;
-}
-
-.hero__name {
-  margin: 0;
-  font-family: var(--display, "PP Fragment", serif);
-  font-weight: 400;
-  font-size: clamp(4rem, 10vw, 8rem);
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  color: var(--hero-ink);
-  text-transform: uppercase;
-}
-
-.hero__role {
+.hero__eyebrow {
   margin: 0;
   font-family: var(--text, "DM Sans", sans-serif);
-  font-size: clamp(0.9rem, 1.3vw, 1.15rem);
+  font-size: clamp(0.85rem, 1.2vw, 1.05rem);
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--hero-accent);
 }
 
-.hero__bio {
+/* Interactive Magnetic Title */
+.hero__title {
+  margin: 0;
+  font-family: var(--display, "PP Fragment", serif);
+  font-weight: 400;
+  font-size: clamp(5.5rem, 14vw, 11.5rem);
+  line-height: 0.85;
+  letter-spacing: -0.045em;
+  color: var(--hero-ink);
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.hero__char {
+  display: inline-block;
+  will-change: transform;
+  transform-origin: 50% 80%;
+  transition: color 0.25s ease;
+  cursor: default;
+}
+
+.hero__char:hover {
+  color: var(--hero-accent);
+}
+
+.hero__statement {
   margin: 0;
   font-family: var(--text, "DM Sans", sans-serif);
-  font-size: clamp(1.1rem, 1.7vw, 1.45rem);
-  line-height: 1.45;
+  font-size: clamp(1.2rem, 1.9vw, 1.65rem);
+  line-height: 1.5;
   letter-spacing: -0.015em;
   color: var(--hero-ink);
-  max-width: 44rem;
+  max-width: 38rem;
   text-wrap: pretty;
 }
 
 /* --------------------------------------------------------------------------
-   Concept 1: Featured Project Peek Card
+   Quiet, Minimal Bottom Bar
    -------------------------------------------------------------------------- */
-.hero__peek-wrap {
-  position: relative;
-  width: 100%;
-  max-width: min(860px, 100%);
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  will-change: transform;
-}
-
-.hero__peek-label {
+.hero__foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 4px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hero-border);
   font-family: var(--text, "DM Sans", sans-serif);
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--hero-accent);
+  font-size: 0.92rem;
 }
 
-.hero__peek-cue {
+.hero__scroll-cue {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
+  font-weight: 500;
   color: var(--hero-ink);
   text-decoration: none;
-  font-weight: 500;
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
-.hero__peek-cue:hover {
+.hero__scroll-cue:hover {
   color: var(--hero-accent);
   transform: translateY(2px);
 }
 
-.hero__peek-card {
-  position: relative;
-  border-radius: 18px 18px 0 0;
-  background: #24221F;
-  color: #F3EFE7;
-  padding: clamp(14px, 2vw, 20px) clamp(16px, 2.5vw, 24px) 0;
-  box-shadow: 0 -2px 10px rgba(36, 34, 31, 0.04), 0 30px 60px -15px rgba(45, 35, 25, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 0;
-  transform-origin: 50% 100%;
-  cursor: pointer;
-  transition: box-shadow 0.3s ease;
+.hero__scroll-arrow {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.hero__peek-card:hover {
-  box-shadow: 0 -4px 18px rgba(36, 34, 31, 0.08), 0 40px 80px -20px rgba(45, 35, 25, 0.35);
+.hero__scroll-cue:hover .hero__scroll-arrow {
+  transform: translateY(3px);
 }
 
-.hero__peek-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-
-.hero__peek-name {
-  font-family: var(--display, "PP Fragment", serif);
-  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  color: #F3EFE7;
-}
-
-.hero__peek-kind {
-  font-family: var(--text, "DM Sans", sans-serif);
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(243, 239, 231, 0.65);
-}
-
-.hero__peek-screen {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  border-radius: 12px 12px 0 0;
-  overflow: hidden;
-  background: #181715;
-}
-
-.hero__peek-screen img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 0%;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.hero__peek-card:hover .hero__peek-screen img {
-  transform: scale(1.02);
-}
-
-.hero__peek-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
+/* Minimal Interactive Status Pill */
+.hero__status-pill {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  background: rgba(22, 21, 19, 0.2);
-  opacity: 0;
-  backdrop-filter: blur(2px);
-  transition: opacity 0.3s ease;
-}
-
-.hero__peek-card:hover .hero__peek-overlay {
-  opacity: 1;
-}
-
-.hero__peek-pill {
-  padding: 8px 16px;
+  gap: 8px;
+  color: var(--hero-ink-muted);
+  font-size: 0.86rem;
+  background: transparent;
+  padding: 6px 12px;
   border-radius: 20px;
-  background: #FAF7F2;
-  color: #161513;
-  font-family: var(--text, "DM Sans", sans-serif);
-  font-size: 0.85rem;
-  font-weight: 500;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+  cursor: default;
 }
 
-@media (max-width: 640px) {
+.hero__status-pill:hover {
+  background: #FFFFFF;
+  border-color: var(--hero-border);
+  color: var(--hero-ink);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.hero__status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2E7D32;
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
+  display: inline-block;
+}
+
+.hero__status-extra {
+  color: var(--hero-ink-faint);
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: opacity 0.25s ease, max-width 0.35s ease;
+}
+
+.hero__status-pill:hover .hero__status-extra {
+  opacity: 1;
+  max-width: 140px;
+  margin-left: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Ergonomics
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
   .hero__canvas {
-    padding: 24px 18px 0;
+    padding: clamp(36px, 6vh, 60px) clamp(24px, 5vw, 40px);
   }
   .hero__title {
-    font-size: clamp(3.2rem, 15vw, 5rem);
+    font-size: clamp(4.5rem, 18vw, 7rem);
   }
-  .hero__peek-card {
-    border-radius: 14px 14px 0 0;
+  .hero__statement {
+    font-size: 1.15rem;
+  }
+  .hero__foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
   }
 }

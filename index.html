@@ -73,43 +73,32 @@
   </header>
 
   <main id="top">
-    <!-- Concept 1: Card Peek & Expand Hero -->
+    <!-- Minimal, Spacious & Aesthetic Hero with Interactive Kinetic Typography -->
     <section class="hero" aria-label="Introduction" data-hero>
       <div class="hero__canvas">
         
-        <header class="hero__header" data-hero-head>
-          <div class="hero__title-row">
-            <h1 class="hero__name">Max</h1>
-            <p class="hero__role">Product Engineer &amp; Designer</p>
-          </div>
-          <p class="hero__bio">
+        <div class="hero__body">
+          <p class="hero__eyebrow">Product Engineer &amp; Designer</p>
+          <h1 class="hero__title" aria-label="Max">
+            <span class="hero__char" data-char>M</span><span class="hero__char" data-char>a</span><span class="hero__char" data-char>x</span>
+          </h1>
+          <p class="hero__statement">
             Designing and engineering digital products with relentless focus on interface feel, systems architecture, and tactile simplicity.
           </p>
-        </header>
-
-        <!-- The Peeking First Project Card (SpatialLite) -->
-        <div class="hero__peek-wrap" data-hero-peek>
-          <div class="hero__peek-label">
-            <span>Featured Case Study [01 / 04]</span>
-            <a class="hero__peek-cue" href="#work" data-scroll-cue>
-              <span>Explore Gallery</span>
-              <span aria-hidden="true">↓</span>
-            </a>
-          </div>
-
-          <a class="hero__peek-card" href="#work" data-hero-card aria-label="SpatialLite: explore the case study in the work gallery">
-            <div class="hero__peek-head">
-              <span class="hero__peek-name">SpatialLite</span>
-              <span class="hero__peek-kind">Product Design · PropTech</span>
-            </div>
-            <div class="hero__peek-screen card3--spatiallite">
-              <img src="assets/projects/spatiallite-thumb.webp" alt="SpatialLite PropTech platform mockup on laptop and mobile" width="1672" height="941" decoding="async">
-              <div class="hero__peek-overlay" aria-hidden="true">
-                <span class="hero__peek-pill">Enter Project Gallery ↓</span>
-              </div>
-            </div>
-          </a>
         </div>
+
+        <footer class="hero__foot">
+          <a class="hero__scroll-cue" href="#work" data-scroll-cue>
+            <span>Selected Work</span>
+            <span class="hero__scroll-arrow" aria-hidden="true">↓</span>
+          </a>
+          
+          <div class="hero__status-pill" data-status-pill title="Current status">
+            <span class="hero__status-dot" aria-hidden="true"></span>
+            <span>Available for select work</span>
+            <span class="hero__status-extra" data-clock>· Bengaluru, IN</span>
+          </div>
+        </footer>
 
       </div>
     </section>
