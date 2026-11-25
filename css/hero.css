@@ -13,11 +13,11 @@
   --hero-accent: #B66A4B;
 }
 
-/* Natural height hero, no scroll jacking */
+/* Natural height hero with sticky handover depth */
 .hero,
 .motion .hero {
   position: relative;
-  z-index: 2;
+  z-index: 1;
   min-height: calc(100vh - var(--hero-inset) * 2);
   min-height: calc(100svh - var(--hero-inset) * 2);
   margin: var(--hero-inset);
@@ -35,13 +35,15 @@
   overflow: visible !important;
 }
 
-/* Reset negative margins from old 3D laptop handover */
+/* Work section slides cleanly on top of the hero during scroll trigger */
+.work,
 .motion .work,
 .motion.work-live .work,
 .motion.work-row .work {
   margin-top: 0 !important;
   position: relative;
-  z-index: 1;
+  z-index: 3;
+  background: var(--bg, #F3EFE7);
 }
 
 /* --------------------------------------------------------------------------
@@ -56,6 +58,8 @@
   padding: clamp(36px, 6vw, 84px);
   box-sizing: border-box;
   gap: 48px;
+  transform-origin: 50% 30%;
+  will-change: transform, opacity;
 }
 
 /* Upper Body: Name & Role */

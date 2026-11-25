@@ -1,158 +1,99 @@
 /**
  * hero-craft.js
- * Tactile micro-interactions and live status clock for Max's portfolio hero.
- * Pure vanilla JS, 60fps spring physics simulation, zero external dependencies.
+ * Tactile micro-interactions, smooth scroll trigger handover to #work.
+ * Pure vanilla JS, 60/120fps GPU acceleration, zero dependencies.
  */
 (() => {
-  // 1. Live Local Time Clock (Bengaluru, IN / UTC +5:30)
-  function initClock() {
-    const timeEl = document.querySelector('[data-live-time]');
-    if (!timeEl) return;
+  // 1. Smooth Scroll Trigger Handover between Hero and Work section
+  function initHeroScrollTrigger() {
+    const hero = document.querySelector('[data-hero]');
+    const canvas = document.querySelector('.hero__canvas');
+    const workSection = document.querySelector('[data-work]');
+    const scrollCue = document.querySelector('.hero__scroll-cue');
 
-    function update() {
-      const now = new Date();
-      // Formatter for Asia/Kolkata timezone
-      const timeStr = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Asia/Kolkata',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false
-      }).format(now);
-      timeEl.textContent = `${timeStr} IST`;
+    if (!hero || !canvas || !workSection) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Smooth click glide from Hero to Work
+    if (scrollCue) {
+      scrollCue.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetTop = workSection.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({
+          top: targetTop,
+          behavior: reduceMotion ? 'auto' : 'smooth'
+        });
+      });
     }
 
-    update();
-    setInterval(update, 1000);
+    if (reduceMotion) return;
+
+    let ticking = false;
+
+    function updateParallax() {
+      const scrollY = window.scrollY;
+      const heroHeight = hero.offsetHeight;
+
+      if (scrollY <= heroHeight + 50) {
+        const progress = Math.min(1, Math.max(0, scrollY / heroHeight));
+        // Receding card physics: subtle scale down and soft opacity fade
+        const scale = 1 - progress * 0.045;
+        const opacity = 1 - progress * 0.6;
+        const translateY = progress * 48; // soft parallax resistance
+
+        canvas.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+        canvas.style.opacity = opacity.toFixed(3);
+      } else {
+        canvas.style.opacity = '0';
+      }
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(updateParallax);
+        ticking = true;
+      }
+    }, { passive: true });
+
+    updateParallax();
   }
 
-  // 2. Interactive Spring Physics Specimen
-  // Simulates an authentic damped harmonic oscillator (Hooke's Law: F = -k*x - c*v)
-  function initSpringSpecimen() {
-    const track = document.querySelector('[data-spring-track]');
-    const knob = document.querySelector('[data-spring-knob]');
-    const telemetry = document.querySelector('[data-spring-val]');
-    if (!track || !knob) return;
+  // 2. Subtle Magnetic Pointer Interaction on Action Links
+  function initMagneticLinks() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(pointer: coarse)').matches) return; // ignore touch screens
 
-    let targetX = 0; // 0 (left) or 1 (right)
-    let currentX = 0;
-    let velocity = 0;
-    let isDragging = false;
-    let animId = null;
+    const magnets = document.querySelectorAll('.hero__scroll-cue');
+    magnets.forEach((el) => {
+      let isHovered = false;
 
-    // Physics parameters: critically damped spring feel
-    const k = 160;  // stiffness
-    const c = 22;   // damping
+      el.addEventListener('pointerenter', () => { isHovered = true; });
+      el.addEventListener('pointerleave', () => {
+        isHovered = false;
+        el.style.transform = '';
+      });
 
-    function getTrackWidth() {
-      return track.clientWidth - knob.clientWidth;
-    }
-
-    function render(pos) {
-      const maxW = getTrackWidth();
-      const px = pos * maxW;
-      knob.style.transform = `translate3d(${px.toFixed(2)}px, 0, 0)`;
-      if (telemetry) {
-        telemetry.textContent = pos < 0.5 ? 'State: Idle' : 'State: Engaged';
-      }
-    }
-
-    let lastTime = performance.now();
-
-    function step(now) {
-      const dt = Math.min((now - lastTime) / 1000, 0.032);
-      lastTime = now;
-
-      if (!isDragging) {
-        const force = -k * (currentX - targetX);
-        const dampingForce = -c * velocity;
-        const accel = force + dampingForce;
-
-        velocity += accel * dt;
-        currentX += velocity * dt;
-
-        // Stop simulation when settled
-        if (Math.abs(velocity) < 0.0005 && Math.abs(currentX - targetX) < 0.0005) {
-          currentX = targetX;
-          velocity = 0;
-          render(currentX);
-          animId = null;
-          return;
-        }
-      }
-
-      render(currentX);
-      animId = requestAnimationFrame(step);
-    }
-
-    function wakeSpring() {
-      if (!animId) {
-        lastTime = performance.now();
-        animId = requestAnimationFrame(step);
-      }
-    }
-
-    // Click track to toggle
-    track.addEventListener('click', (e) => {
-      if (isDragging) return;
-      targetX = targetX === 0 ? 1 : 0;
-      wakeSpring();
-    });
-
-    // Pointer Drag
-    knob.addEventListener('pointerdown', (e) => {
-      isDragging = true;
-      knob.setPointerCapture(e.pointerId);
-      const startX = e.clientX;
-      const startPos = currentX;
-      const maxW = getTrackWidth() || 1;
-
-      function onPointerMove(moveEvent) {
-        if (!isDragging) return;
-        const delta = (moveEvent.clientX - startX) / maxW;
-        currentX = Math.max(0, Math.min(1, startPos + delta));
-        render(currentX);
-      }
-
-      function onPointerUp(upEvent) {
-        isDragging = false;
-        knob.releasePointerCapture(upEvent.pointerId);
-        window.removeEventListener('pointermove', onPointerMove);
-        window.removeEventListener('pointerup', onPointerUp);
-        // Snap to nearest side
-        targetX = currentX > 0.5 ? 1 : 0;
-        wakeSpring();
-      }
-
-      window.addEventListener('pointermove', onPointerMove);
-      window.addEventListener('pointerup', onPointerUp);
-    });
-
-    render(0);
-  }
-
-  // 3. Tactile Card Selection Specimen
-  function initSpecimenTabs() {
-    const cards = document.querySelectorAll('[data-specimen-card]');
-    if (!cards.length) return;
-
-    cards.forEach((card) => {
-      card.addEventListener('click', () => {
-        cards.forEach(c => c.classList.remove('is-active'));
-        card.classList.add('is-active');
+      el.addEventListener('pointermove', (e) => {
+        if (!isHovered) return;
+        const rect = el.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        const deltaX = (e.clientX - centerX) * 0.25;
+        const deltaY = (e.clientY - centerY) * 0.25;
+        el.style.transform = `translate3d(${deltaX.toFixed(2)}px, ${deltaY.toFixed(2)}px, 0)`;
       });
     });
   }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
-      initClock();
-      initSpringSpecimen();
-      initSpecimenTabs();
+      initHeroScrollTrigger();
+      initMagneticLinks();
     });
   } else {
-    initClock();
-    initSpringSpecimen();
-    initSpecimenTabs();
+    initHeroScrollTrigger();
+    initMagneticLinks();
   }
 })();
