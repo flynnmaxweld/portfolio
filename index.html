@@ -73,25 +73,43 @@
   </header>
 
   <main id="top">
-    <!-- Minimal, Clean & Effective Editorial Hero -->
+    <!-- Concept 1: Card Peek & Expand Hero -->
     <section class="hero" aria-label="Introduction" data-hero>
       <div class="hero__canvas">
         
-        <div class="hero__body">
-          <h1 class="hero__name">Max</h1>
-          <p class="hero__role">Product Engineer &amp; Designer</p>
+        <header class="hero__header" data-hero-head>
+          <div class="hero__title-row">
+            <h1 class="hero__name">Max</h1>
+            <p class="hero__role">Product Engineer &amp; Designer</p>
+          </div>
           <p class="hero__bio">
-            I design and build software with a focus on interface feel, simplicity, and craft. Currently exploring interaction mechanics and modern web tools.
+            Designing and engineering digital products with relentless focus on interface feel, systems architecture, and tactile simplicity.
           </p>
-        </div>
+        </header>
 
-        <footer class="hero__foot">
-          <a class="hero__scroll-cue" href="#work">
-            <span>Selected Work</span>
-            <span aria-hidden="true">↓</span>
+        <!-- The Peeking First Project Card (SpatialLite) -->
+        <div class="hero__peek-wrap" data-hero-peek>
+          <div class="hero__peek-label">
+            <span>Featured Case Study [01 / 04]</span>
+            <a class="hero__peek-cue" href="#work" data-scroll-cue>
+              <span>Explore Gallery</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <a class="hero__peek-card" href="#work" data-hero-card aria-label="SpatialLite: explore the case study in the work gallery">
+            <div class="hero__peek-head">
+              <span class="hero__peek-name">SpatialLite</span>
+              <span class="hero__peek-kind">Product Design · PropTech</span>
+            </div>
+            <div class="hero__peek-screen card3--spatiallite">
+              <img src="assets/projects/spatiallite-thumb.webp" alt="SpatialLite PropTech platform mockup on laptop and mobile" width="1672" height="941" decoding="async">
+              <div class="hero__peek-overlay" aria-hidden="true">
+                <span class="hero__peek-pill">Enter Project Gallery ↓</span>
+              </div>
+            </div>
           </a>
-          <span class="hero__meta">Bengaluru, India</span>
-        </footer>
+        </div>
 
       </div>
     </section>

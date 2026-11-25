@@ -1,23 +1,24 @@
 /**
  * hero-craft.js
- * Tactile micro-interactions, smooth scroll trigger handover to #work.
- * Pure vanilla JS, 60/120fps GPU acceleration, zero dependencies.
+ * Concept 1: Card Peek & Expand Transition.
+ * GPU-accelerated scroll trigger linking hero card into the #work gallery.
  */
 (() => {
-  // 1. Smooth Scroll Trigger Handover between Hero and Work section
-  function initHeroScrollTrigger() {
+  function initCardPeekTransition() {
     const hero = document.querySelector('[data-hero]');
-    const canvas = document.querySelector('.hero__canvas');
+    const head = document.querySelector('[data-hero-head]');
+    const cardWrap = document.querySelector('[data-hero-peek]');
+    const card = document.querySelector('[data-hero-card]');
     const workSection = document.querySelector('[data-work]');
-    const scrollCue = document.querySelector('.hero__scroll-cue');
+    const cues = document.querySelectorAll('[data-scroll-cue], [data-hero-card]');
 
-    if (!hero || !canvas || !workSection) return;
+    if (!hero || !workSection) return;
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Smooth click glide from Hero to Work
-    if (scrollCue) {
-      scrollCue.addEventListener('click', (e) => {
+    // Smooth click glide from Hero card into Work gallery
+    cues.forEach((el) => {
+      el.addEventListener('click', (e) => {
         e.preventDefault();
         const targetTop = workSection.getBoundingClientRect().top + window.scrollY;
         window.scrollTo({
@@ -25,75 +26,52 @@
           behavior: reduceMotion ? 'auto' : 'smooth'
         });
       });
-    }
+    });
 
     if (reduceMotion) return;
 
     let ticking = false;
 
-    function updateParallax() {
+    function updateCardExpansion() {
       const scrollY = window.scrollY;
-      const heroHeight = hero.offsetHeight;
+      const heroHeight = hero.offsetHeight || window.innerHeight;
+      const handoverDist = Math.max(300, heroHeight * 0.75);
 
       if (scrollY <= heroHeight + 50) {
-        const progress = Math.min(1, Math.max(0, scrollY / heroHeight));
-        // Receding card physics: subtle scale down and soft opacity fade
-        const scale = 1 - progress * 0.045;
-        const opacity = 1 - progress * 0.6;
-        const translateY = progress * 48; // soft parallax resistance
+        const p = Math.min(1, Math.max(0, scrollY / handoverDist));
 
-        canvas.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
-        canvas.style.opacity = opacity.toFixed(3);
-      } else {
-        canvas.style.opacity = '0';
+        // Header slides up and gracefully dissolves
+        if (head) {
+          const headY = -p * 80;
+          const headOpacity = Math.max(0, 1 - p * 1.4);
+          head.style.transform = `translate3d(0, ${headY.toFixed(2)}px, 0)`;
+          head.style.opacity = headOpacity.toFixed(3);
+        }
+
+        // Card lifts upward and expands into center stage
+        if (card) {
+          const cardY = -p * 110;
+          const cardScale = 1 + p * 0.06;
+          card.style.transform = `translate3d(0, ${cardY.toFixed(2)}px, 0) scale(${cardScale.toFixed(4)})`;
+        }
       }
+
       ticking = false;
     }
 
     window.addEventListener('scroll', () => {
       if (!ticking) {
-        requestAnimationFrame(updateParallax);
+        requestAnimationFrame(updateCardExpansion);
         ticking = true;
       }
     }, { passive: true });
 
-    updateParallax();
-  }
-
-  // 2. Subtle Magnetic Pointer Interaction on Action Links
-  function initMagneticLinks() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (window.matchMedia('(pointer: coarse)').matches) return; // ignore touch screens
-
-    const magnets = document.querySelectorAll('.hero__scroll-cue');
-    magnets.forEach((el) => {
-      let isHovered = false;
-
-      el.addEventListener('pointerenter', () => { isHovered = true; });
-      el.addEventListener('pointerleave', () => {
-        isHovered = false;
-        el.style.transform = '';
-      });
-
-      el.addEventListener('pointermove', (e) => {
-        if (!isHovered) return;
-        const rect = el.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-        const deltaX = (e.clientX - centerX) * 0.25;
-        const deltaY = (e.clientY - centerY) * 0.25;
-        el.style.transform = `translate3d(${deltaX.toFixed(2)}px, ${deltaY.toFixed(2)}px, 0)`;
-      });
-    });
+    updateCardExpansion();
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-      initHeroScrollTrigger();
-      initMagneticLinks();
-    });
+    document.addEventListener('DOMContentLoaded', initCardPeekTransition);
   } else {
-    initHeroScrollTrigger();
-    initMagneticLinks();
+    initCardPeekTransition();
   }
 })();
