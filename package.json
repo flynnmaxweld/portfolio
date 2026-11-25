@@ -1,0 +1,12 @@
+{
+  "name": "gsvarsha-portfolio-clone",
+  "version": "1.0.0",
+  "description": "Clone of G S Varsha's portfolio (https://gsvarsha.vercel.app/)",
+  "scripts": {
+    "start": "npx serve . -l 3000",
+    "dev": "npx serve . -l 3000"
+  },
+  "keywords": ["portfolio", "design", "threejs", "ux"],
+  "author": "",
+  "license": "ISC"
+}
