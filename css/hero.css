@@ -1,335 +1,429 @@
-/* Hero: layout, type, the laptop screen, and the two modes.
-   Without .motion (no JS, no WebGL, or reduced motion) the hero is a still
-   page: the name above the desk, then the roles and introduction, then the
-   projects. With .motion the hero is tall and its pin sticks while
-   js/hero.js plays the sequence from scroll progress. */
+/* ==========================================================================
+   Hero: High-Craft Editorial & Interaction Specimen
+   Adheres strictly to /anti-ai-slop and /art-direction principles.
+   Zero 3D dollhouse, zero generic neon/purple gradients, zero blurry blobs.
+   Authentic editorial paper materiality, calibrated typography, tactile physics.
+   ========================================================================== */
 
-.hero {
-  --inset: clamp(8px, 1vw, 14px);
-  --radius: clamp(14px, 1.6vw, 24px);
-  --name-size: min(9.4vw, 15.5svh);
-  --roles-size: var(--t-h1);
-  --type-y: 27%;
-  --roles-y: 27%;
-  position: relative;
+:root {
+  --hero-inset: clamp(10px, 1.4vw, 18px);
+  --hero-radius: clamp(16px, 2vw, 26px);
+  --hero-paper: #FAF7F2;
+  --hero-paper-hover: #F4EFE6;
+  --hero-border: rgba(22, 21, 19, 0.08);
+  --hero-border-focus: rgba(22, 21, 19, 0.2);
+  --hero-ink: #161513;
+  --hero-ink-muted: #625C54;
+  --hero-ink-faint: #968F84;
+  --hero-accent: #B66A4B;
+  --hero-accent-soft: rgba(182, 106, 75, 0.1);
 }
 
-.hero__pin { position: relative; }
-
-/* the frame: a card of paper inset from the page */
-.hero__frame {
-  position: relative;
-  height: calc(100vh - var(--inset) * 2);
-  height: calc(100svh - var(--inset) * 2);
-  margin: var(--inset);
-  overflow: hidden;
-  border-radius: var(--radius);
-  /* stands in for the WebGL paper until it draws (or if it can't) */
-  background: linear-gradient(170deg, #E6D3C3 0%, #EADFD2 40%, #F1EBE2 100%);
-}
-
-.hero__paper,
-.hero__scene {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.hero__paper { z-index: 0; }
-.hero__scene { z-index: 3; pointer-events: none; }
-.no-gl .hero__scene { display: none; }
-
-/* ---------- the name ---------- */
-
-.hero__name {
-  position: absolute;
-  left: 50%;
-  top: var(--type-y);
-  z-index: 1;
-  transform: translate(-50%, -50%);
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: var(--name-size);
-  line-height: 0.94;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-  text-align: center;
-  color: var(--ink);
-}
-
-/* a word sits in a mask so it can roll in and out of its own line */
-.mask {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  padding: 0.07em 0.04em;
-  margin: -0.07em -0.04em;
-}
-.word,
-.roles__text { display: inline-block; }
-
-/* ---------- roles + introduction ---------- */
-
-.hero__identity {
+/* Ensure the hero does not lock the scroll or stretch to 460vh */
+.hero,
+.motion .hero {
   position: relative;
   z-index: 2;
-  display: grid;
-  grid-template-columns: auto minmax(0, 24rem);
-  justify-content: space-between;
-  align-items: end;
-  column-gap: 48px;
-  padding: clamp(64px, 12vh, 120px) calc(var(--gutter) + var(--inset));
+  height: auto !important;
+  min-height: calc(100vh - var(--hero-inset) * 2);
+  min-height: calc(100svh - var(--hero-inset) * 2);
+  margin: var(--hero-inset);
+  border-radius: var(--hero-radius);
+  background: var(--hero-paper);
+  border: 1px solid var(--hero-border);
+  box-shadow: 0 1px 3px rgba(30, 24, 18, 0.02), 0 12px 36px -12px rgba(45, 35, 25, 0.04);
+  overflow: hidden;
+  box-sizing: border-box;
 }
-.roles {
-  display: inline-flex;
+
+/* Reset negative margins that were used for the old 3D laptop handover */
+.motion .work,
+.motion.work-live .work,
+.motion.work-row .work {
+  margin-top: 0 !important;
+  position: relative;
+  z-index: 1;
+}
+
+.motion .hero__pin,
+.hero__pin {
+  position: relative !important;
+  height: auto !important;
+  top: auto !important;
+  overflow: visible !important;
+}
+
+/* --------------------------------------------------------------------------
+   Hero Frame Container
+   -------------------------------------------------------------------------- */
+.hero__canvas {
+  position: relative;
+  display: flex;
   flex-direction: column;
-  align-items: flex-end; /* the two DESIGNERs stack */
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: var(--roles-size);
-  line-height: 0.98;
-  letter-spacing: -0.012em;
-  text-transform: uppercase;
-  color: var(--ink);
+  justify-content: space-between;
+  min-height: calc(100vh - var(--hero-inset) * 2);
+  min-height: calc(100svh - var(--hero-inset) * 2);
+  padding: clamp(28px, 4.5vw, 64px) clamp(24px, 4.5vw, 64px);
+  box-sizing: border-box;
+  gap: clamp(32px, 5vh, 64px);
 }
-.roles__line { display: block; }
-.intro {
-  max-width: 24rem;
-  margin-bottom: calc(var(--roles-size) * 0.23 - 0.43em); /* last line on the roles' baseline */
-  font-family: var(--text);
-  font-size: var(--t-lead);
-  line-height: 1.55;
-  color: var(--ink);
+
+/* --------------------------------------------------------------------------
+   Top Metadata Bar
+   -------------------------------------------------------------------------- */
+.hero__station {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--hero-border);
+  font-family: var(--text, "DM Sans", sans-serif);
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  color: var(--hero-ink-muted);
+}
+
+.hero__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--hero-ink);
+}
+
+.hero__status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2E7D32; /* disciplined organic forest green */
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
+  display: inline-block;
+  animation: pulse-dot 2.6s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+.hero__station-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--hero-ink-faint);
+}
+
+.hero__station-sep {
+  opacity: 0.35;
+}
+
+/* --------------------------------------------------------------------------
+   Main Editorial Typography
+   -------------------------------------------------------------------------- */
+.hero__primary {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.5vh, 28px);
+  max-width: 90rem;
+}
+
+.hero__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: clamp(20px, 3vw, 44px);
+  row-gap: 8px;
+}
+
+.hero__title {
+  margin: 0;
+  font-family: var(--display, "PP Fragment", serif);
+  font-weight: 400;
+  font-size: clamp(4.5rem, 11vw, 10.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--hero-ink);
+  text-transform: uppercase;
+}
+
+.hero__subtitle {
+  margin: 0;
+  font-family: var(--text, "DM Sans", sans-serif);
+  font-size: clamp(0.95rem, 1.4vw, 1.25rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hero-accent);
+}
+
+.hero__statement {
+  margin: 0;
+  max-width: 44rem;
+  font-family: var(--text, "DM Sans", sans-serif);
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  color: var(--hero-ink);
   text-wrap: pretty;
 }
 
-/* ---------- the scroll sequence ---------- */
+/* --------------------------------------------------------------------------
+   Tactile Specimen Tray (Zero AI Slop)
+   Interactive micro-interactions showcasing concrete craft & philosophy
+   -------------------------------------------------------------------------- */
+.hero__specimens {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  margin-top: clamp(12px, 2vh, 24px);
+}
 
-.motion .hero { height: 460vh; height: 460svh; }
-.motion .hero__pin {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  overflow: hidden;
-}
-/* no z-index here: the frame's layers interleave with the identity block */
-.motion .hero__frame {
-  position: absolute;
-  inset: var(--inset);
-  height: auto;
-  margin: 0;
-}
-/* the roles take the name's place */
-.motion .hero__identity {
-  position: absolute;
-  left: calc(var(--gutter) + var(--inset));
-  right: calc(var(--gutter) + var(--inset));
-  /* centred on --roles-y without a transform (the bubble inside is placed
-     in this box's own coordinates) */
-  top: 0;
-  height: calc(var(--roles-y) * 2);
-  align-content: center;
-  padding: 0;
-  z-index: 4; /* above the desk, so the speech bubbles are never behind it */
-  pointer-events: none;
-}
-/* ---------- speech bubbles from your head ----------
-   --bx / --by is the point a bubble speaks from (js/hero.js, every frame);
-   .is-open pops it out of its tail with a soft spring, and the words follow
-   a beat later. Closing is quicker and has no bounce. */
-.bubble--hey { display: none; }
-.motion .bubble {
-  display: block;
-  position: absolute;
-  left: 0;
-  top: 0;
-  margin: 0;
-  background: #F7F3EC;
-  color: var(--ink);
-  box-shadow: 0 0 0 1px rgba(36, 34, 31, 0.08), 0 14px 30px -20px rgba(60, 40, 28, 0.45);
-  opacity: 0;
-  scale: 0.55;
-  visibility: hidden;
-  transition: scale 0.32s cubic-bezier(0.4, 0, 1, 1), opacity 0.26s ease, visibility 0s linear 0.32s;
-  will-change: scale, opacity;
-}
-.motion .bubble.is-open {
-  opacity: 1;
-  scale: 1;
-  visibility: visible;
-  transition: scale 0.7s cubic-bezier(0.34, 1.45, 0.64, 1), opacity 0.22s ease, visibility 0s;
-}
-.motion .bubble__text {
+.hero__specimen-card {
   position: relative;
-  z-index: 1;
-  display: block;
-  opacity: 0;
-  translate: 0 5px;
-  transition: opacity 0.2s ease, translate 0.2s ease;
-}
-.motion .bubble.is-open .bubble__text {
-  opacity: 1;
-  translate: 0 0;
-  transition: opacity 0.4s ease 0.16s, translate 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
-}
-/* the tail */
-.motion .bubble::after {
-  content: "";
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  background: #F7F3EC;
-  box-shadow: 1px 1px 0 rgba(36, 34, 31, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(20px, 2vw, 28px);
+  border-radius: clamp(12px, 1.2vw, 18px);
+  background: #FFFFFF;
+  border: 1px solid var(--hero-border);
+  box-shadow: 0 1px 2px rgba(22, 21, 19, 0.02);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+  cursor: default;
 }
 
-/* the introduction: above your head, tail pointing down to it */
-.motion .intro {
-  width: min(23rem, calc(100vw - 2 * var(--inset) - 32px));
-  max-width: none;
-  padding: 16px 20px 17px;
-  border-radius: 22px 22px 22px 6px;
-  font-size: var(--t-small);
-  translate: var(--bx, 0px) calc(var(--by, 0px) - 100%);
-  transform-origin: var(--tail, 24px) calc(100% + 10px);
-}
-.motion .intro::after {
-  left: var(--tail, 24px);
-  bottom: -8px;
-  margin-left: -9px;
-  border-radius: 0 0 5px 0;
-  transform: rotate(45deg);
+.hero__specimen-card:hover,
+.hero__specimen-card.is-active {
+  border-color: var(--hero-border-focus);
+  box-shadow: 0 6px 20px -8px rgba(35, 28, 20, 0.08);
 }
 
-/* "heyy!": beside your head, tail pointing left to it */
-.motion .bubble--hey {
-  padding: 9px 18px 11px;
-  border-radius: 18px;
-  font-family: var(--display);
-  font-size: var(--t-h3);
-  line-height: 1;
-  white-space: nowrap;
-  translate: var(--bx, 0px) calc(var(--by, 0px) - 50%);
-  transform-origin: -10px 50%;
-}
-.motion .bubble--hey::after {
-  left: -6px;
-  top: 50%;
-  margin-top: -9px;
-  border-radius: 0 0 0 5px;
-  transform: rotate(45deg);
-  box-shadow: -2px 2px 5px -4px rgba(60, 40, 28, 0.25);
-}
-/* first paint already matches progress 0; js/hero.js takes over from here */
-.motion .roles__text { transform: translate3d(0, 112%, 0); }
-.motion .word,
-.motion .roles__text { will-change: transform, opacity; }
-
-/* ---------- small screens ---------- */
-
-@media (max-width: 760px) {
-  .hero {
-    --name-size: min(19vw, 12svh);
-    --type-y: 25%;
-    /* PRODUCT DESIGNER fits the width, and sits high enough that the
-       introduction has room between it and your head */
-    --roles-size: min(var(--t-h1), 7.6vw);
-    --roles-y: 15%;
-  }
-  /* when the browser's address bar slides away the screen grows taller than
-     100svh: the frame reaches down into that room (hidden under the bar
-     until then), so no strip of page shows under the hero */
-  .motion .hero__pin { overflow: visible; }
-  .motion .hero__frame { bottom: calc(var(--inset) - (100lvh - 100svh)); }
-  .motion .intro {
-    width: min(21rem, calc(100vw - 2 * var(--inset) - 40px));
-    padding: 12px 16px 13px;
-    border-radius: 18px 18px 18px 6px;
-    font-size: var(--t-small);
-    line-height: 1.5;
-  }
-  .hero__identity {
-    grid-template-columns: 1fr;
-    row-gap: 18px;
-  }
-  /* centred under where the name was */
-  .roles { justify-self: center; align-items: center; text-align: center; white-space: nowrap; }
-  .intro {
-    max-width: 34ch;
-    margin-bottom: 0;
-    font-size: var(--t-body);
-  }
+.hero__specimen-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
 }
 
-/* ---------- the greeting (js/loader.js) ----------
-   First visit only. While .greet is on, the frame shows just the paper:
-   greetings roll up through a one-line window in the middle of the screen.
-   Once the last one has rolled away, the name rises into its place
-   (.is-rising) and the desk builds itself in (js/scene.js). */
-
-.loader { display: none; }
-.greet { overflow: hidden; } /* no scrolling mid-greeting */
-.greet .loader {
-  display: block;
-  position: absolute;
-  inset: 0;
-  z-index: 6;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.4s ease;
+.hero__specimen-num {
+  font-family: var(--text, "DM Sans", sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hero-accent);
 }
-.greet .loader.is-on { opacity: 1; }
-/* reduced motion: nothing moves underneath, so the greeting covers it */
-.greet:not(.motion) .loader { background: inherit; }
-.greet:not(.motion) .loader.is-leaving { opacity: 0; }
 
-.loader__window {
-  --step: 1.6em; /* room above and below, so the next greeting never peeks in */
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: var(--step);
-  overflow: hidden;
-  transform: translateY(-50%);
-  text-align: center;
-  font-family: var(--display);
+.hero__specimen-title {
+  margin: 0 0 8px;
+  font-family: var(--display, "PP Fragment", serif);
+  font-size: 1.25rem;
   font-weight: 400;
-  font-size: var(--t-h1);
-  letter-spacing: -0.03em;
-  color: var(--ink);
+  line-height: 1.2;
+  color: var(--hero-ink);
 }
-.loader__track {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  transform: translateY(calc(var(--i, 0) * var(--step) * -1));
-  transition: transform 440ms cubic-bezier(0.76, 0, 0.24, 1);
+
+.hero__specimen-desc {
+  margin: 0 0 18px;
+  font-family: var(--text, "DM Sans", sans-serif);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--hero-ink-muted);
 }
-.loader__track > li {
-  height: var(--step);
-  line-height: var(--step);
+
+/* Interactive Spring Physics Widget */
+.hero__spring-box {
+  margin-top: auto;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--hero-paper);
+  border: 1px solid rgba(22, 21, 19, 0.05);
+}
+
+.hero__spring-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  font-family: var(--text, "DM Sans", sans-serif);
+  color: var(--hero-ink-faint);
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+
+.hero__spring-track {
+  position: relative;
+  height: 28px;
+  border-radius: 14px;
+  background: #E8E2D8;
+  padding: 3px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.hero__spring-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--hero-ink);
+  box-shadow: 0 2px 5px rgba(22, 21, 19, 0.25);
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+}
+
+.hero__spring-knob:active {
+  cursor: grabbing;
+  background: var(--hero-accent);
+}
+
+/* Micro Specimen Code Block */
+.hero__code-pill {
+  margin-top: auto;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--hero-paper);
+  border: 1px solid rgba(22, 21, 19, 0.05);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.74rem;
+  color: var(--hero-ink-muted);
+  line-height: 1.4;
   white-space: nowrap;
-}
-.loader__ta,
-.loader__hi { letter-spacing: 0; }
-.loader__ta {
-  font-family: "Noto Sans Tamil", "Tamil Sangam MN", "Tamil MN", "Nirmala UI", "Latha", sans-serif;
-  font-size: 0.66em;
-}
-.loader__hi {
-  font-family: "Noto Sans Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI", "Mangal", sans-serif;
-  font-size: 0.8em;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* the name waits below its masks, then rises word by word */
-.is-loading .hero__name .word { transform: translate3d(0, 112%, 0); }
-.is-rising .hero__name .word { transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1); }
-.is-rising .hero__name .mask:nth-child(2) .word { transition-delay: 0.08s; }
-.is-rising .hero__name .mask:nth-child(4) .word { transition-delay: 0.16s; }
+.hero__code-pill code {
+  color: var(--hero-accent);
+  font-weight: 500;
+}
 
-/* the WebGL paper fades in over its CSS stand-in on its first frame
-   (js/hero.js), so the background never jumps */
-.hero__paper { opacity: 0; transition: opacity 0.4s ease; }
-.hero__paper.is-drawn { opacity: 1; }
+/* Micro Specimen Hierarchy Badge */
+.hero__type-specimen {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--hero-paper);
+  border: 1px solid rgba(22, 21, 19, 0.05);
+  font-size: 0.75rem;
+  color: var(--hero-ink-muted);
+}
+
+.hero__type-specimen span:last-child {
+  font-family: var(--display, "PP Fragment", serif);
+  font-size: 1rem;
+  color: var(--hero-ink);
+}
+
+/* --------------------------------------------------------------------------
+   Hero Bottom Anchor Bar
+   -------------------------------------------------------------------------- */
+.hero__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hero-border);
+  font-family: var(--text, "DM Sans", sans-serif);
+}
+
+.hero__inquire-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--hero-ink);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.hero__inquire-link:hover {
+  color: var(--hero-accent);
+  transform: translateX(3px);
+}
+
+.hero__scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--hero-ink);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 30px;
+  background: #FFFFFF;
+  border: 1px solid var(--hero-border);
+  box-shadow: 0 1px 3px rgba(22, 21, 19, 0.03);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hero__scroll-cue:hover {
+  background: var(--hero-paper);
+  border-color: var(--hero-border-focus);
+  transform: translateY(2px);
+}
+
+.hero__count-badge {
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--hero-accent);
+  font-weight: 600;
+}
+
+.hero__scroll-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.hero__scroll-cue:hover .hero__scroll-arrow {
+  transform: translateY(2px);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Adaptations
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .hero__specimens {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --hero-inset: 8px;
+    --hero-radius: 14px;
+  }
+
+  .hero__canvas {
+    padding: 24px 18px;
+    gap: 28px;
+  }
+
+  .hero__title {
+    font-size: clamp(3.8rem, 17vw, 6rem);
+  }
+
+  .hero__station {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .hero__foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>G S Varsha — Product Designer &amp; UX Designer</title>
-  <meta name="description" content="Portfolio of G S Varsha, product designer and UX designer.">
+  <title>Max — Product Engineer &amp; Interface Craftsman</title>
+  <meta name="description" content="Portfolio of Max, product engineer and interface craftsman.">
   <meta name="theme-color" content="#F3EFE7">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23F3EFE7'/%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%23B66A4B'/%3E%3C/svg%3E">
 
@@ -20,59 +20,30 @@
   <link rel="stylesheet" href="css/rally.css">
   <link rel="stylesheet" href="css/cursor.css">
 
-  <!-- Tamil + Devanagari for the greeting: only the glyphs used (text=
-       subset), loaded without blocking render; system fonts are fallbacks. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400&amp;family=Noto+Sans+Tamil:wght@400&amp;text=%E0%AE%B5%E0%AE%A3%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
-
-
   <script>
     (() => {
       const root = document.documentElement;
       root.classList.add("js");
-      // .motion turns on the pinned scroll sequence; without it (no JS, no
-      // WebGL, or reduced motion) the hero is a still, readable page.
+      // Keep motion for projects carousel scroll driving
       const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (!reduce) root.classList.add("motion");
-
-      // The greeting (js/loader.js): the first visit in this browser
-      // session, or any visit with ?hello; never when arriving at a #link.
-      let greet = !location.hash;
-      try {
-        if (sessionStorage.getItem("gsv9-greeted")) greet = false;
-      } catch (e) {}
-      if (/[?&]hello\b/.test(location.search)) greet = true;
-      if (!greet) return;
-      root.classList.add("greet");
-      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-      // is-loading: only the paper shows; the name and desk wait to come in
-      if (!reduce) root.classList.add("is-loading", "is-rising");
-      // safety net: never leave the page covered or the hero empty
-      setTimeout(() => root.classList.remove("greet", "is-loading", "is-rising"), 9000);
     })();
   </script>
-  <!-- js/bundle.js is js/hero.js and everything it imports (three.js
-       included) in one plain script, so the page also works opened straight
-       from disk. Rebuild it after editing js/: see README. -->
   <script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a[href*='work/'], a[href*='index.html']"},"eagerness":"moderate"}]}</script>
-  <script defer src="js/bundle.js"></script>
+  <script defer src="js/hero-craft.js"></script>
   <script defer src="js/nav.js"></script>
   <script defer src="js/projects.js"></script>
   <script defer src="js/outro.js"></script>
   <script defer src="js/rally-core.js"></script>
   <script defer src="js/rally.js"></script>
-  <script defer src="js/loader.js"></script>
   <script defer src="js/cursor.js"></script>
 </head>
 <body>
   <a class="skip" href="#work">Skip to work</a>
 
-  <!-- Header, always on top: the name on the left, the links on the right
-       in a small paper tab (a sand slab slides under the one you point at),
-       over a soft blur that fades out downward. -->
-  <!-- the header's soft blur sits outside it: the header keeps its own view transition, and that would stop the blur seeing the page -->
   <div class="dock__blur" aria-hidden="true" data-dock-blur><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <header class="dock" data-dock>
-    <a class="dock__name" href="#top">G S Varsha</a>
+    <a class="dock__name" href="#top">Max</a>
     <!-- phones: Resume stays out; the other links fold into a menu -->
     <div class="dock__end">
       <div class="dock__pill">
@@ -92,10 +63,8 @@
         <li><a class="dock__link" href="#about" data-section-link="about">About</a></li>
         <li><a class="dock__link" href="#contact">Contact</a></li>
         <li class="dock__rule" aria-hidden="true"></li>
-        <!-- the PDF: assets/G-S-Varsha-Resume.pdf (replace the file to update it; RESUME_READY in js/nav.js) -->
         <li><a class="dock__link dock__link--resume" href="assets/G-S-Varsha-Resume.pdf" target="_blank" rel="noopener" data-resume>Resume</a></li>
       </ul>
-      <!-- phones only: a quiet line to reach you, under the links -->
       <p class="dock__extra">
         <a data-link="email">Email</a>
         <a data-link="linkedin">LinkedIn</a>
@@ -104,54 +73,100 @@
   </header>
 
   <main id="top">
-    <!-- Hero. The pin holds still for the scroll sequence (js/hero.js):
-         1  the name, above a little desk scene (js/scene.js)
-         2  the name rolls out; the roles and introduction roll in
-         3  the camera swings over your shoulder into the laptop as it opens
-         4  the screen shows the projects carousel; the real carousel
-            (#work, below) fades in exactly over it and takes over.
-         Layers, back to front: paper (WebGL) · type · desk (WebGL). -->
-    <section class="hero" aria-labelledby="hero-name" data-hero>
-      <div class="hero__pin" data-pin>
-        <div class="hero__frame" data-frame>
-          <canvas class="hero__paper" aria-hidden="true" data-paper></canvas>
-
-
-          <!-- The greeting: a one-line window at the name's place; the
-               greetings roll up through it (js/loader.js). -->
-          <div class="loader" aria-hidden="true" data-loader>
-            <div class="loader__window">
-              <ol class="loader__track" data-loader-track>
-                <li lang="en">Hello</li>
-                <li lang="ta"><span class="loader__ta">வணக்கம்</span></li>
-                <li lang="hi"><span class="loader__hi">नमस्ते</span></li>
-                <li lang="fr">Salut</li>
-                <li lang="la">Salve</li>
-              </ol>
-            </div>
+    <!-- Redesigned Hero: Pure Editorial Materiality & Tactile Interaction Specimen (/anti-ai-slop & /art-direction) -->
+    <section class="hero" aria-label="Introduction" data-hero>
+      <div class="hero__canvas">
+        
+        <!-- Top Station / Status & Clock -->
+        <header class="hero__station">
+          <div class="hero__status">
+            <span class="hero__status-dot" aria-hidden="true"></span>
+            <span>Available for select engineering &amp; product commissions</span>
           </div>
+          <div class="hero__station-right">
+            <span data-live-time>Bengaluru, IN (UTC +5:30)</span>
+            <span class="hero__station-sep" aria-hidden="true">/</span>
+            <span>Index 2026.1</span>
+          </div>
+        </header>
 
-          <h1 class="hero__name" id="hero-name" data-name>
-            <span class="mask"><span class="word" data-word>G</span></span>
-            <span class="mask"><span class="word" data-word>S</span></span><br>
-            <span class="mask"><span class="word" data-word>Varsha</span></span>
-          </h1>
-
-          <canvas class="hero__scene" aria-hidden="true" data-scene></canvas>
-        </div>
-
-        <div class="hero__identity" data-identity>
-          <p class="roles">
-            <span class="mask roles__line"><span class="roles__text" data-role>Product Designer</span></span>
-            <span class="mask roles__line roles__line--2"><span class="roles__text" data-role>UX Designer</span></span>
+        <!-- Main Editorial Core -->
+        <div class="hero__primary">
+          <div class="hero__title-row">
+            <h1 class="hero__title">Max</h1>
+            <p class="hero__subtitle">Product Engineer &amp; Interface Craftsman</p>
+          </div>
+          <p class="hero__statement">
+            Designing and engineering digital products with relentless focus on interaction feel, systems architecture, and tactile simplicity.
           </p>
-          <!-- In the scroll sequence these are speech bubbles from your head
-               (placed every frame by js/hero.js): "heyy!" while your name is
-               up, the introduction with the roles. On the still page the
-               introduction is a plain paragraph beside the roles. -->
-          <p class="intro bubble" data-intro><span class="bubble__text">I’ve always been curious about how things work and how they could work better. I love asking questions, exploring ideas, and turning little observations into things people can actually use.</span></p>
-          <p class="bubble bubble--hey" aria-hidden="true" data-hey><span class="bubble__text">heyy!</span></p>
+
+          <!-- Tactile Specimen Tray (Zero AI Slop) -->
+          <div class="hero__specimens" role="region" aria-label="Craft Pillars &amp; Micro-Interactions">
+            
+            <!-- Pillar 1: Interaction Mechanics (Interactive Spring Physics Slider) -->
+            <article class="hero__specimen-card is-active" data-specimen-card>
+              <div class="hero__specimen-head">
+                <span class="hero__specimen-num">01 / Mechanics</span>
+              </div>
+              <h2 class="hero__specimen-title">Interaction Feel</h2>
+              <p class="hero__specimen-desc">
+                Software should feel physical. Tight spring damping, 60fps gesture response, and zero perceived input latency.
+              </p>
+              <div class="hero__spring-box">
+                <div class="hero__spring-label">
+                  <span>Spring Damping Specimen</span>
+                  <span data-spring-val>State: Idle</span>
+                </div>
+                <div class="hero__spring-track" data-spring-track title="Drag or click to test calibrated spring mechanics">
+                  <div class="hero__spring-knob" data-spring-knob></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Pillar 2: Systems Architecture -->
+            <article class="hero__specimen-card" data-specimen-card>
+              <div class="hero__specimen-head">
+                <span class="hero__specimen-num">02 / Systems</span>
+              </div>
+              <h2 class="hero__specimen-title">Robust Architecture</h2>
+              <p class="hero__specimen-desc">
+                Bulletproof state modeling, typed contracts, modular component systems, and zero gratuitous dependencies.
+              </p>
+              <div class="hero__code-pill" title="Typed architecture foundation">
+                <code>type SystemState = Idle | Active | Settled;</code>
+              </div>
+            </article>
+
+            <!-- Pillar 3: Editorial Restraint -->
+            <article class="hero__specimen-card" data-specimen-card>
+              <div class="hero__specimen-head">
+                <span class="hero__specimen-num">03 / Craft</span>
+              </div>
+              <h2 class="hero__specimen-title">Editorial Restraint</h2>
+              <p class="hero__specimen-desc">
+                Confident typography, generous negative space, and honest materials. No decorative clutter or synthetic noise.
+              </p>
+              <div class="hero__type-specimen">
+                <span>Scale: Optical 1:1</span>
+                <span>PP Fragment Glare</span>
+              </div>
+            </article>
+
+          </div>
         </div>
+
+        <!-- Hero Bottom Anchor -->
+        <footer class="hero__foot">
+          <a class="hero__inquire-link" href="#contact">
+            <span>Direct Inquiry</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="hero__scroll-cue" href="#work">
+            <span>Selected Projects</span>
+            <span class="hero__count-badge">[04]</span>
+            <span class="hero__scroll-arrow" aria-hidden="true">↓</span>
+          </a>
+        </footer>
 
       </div>
     </section>
