@@ -1,48 +1,30 @@
 /* ==========================================================================
-   Hero: High-Craft Editorial & Interaction Specimen
-   Adheres strictly to /anti-ai-slop and /art-direction principles.
-   Zero 3D dollhouse, zero generic neon/purple gradients, zero blurry blobs.
-   Authentic editorial paper materiality, calibrated typography, tactile physics.
+   Hero: Minimal, Clean & Effective Editorial
+   Pure typography, generous whitespace, zero cards, zero clutter.
    ========================================================================== */
 
 :root {
   --hero-inset: clamp(10px, 1.4vw, 18px);
   --hero-radius: clamp(16px, 2vw, 26px);
   --hero-paper: #FAF7F2;
-  --hero-paper-hover: #F4EFE6;
   --hero-border: rgba(22, 21, 19, 0.08);
-  --hero-border-focus: rgba(22, 21, 19, 0.2);
   --hero-ink: #161513;
-  --hero-ink-muted: #625C54;
-  --hero-ink-faint: #968F84;
+  --hero-ink-muted: #666056;
   --hero-accent: #B66A4B;
-  --hero-accent-soft: rgba(182, 106, 75, 0.1);
 }
 
-/* Ensure the hero does not lock the scroll or stretch to 460vh */
+/* Natural height hero, no scroll jacking */
 .hero,
 .motion .hero {
   position: relative;
   z-index: 2;
-  height: auto !important;
   min-height: calc(100vh - var(--hero-inset) * 2);
   min-height: calc(100svh - var(--hero-inset) * 2);
   margin: var(--hero-inset);
   border-radius: var(--hero-radius);
   background: var(--hero-paper);
   border: 1px solid var(--hero-border);
-  box-shadow: 0 1px 3px rgba(30, 24, 18, 0.02), 0 12px 36px -12px rgba(45, 35, 25, 0.04);
-  overflow: hidden;
   box-sizing: border-box;
-}
-
-/* Reset negative margins that were used for the old 3D laptop handover */
-.motion .work,
-.motion.work-live .work,
-.motion.work-row .work {
-  margin-top: 0 !important;
-  position: relative;
-  z-index: 1;
 }
 
 .motion .hero__pin,
@@ -53,377 +35,110 @@
   overflow: visible !important;
 }
 
+/* Reset negative margins from old 3D laptop handover */
+.motion .work,
+.motion.work-live .work,
+.motion.work-row .work {
+  margin-top: 0 !important;
+  position: relative;
+  z-index: 1;
+}
+
 /* --------------------------------------------------------------------------
-   Hero Frame Container
+   Hero Canvas & Content Flow
    -------------------------------------------------------------------------- */
 .hero__canvas {
-  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-height: calc(100vh - var(--hero-inset) * 2);
   min-height: calc(100svh - var(--hero-inset) * 2);
-  padding: clamp(28px, 4.5vw, 64px) clamp(24px, 4.5vw, 64px);
+  padding: clamp(36px, 6vw, 84px);
   box-sizing: border-box;
-  gap: clamp(32px, 5vh, 64px);
+  gap: 48px;
 }
 
-/* --------------------------------------------------------------------------
-   Top Metadata Bar
-   -------------------------------------------------------------------------- */
-.hero__station {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--hero-border);
-  font-family: var(--text, "DM Sans", sans-serif);
-  font-size: 0.82rem;
-  letter-spacing: 0.02em;
-  color: var(--hero-ink-muted);
-}
-
-.hero__status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 500;
-  color: var(--hero-ink);
-}
-
-.hero__status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #2E7D32; /* disciplined organic forest green */
-  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
-  display: inline-block;
-  animation: pulse-dot 2.6s ease-in-out infinite;
-}
-
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(0.85); }
-}
-
-.hero__station-right {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-variant-numeric: tabular-nums;
-  color: var(--hero-ink-faint);
-}
-
-.hero__station-sep {
-  opacity: 0.35;
-}
-
-/* --------------------------------------------------------------------------
-   Main Editorial Typography
-   -------------------------------------------------------------------------- */
-.hero__primary {
+/* Upper Body: Name & Role */
+.hero__body {
   display: flex;
   flex-direction: column;
   gap: clamp(16px, 2.5vh, 28px);
-  max-width: 90rem;
+  max-width: 52rem;
+  margin-top: auto;
+  margin-bottom: auto;
 }
 
-.hero__title-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: clamp(20px, 3vw, 44px);
-  row-gap: 8px;
-}
-
-.hero__title {
+.hero__name {
   margin: 0;
   font-family: var(--display, "PP Fragment", serif);
   font-weight: 400;
-  font-size: clamp(4.5rem, 11vw, 10.5rem);
-  line-height: 0.9;
+  font-size: clamp(5rem, 14vw, 11rem);
+  line-height: 0.88;
   letter-spacing: -0.04em;
   color: var(--hero-ink);
   text-transform: uppercase;
 }
 
-.hero__subtitle {
+.hero__role {
   margin: 0;
   font-family: var(--text, "DM Sans", sans-serif);
   font-size: clamp(0.95rem, 1.4vw, 1.25rem);
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--hero-accent);
 }
 
-.hero__statement {
+.hero__bio {
   margin: 0;
-  max-width: 44rem;
   font-family: var(--text, "DM Sans", sans-serif);
-  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
-  line-height: 1.45;
-  letter-spacing: -0.015em;
+  font-size: clamp(1.2rem, 2.1vw, 1.85rem);
+  line-height: 1.4;
+  letter-spacing: -0.018em;
   color: var(--hero-ink);
+  max-width: 42rem;
   text-wrap: pretty;
 }
 
-/* --------------------------------------------------------------------------
-   Tactile Specimen Tray (Zero AI Slop)
-   Interactive micro-interactions showcasing concrete craft & philosophy
-   -------------------------------------------------------------------------- */
-.hero__specimens {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 24px);
-  margin-top: clamp(12px, 2vh, 24px);
-}
-
-.hero__specimen-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(20px, 2vw, 28px);
-  border-radius: clamp(12px, 1.2vw, 18px);
-  background: #FFFFFF;
-  border: 1px solid var(--hero-border);
-  box-shadow: 0 1px 2px rgba(22, 21, 19, 0.02);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
-  cursor: default;
-}
-
-.hero__specimen-card:hover,
-.hero__specimen-card.is-active {
-  border-color: var(--hero-border-focus);
-  box-shadow: 0 6px 20px -8px rgba(35, 28, 20, 0.08);
-}
-
-.hero__specimen-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-
-.hero__specimen-num {
-  font-family: var(--text, "DM Sans", sans-serif);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--hero-accent);
-}
-
-.hero__specimen-title {
-  margin: 0 0 8px;
-  font-family: var(--display, "PP Fragment", serif);
-  font-size: 1.25rem;
-  font-weight: 400;
-  line-height: 1.2;
-  color: var(--hero-ink);
-}
-
-.hero__specimen-desc {
-  margin: 0 0 18px;
-  font-family: var(--text, "DM Sans", sans-serif);
-  font-size: 0.88rem;
-  line-height: 1.5;
-  color: var(--hero-ink-muted);
-}
-
-/* Interactive Spring Physics Widget */
-.hero__spring-box {
-  margin-top: auto;
-  padding: 14px 16px;
-  border-radius: 10px;
-  background: var(--hero-paper);
-  border: 1px solid rgba(22, 21, 19, 0.05);
-}
-
-.hero__spring-label {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.74rem;
-  font-family: var(--text, "DM Sans", sans-serif);
-  color: var(--hero-ink-faint);
-  margin-bottom: 8px;
-  letter-spacing: 0.02em;
-}
-
-.hero__spring-track {
-  position: relative;
-  height: 28px;
-  border-radius: 14px;
-  background: #E8E2D8;
-  padding: 3px;
-  cursor: pointer;
-  box-sizing: border-box;
-}
-
-.hero__spring-knob {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--hero-ink);
-  box-shadow: 0 2px 5px rgba(22, 21, 19, 0.25);
-  cursor: grab;
-  touch-action: none;
-  will-change: transform;
-}
-
-.hero__spring-knob:active {
-  cursor: grabbing;
-  background: var(--hero-accent);
-}
-
-/* Micro Specimen Code Block */
-.hero__code-pill {
-  margin-top: auto;
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: var(--hero-paper);
-  border: 1px solid rgba(22, 21, 19, 0.05);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.74rem;
-  color: var(--hero-ink-muted);
-  line-height: 1.4;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.hero__code-pill code {
-  color: var(--hero-accent);
-  font-weight: 500;
-}
-
-/* Micro Specimen Hierarchy Badge */
-.hero__type-specimen {
-  margin-top: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: var(--hero-paper);
-  border: 1px solid rgba(22, 21, 19, 0.05);
-  font-size: 0.75rem;
-  color: var(--hero-ink-muted);
-}
-
-.hero__type-specimen span:last-child {
-  font-family: var(--display, "PP Fragment", serif);
-  font-size: 1rem;
-  color: var(--hero-ink);
-}
-
-/* --------------------------------------------------------------------------
-   Hero Bottom Anchor Bar
-   -------------------------------------------------------------------------- */
+/* Bottom Anchor */
 .hero__foot {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
-  padding-top: 20px;
+  padding-top: 24px;
   border-top: 1px solid var(--hero-border);
   font-family: var(--text, "DM Sans", sans-serif);
+  font-size: 0.95rem;
 }
 
-.hero__inquire-link {
+.hero__scroll-cue {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.92rem;
   font-weight: 500;
   color: var(--hero-ink);
   text-decoration: none;
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
-.hero__inquire-link:hover {
-  color: var(--hero-accent);
-  transform: translateX(3px);
-}
-
-.hero__scroll-cue {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--hero-ink);
-  text-decoration: none;
-  padding: 8px 16px;
-  border-radius: 30px;
-  background: #FFFFFF;
-  border: 1px solid var(--hero-border);
-  box-shadow: 0 1px 3px rgba(22, 21, 19, 0.03);
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
 .hero__scroll-cue:hover {
-  background: var(--hero-paper);
-  border-color: var(--hero-border-focus);
-  transform: translateY(2px);
-}
-
-.hero__count-badge {
-  font-size: 0.78rem;
-  font-variant-numeric: tabular-nums;
   color: var(--hero-accent);
-  font-weight: 600;
-}
-
-.hero__scroll-arrow {
-  display: inline-block;
-  transition: transform 0.2s ease;
-}
-
-.hero__scroll-cue:hover .hero__scroll-arrow {
   transform: translateY(2px);
 }
 
-/* --------------------------------------------------------------------------
-   Responsive Adaptations
-   -------------------------------------------------------------------------- */
-@media (max-width: 1024px) {
-  .hero__specimens {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
+.hero__meta {
+  color: var(--hero-ink-muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.88rem;
 }
 
 @media (max-width: 640px) {
-  :root {
-    --hero-inset: 8px;
-    --hero-radius: 14px;
-  }
-
   .hero__canvas {
-    padding: 24px 18px;
-    gap: 28px;
+    padding: 32px 24px;
   }
-
-  .hero__title {
-    font-size: clamp(3.8rem, 17vw, 6rem);
-  }
-
-  .hero__station {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-
   .hero__foot {
     flex-direction: column;
     align-items: flex-start;
+    gap: 12px;
   }
 }
