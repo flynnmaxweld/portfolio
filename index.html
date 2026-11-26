@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Max — Product Engineer &amp; Interface Craftsman</title>
-  <meta name="description" content="Portfolio of Max, product engineer and interface craftsman.">
+  <title>Max — Computer Science &amp; Engineering</title>
+  <meta name="description" content="Max’s computer science and engineering portfolio. Explore software projects, interfaces and experiments.">
   <meta name="theme-color" content="#F3EFE7">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23F3EFE7'/%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%23B66A4B'/%3E%3C/svg%3E">
 
@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;display=swap">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/student-hero.css">
   <link rel="stylesheet" href="css/projects.css">
   <link rel="stylesheet" href="css/about.css">
   <link rel="stylesheet" href="css/outro.css">
@@ -73,31 +73,49 @@
   </header>
 
   <main id="top">
-    <!-- Minimal, Spacious & Aesthetic Hero with Interactive Kinetic Typography -->
+    <!-- Minimal & Aesthetic Hero with Interactive Clear Acrylic Macintosh -->
     <section class="hero" aria-label="Introduction" data-hero>
       <div class="hero__canvas">
         
-        <div class="hero__body">
-          <p class="hero__eyebrow">Product Engineer &amp; Designer</p>
-          <h1 class="hero__title" aria-label="Max">
-            <span class="hero__char" data-char>M</span><span class="hero__char" data-char>a</span><span class="hero__char" data-char>x</span>
-          </h1>
-          <p class="hero__statement">
-            Designing and engineering digital products with relentless focus on interface feel, systems architecture, and tactile simplicity.
-          </p>
+        <div class="hero__grid">
+          <!-- Left Column: Pure Minimal Typography -->
+          <div class="hero__body">
+            <p class="hero__eyebrow">Product Engineer &amp; Designer</p>
+            <h1 class="hero__title" aria-label="Max">
+              <span class="hero__char" data-char>M</span><span class="hero__char" data-char>a</span><span class="hero__char" data-char>x</span>
+            </h1>
+            <p class="hero__statement">
+              Designing and engineering digital products with relentless focus on interface feel, systems architecture, and tactile simplicity.
+            </p>
+            <div class="hero__actions">
+              <a class="hero__scroll-cue" href="#work" data-scroll-cue>
+                <span>Selected Work [04]</span>
+                <span class="hero__scroll-arrow" aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Vintage Clear Acrylic Macintosh -->
+          <div class="hero__stage" data-mac-stage>
+            <div class="hero__mac-rig" data-mac-rig>
+              <img class="hero__mac-img" src="assets/mac-transparent.png" alt="Clear acrylic vintage Macintosh computer with keyboard and mouse" width="760" height="788" decoding="async">
+              
+              <!-- Interactive MacPaint CRT Drawing Canvas -->
+              <div class="hero__crt-screen" title="Doodle directly on the MacPaint canvas!">
+                <canvas class="hero__doodle-canvas" data-doodle-canvas width="347" height="186"></canvas>
+                <div class="hero__doodle-hint" data-doodle-hint><span>doodle here</span></div>
+              </div>
+            </div>
+          </div>
         </div>
 
+        <!-- Quiet Baseline Rule -->
         <footer class="hero__foot">
-          <a class="hero__scroll-cue" href="#work" data-scroll-cue>
-            <span>Selected Work</span>
-            <span class="hero__scroll-arrow" aria-hidden="true">↓</span>
-          </a>
-          
           <div class="hero__status-pill" data-status-pill title="Current status">
             <span class="hero__status-dot" aria-hidden="true"></span>
-            <span>Available for select work</span>
-            <span class="hero__status-extra" data-clock>· Bengaluru, IN</span>
+            <span>Available for select engineering &amp; design work</span>
           </div>
+          <span class="hero__location" data-clock>Bengaluru, India</span>
         </footer>
 
       </div>

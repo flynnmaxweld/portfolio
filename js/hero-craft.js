@@ -1,19 +1,112 @@
 /**
  * hero-craft.js
- * Minimal, Spacious & Aesthetic: Kinetic Typography Physics & Scroll Trigger.
- * Pure vanilla JS, 120fps spring physics simulation, zero external dependencies.
+ * Minimal & Aesthetic Hero:
+ * - Interactive MacPaint CRT Drawing Canvas (vintage 1-bit pixel doodle pad)
+ * - Kinetic Typography Spring Physics for "Max"
+ * - 3D Tilt Perspective for the Clear Macintosh
+ * - Smooth Scroll Handover into the WebGL #work gallery
  */
 (() => {
-  // 1. Kinetic Typography Spring Physics
+  // 1. Interactive MacPaint Canvas (Vintage 1-bit Pixel Doodle Pad)
+  function initMacDoodleCanvas() {
+    const canvas = document.querySelector('[data-doodle-canvas]');
+    const hint = document.querySelector('[data-doodle-hint]');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+
+    // Background phosphor off-white
+    ctx.fillStyle = '#DFE2DF';
+    ctx.fillRect(0, 0, W, H);
+
+    // Initial retro 1-bit pixel art greeting ("HELLO WORLD" + pixel heart)
+    function drawInitialArt() {
+      ctx.fillStyle = '#111111';
+      ctx.font = '16px monospace';
+      ctx.fillText('HELLO WORLD', 110, 80);
+
+      // Draw a retro pixel heart at center
+      const heart = [
+        [0, 1, 1, 0, 0, 1, 1, 0],
+        [1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1, 1],
+        [0, 1, 1, 1, 1, 1, 1, 0],
+        [0, 0, 1, 1, 1, 1, 0, 0],
+        [0, 0, 0, 1, 1, 0, 0, 0],
+      ];
+      const pxSize = 4;
+      const startX = Math.round(W / 2 - (heart[0].length * pxSize) / 2);
+      const startY = 105;
+
+      for (let r = 0; r < heart.length; r++) {
+        for (let c = 0; c < heart[r].length; c++) {
+          if (heart[r][c]) {
+            ctx.fillRect(startX + c * pxSize, startY + r * pxSize, pxSize, pxSize);
+          }
+        }
+      }
+    }
+
+    drawInitialArt();
+
+    // Drawing interaction (click & drag)
+    let isDrawing = false;
+    let hasDoodled = false;
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = W / rect.width;
+      const scaleY = H / rect.height;
+      return {
+        x: Math.round((e.clientX - rect.left) * scaleX),
+        y: Math.round((e.clientY - rect.top) * scaleY)
+      };
+    }
+
+    function drawPixel(pos) {
+      ctx.fillStyle = '#111111';
+      // 2x2 retro pixel block
+      ctx.fillRect(pos.x - 1, pos.y - 1, 2, 2);
+      if (!hasDoodled && hint) {
+        hint.style.opacity = '0';
+        hasDoodled = true;
+      }
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      isDrawing = true;
+      canvas.setPointerCapture(e.pointerId);
+      drawPixel(getPos(e));
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!isDrawing) return;
+      drawPixel(getPos(e));
+    });
+
+    function stopDrawing(e) {
+      if (isDrawing) {
+        isDrawing = false;
+        try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+    }
+
+    canvas.addEventListener('pointerup', stopDrawing);
+    canvas.addEventListener('pointercancel', stopDrawing);
+  }
+
+  // 2. Interactive Kinetic Typography for "Max"
   function initKineticTypography() {
     const chars = document.querySelectorAll('[data-char]');
     const hero = document.querySelector('[data-hero]');
     if (!chars.length || !hero) return;
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (window.matchMedia('(pointer: coarse)').matches) return; // Touch devices fallback to hover styles
+    if (window.matchMedia('(pointer: coarse)').matches) return;
 
-    // State for each character: current and target displacement
     const charStates = Array.from(chars).map((el) => ({
       el,
       x: 0,
@@ -27,41 +120,30 @@
       targetRot: 0
     }));
 
-    let mouseX = -9999;
-    let mouseY = -9999;
     let isTracking = false;
     let animId = null;
 
     hero.addEventListener('pointerenter', () => { isTracking = true; });
     hero.addEventListener('pointerleave', () => {
       isTracking = false;
-      charStates.forEach(s => {
-        s.targetX = 0;
-        s.targetY = 0;
-        s.targetRot = 0;
-      });
+      charStates.forEach(s => { s.targetX = 0; s.targetY = 0; s.targetRot = 0; });
     });
 
     hero.addEventListener('pointermove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-
       charStates.forEach((state) => {
         const rect = state.el.getBoundingClientRect();
         const centerX = rect.left + rect.width / 2;
         const centerY = rect.top + rect.height / 2;
-        const dx = mouseX - centerX;
-        const dy = mouseY - centerY;
+        const dx = e.clientX - centerX;
+        const dy = e.clientY - centerY;
         const dist = Math.hypot(dx, dy);
-
-        const radius = 220; // magnetic influence radius
+        const radius = 200;
 
         if (dist < radius && isTracking) {
           const power = Math.pow(1 - dist / radius, 1.8);
-          // Gently attract toward pointer with slight tilt
-          state.targetX = (dx / dist) * power * 24;
-          state.targetY = (dy / dist) * power * 18;
-          state.targetRot = (dx / radius) * power * 14;
+          state.targetX = (dx / dist) * power * 20;
+          state.targetY = (dy / dist) * power * 15;
+          state.targetRot = (dx / radius) * power * 12;
         } else {
           state.targetX = 0;
           state.targetY = 0;
@@ -75,46 +157,33 @@
       }
     });
 
-    // Spring physics loop
-    const k = 140; // stiffness
-    const c = 16;  // damping
+    const k = 140;
+    const c = 16;
     let lastTime = performance.now();
 
     function updatePhysics(now) {
       const dt = Math.min((now - lastTime) / 1000, 0.032);
       lastTime = now;
-
-      let hasActiveMotion = false;
+      let hasMotion = false;
 
       charStates.forEach((s) => {
-        // X-axis spring
         const fx = -k * (s.x - s.targetX) - c * s.vx;
         s.vx += fx * dt;
         s.x += s.vx * dt;
 
-        // Y-axis spring
         const fy = -k * (s.y - s.targetY) - c * s.vy;
         s.vy += fy * dt;
         s.y += s.vy * dt;
 
-        // Rotation spring
         const fRot = -k * (s.rot - s.targetRot) - c * s.vRot;
         s.vRot += fRot * dt;
         s.rot += s.vRot * dt;
 
-        // Check if settled
-        if (
-          Math.abs(s.vx) > 0.01 || Math.abs(s.x - s.targetX) > 0.01 ||
-          Math.abs(s.vy) > 0.01 || Math.abs(s.y - s.targetY) > 0.01 ||
-          Math.abs(s.vRot) > 0.01
-        ) {
-          hasActiveMotion = true;
-        }
-
+        if (Math.abs(s.vx) > 0.01 || Math.abs(s.x - s.targetX) > 0.01) hasMotion = true;
         s.el.style.transform = `translate3d(${s.x.toFixed(2)}px, ${s.y.toFixed(2)}px, 0) rotate(${s.rot.toFixed(2)}deg)`;
       });
 
-      if (hasActiveMotion || isTracking) {
+      if (hasMotion || isTracking) {
         animId = requestAnimationFrame(updatePhysics);
       } else {
         animId = null;
@@ -122,7 +191,31 @@
     }
   }
 
-  // 2. Smooth Scroll Trigger Handover to #work
+  // 3. 3D Tilt Perspective for the Clear Macintosh Rig
+  function initMacTilt() {
+    const stage = document.querySelector('[data-mac-stage]');
+    const rig = document.querySelector('[data-mac-rig]');
+    if (!stage || !rig) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+
+    stage.addEventListener('pointermove', (e) => {
+      const rect = stage.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 to 0.5
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+      const rotY = x * 10; // max 5 deg tilt
+      const rotX = -y * 8;
+      rig.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+    });
+
+    stage.addEventListener('pointerleave', () => {
+      rig.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    });
+  }
+
+  // 4. Smooth Scroll Handover into #work
   function initScrollHandover() {
     const hero = document.querySelector('[data-hero]');
     const canvas = document.querySelector('.hero__canvas');
@@ -154,7 +247,6 @@
 
       if (scrollY <= heroHeight + 50) {
         const p = Math.min(1, Math.max(0, scrollY / heroHeight));
-        // Subtle, elegant compression of the hero frame as work rises
         const scale = 1 - p * 0.04;
         const opacity = Math.max(0, 1 - p * 0.55);
         const translateY = p * 42;
@@ -173,7 +265,7 @@
     }, { passive: true });
   }
 
-  // 3. Live Time Clock on Status Pill
+  // 5. Live Local Clock
   function initClock() {
     const clockEl = document.querySelector('[data-clock]');
     if (!clockEl) return;
@@ -185,7 +277,7 @@
         minute: '2-digit',
         hour12: false
       }).format(new Date());
-      clockEl.textContent = `· ${timeStr} IST · Bengaluru, IN`;
+      clockEl.textContent = `${timeStr} IST · Bengaluru, India`;
     }
 
     update();
@@ -194,12 +286,16 @@
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
+      initMacDoodleCanvas();
       initKineticTypography();
+      initMacTilt();
       initScrollHandover();
       initClock();
     });
   } else {
+    initMacDoodleCanvas();
     initKineticTypography();
+    initMacTilt();
     initScrollHandover();
     initClock();
   }

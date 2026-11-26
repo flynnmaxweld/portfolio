@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Hero: Minimal, Spacious & Aesthetic with Interactive Kinetic Typography
-   Strictly minimal: luxurious whitespace, calibrated typography, zero clutter.
+   Hero: Minimal & Aesthetic with Interactive Vintage Clear Macintosh
+   Spacious editorial typography paired with a tangible, interactive classic.
    ========================================================================== */
 
 :root {
@@ -14,7 +14,7 @@
   --hero-accent: #B66A4B;
 }
 
-/* Full-viewport framed sanctuary with generous negative space */
+/* Full-viewport framed sanctuary */
 .hero,
 .motion .hero {
   position: relative;
@@ -49,7 +49,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Hero Canvas & Luxurious Spacing
+   Hero Canvas & Two-Column Grid
    -------------------------------------------------------------------------- */
 .hero__canvas {
   display: flex;
@@ -57,39 +57,48 @@
   justify-content: space-between;
   min-height: calc(100vh - var(--hero-inset) * 2);
   min-height: calc(100svh - var(--hero-inset) * 2);
-  padding: clamp(48px, 8vh, 96px) clamp(36px, 7vw, 110px);
+  padding: clamp(36px, 6vh, 64px) clamp(32px, 5vw, 84px);
   box-sizing: border-box;
+  gap: 32px;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(36px, 5vw, 72px);
+  margin: auto 0;
+  width: 100%;
 }
 
 /* --------------------------------------------------------------------------
-   Hero Body: Centered & Unhurried
+   Left Column: Pure Editorial Typography
    -------------------------------------------------------------------------- */
 .hero__body {
-  margin: auto 0;
-  max-width: 48rem;
   display: flex;
   flex-direction: column;
-  gap: clamp(20px, 3vh, 32px);
+  gap: clamp(16px, 2.5vh, 28px);
+  max-width: 44rem;
 }
 
 .hero__eyebrow {
   margin: 0;
   font-family: var(--text, "DM Sans", sans-serif);
-  font-size: clamp(0.85rem, 1.2vw, 1.05rem);
+  font-size: clamp(0.82rem, 1.1vw, 0.96rem);
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--hero-accent);
 }
 
-/* Interactive Magnetic Title */
+/* Interactive Kinetic Title */
 .hero__title {
   margin: 0;
   font-family: var(--display, "PP Fragment", serif);
   font-weight: 400;
-  font-size: clamp(5.5rem, 14vw, 11.5rem);
-  line-height: 0.85;
-  letter-spacing: -0.045em;
+  font-size: clamp(4.8rem, 11vw, 9.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
   color: var(--hero-ink);
   text-transform: uppercase;
   user-select: none;
@@ -110,71 +119,141 @@
 .hero__statement {
   margin: 0;
   font-family: var(--text, "DM Sans", sans-serif);
-  font-size: clamp(1.2rem, 1.9vw, 1.65rem);
+  font-size: clamp(1.1rem, 1.6vw, 1.45rem);
   line-height: 1.5;
   letter-spacing: -0.015em;
   color: var(--hero-ink);
-  max-width: 38rem;
+  max-width: 36rem;
   text-wrap: pretty;
 }
 
-/* --------------------------------------------------------------------------
-   Quiet, Minimal Bottom Bar
-   -------------------------------------------------------------------------- */
-.hero__foot {
+.hero__actions {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding-top: 28px;
-  border-top: 1px solid var(--hero-border);
-  font-family: var(--text, "DM Sans", sans-serif);
-  font-size: 0.92rem;
+  gap: 20px;
+  margin-top: 8px;
 }
 
 .hero__scroll-cue {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  font-family: var(--text, "DM Sans", sans-serif);
+  font-size: 0.92rem;
   font-weight: 500;
   color: var(--hero-ink);
   text-decoration: none;
-  transition: color 0.2s ease, transform 0.2s ease;
+  padding: 8px 18px;
+  border-radius: 30px;
+  background: #FFFFFF;
+  border: 1px solid var(--hero-border);
+  box-shadow: 0 1px 3px rgba(22, 21, 19, 0.03);
+  transition: all 0.2s ease;
 }
 
 .hero__scroll-cue:hover {
   color: var(--hero-accent);
+  border-color: rgba(22, 21, 19, 0.18);
   transform: translateY(2px);
 }
 
 .hero__scroll-arrow {
   display: inline-block;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.2s ease;
 }
 
 .hero__scroll-cue:hover .hero__scroll-arrow {
-  transform: translateY(3px);
+  transform: translateY(2px);
 }
 
-/* Minimal Interactive Status Pill */
+/* --------------------------------------------------------------------------
+   Right Column: Interactive Clear Acrylic Macintosh Rig
+   -------------------------------------------------------------------------- */
+.hero__stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  perspective: 1200px;
+}
+
+.hero__mac-rig {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  filter: drop-shadow(0 20px 40px rgba(36, 32, 28, 0.14));
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.15s ease-out;
+}
+
+.hero__mac-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Interactive MacPaint CRT Drawing Canvas */
+.hero__crt-screen {
+  position: absolute;
+  left: 30.65%;
+  top: 14.2%;
+  width: 45.65%;
+  height: 23.6%;
+  cursor: crosshair;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #DFE2DF; /* authentic 1-bit CRT phosphor off-white */
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.hero__doodle-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+.hero__doodle-hint {
+  position: absolute;
+  bottom: 4px;
+  right: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  font-size: 8px;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: 0.05em;
+  transition: opacity 0.3s ease;
+}
+
+.hero__crt-screen:hover .hero__doodle-hint {
+  opacity: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Quiet Minimal Footer Bar
+   -------------------------------------------------------------------------- */
+.hero__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 24px;
+  border-top: 1px solid var(--hero-border);
+  font-family: var(--text, "DM Sans", sans-serif);
+  font-size: 0.88rem;
+  color: var(--hero-ink-muted);
+}
+
 .hero__status-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--hero-ink-muted);
-  font-size: 0.86rem;
-  background: transparent;
-  padding: 6px 12px;
-  border-radius: 20px;
-  border: 1px solid transparent;
-  transition: all 0.25s ease;
-  cursor: default;
-}
-
-.hero__status-pill:hover {
-  background: #FFFFFF;
-  border-color: var(--hero-border);
-  color: var(--hero-ink);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 
 .hero__status-dot {
@@ -186,38 +265,38 @@
   display: inline-block;
 }
 
-.hero__status-extra {
-  color: var(--hero-ink-faint);
+.hero__location {
   font-variant-numeric: tabular-nums;
-  opacity: 0;
-  max-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  transition: opacity 0.25s ease, max-width 0.35s ease;
-}
-
-.hero__status-pill:hover .hero__status-extra {
-  opacity: 1;
-  max-width: 140px;
-  margin-left: 4px;
+  color: var(--hero-ink-faint);
 }
 
 /* --------------------------------------------------------------------------
-   Responsive Ergonomics
+   Responsive Layout (Mobile & Tablet)
    -------------------------------------------------------------------------- */
-@media (max-width: 768px) {
+@media (max-width: 960px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: left;
+  }
+  .hero__mac-rig {
+    max-width: 360px;
+  }
+}
+
+@media (max-width: 640px) {
   .hero__canvas {
-    padding: clamp(36px, 6vh, 60px) clamp(24px, 5vw, 40px);
+    padding: 28px 20px;
   }
   .hero__title {
-    font-size: clamp(4.5rem, 18vw, 7rem);
+    font-size: clamp(3.8rem, 17vw, 5.5rem);
   }
-  .hero__statement {
-    font-size: 1.15rem;
+  .hero__mac-rig {
+    max-width: 300px;
   }
   .hero__foot {
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: 12px;
   }
 }
