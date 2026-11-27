@@ -1,569 +1,143 @@
 /* ==========================================================================
-   Hero: Flynn Maxwel ("Learning how systems work. Designing how they feel.")
-   Exact reference match: warm linen paper, serif typography, copper circle PC,
-   hairline rule navigation and footer metadata.
+   Hero: Original Editorial Hero Layout (Without 3D WebGL Scene)
+   Warm paper card frame, monumental serif name, stacked uppercase roles,
+   and thoughtful intro paragraph from gsvarsha.vercel.app.
+   Zero 3D WebGL dollhouse, zero 460vh scroll locking.
    ========================================================================== */
 
 :root {
-  --hero-bg: #F5F1EE;
-  --hero-ink: #161513;
-  --hero-ink-muted: #666056;
-  --hero-accent: #A85A38;
-  --hero-rule: rgba(22, 21, 19, 0.12);
-  --hero-font-serif: var(--display, "PP Fragment Glare", "Times New Roman", serif);
-  --hero-font-sans: var(--text, "DM Sans", system-ui, sans-serif);
+  --inset: clamp(8px, 1vw, 14px);
+  --radius: clamp(14px, 1.6vw, 24px);
+  --name-size: min(9.4vw, 15.5svh);
+  --roles-size: var(--t-h1);
+  --type-y: 35%;
+  --roles-y: 27%;
 }
 
-/* Full-viewport warm linen frame */
-.hero,
-.motion .hero {
+.hero {
   position: relative;
   z-index: 1;
-  min-height: 100vh;
-  min-height: 100svh;
-  background: var(--hero-bg);
-  box-sizing: border-box;
+}
+
+/* the frame: a card of paper inset from the page */
+.hero__frame {
+  position: relative;
+  height: calc(100vh - var(--inset) * 2);
+  height: calc(100svh - var(--inset) * 2);
+  margin: var(--inset);
   overflow: hidden;
+  border-radius: var(--radius);
+  background: linear-gradient(170deg, #E6D3C3 0%, #EADFD2 40%, #F1EBE2 100%);
+  box-shadow: 0 0 0 1px rgba(36, 34, 31, 0.05);
 }
 
-.motion .hero__pin,
-.hero__pin {
-  position: relative !important;
-  height: auto !important;
-  top: auto !important;
-  overflow: visible !important;
+/* ---------- the name ---------- */
+.hero__name {
+  position: absolute;
+  left: 50%;
+  top: var(--type-y);
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: var(--name-size);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  text-align: center;
+  color: var(--ink);
+  margin: 0;
 }
 
-/* Work section slides cleanly on top of the hero during scroll trigger */
+/* a word sits in a mask so it can roll in and out of its own line */
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.07em 0.04em;
+  margin: -0.07em -0.04em;
+}
+
+.word,
+.roles__text {
+  display: inline-block;
+}
+
+/* ---------- roles + introduction ---------- */
+.hero__identity {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto minmax(0, 26rem);
+  justify-content: space-between;
+  align-items: end;
+  column-gap: 48px;
+  padding: clamp(32px, 6vh, 64px) calc(var(--gutter) + var(--inset));
+}
+
+.roles {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: var(--roles-size);
+  line-height: 0.98;
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0;
+}
+
+.roles__line {
+  display: block;
+}
+
+.intro {
+  max-width: 26rem;
+  margin: 0;
+  font-family: var(--text);
+  font-size: var(--t-lead);
+  line-height: 1.55;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+/* Reset negative margins on work section so it flows directly below */
 .work,
 .motion .work,
 .motion.work-live .work,
 .motion.work-row .work {
   margin-top: 0 !important;
   position: relative;
-  z-index: 3;
+  z-index: 2;
   background: var(--bg, #F3EFE7);
 }
 
-/* Dock hides over the hero and smoothly appears once scrolled past */
-.dock {
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  transform: translateY(-8px);
-}
-
-.dock.dock--visible,
-.is-scrolled .dock {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
-}
-
-/* --------------------------------------------------------------------------
-   Hero Canvas Layout
-   -------------------------------------------------------------------------- */
-.hero__canvas {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: clamp(24px, 4vh, 40px) clamp(28px, 5vw, 72px) clamp(20px, 3vh, 36px);
-  box-sizing: border-box;
-  gap: clamp(16px, 2.5vh, 32px);
-}
-
-/* --------------------------------------------------------------------------
-   1. Top Navigation Bar matching reference
-   -------------------------------------------------------------------------- */
-.hero__top-bar {
-  display: flex;
-  align-items: center;
-  gap: clamp(14px, 2vw, 28px);
-  width: 100%;
-}
-
-.hero__brand {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  font-family: var(--hero-font-serif);
-  font-size: 1.25rem;
-  font-weight: 400;
-  color: var(--hero-ink);
-}
-
-.hero__dash {
-  color: rgba(22, 21, 19, 0.4);
-  font-weight: 300;
-}
-
-.hero__logo {
-  color: var(--hero-ink);
-  text-decoration: none;
-  letter-spacing: 0.04em;
-}
-
-.hero__top-rule {
-  flex: 1;
-  height: 1px;
-  background: var(--hero-rule);
-}
-
-.hero__nav-links {
-  display: flex;
-  align-items: center;
-  gap: clamp(16px, 2.2vw, 28px);
-  font-family: var(--hero-font-sans);
-  font-size: 0.95rem;
-  font-weight: 400;
-}
-
-.hero__nav-link {
-  color: var(--hero-ink);
-  text-decoration: none;
-  transition: opacity 0.2s ease;
-}
-
-.hero__nav-link:hover {
-  opacity: 0.6;
-}
-
-.hero__nav-circle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid var(--hero-rule);
-  color: var(--hero-ink);
-  text-decoration: none;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.hero__nav-circle:hover {
-  background: var(--hero-ink);
-  border-color: var(--hero-ink);
-  color: #FFFFFF;
-  transform: scale(1.08);
-}
-
-/* --------------------------------------------------------------------------
-   2. Main Hero Stage (2-Column Grid)
-   -------------------------------------------------------------------------- */
-.hero__main {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
-  align-items: center;
-  gap: clamp(24px, 4vw, 56px);
-  width: 100%;
-  margin: auto 0;
-  position: relative;
-  z-index: 2;
-}
-
-/* Left Column: Headline, Bio & CTA buttons */
-.hero__header {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(16px, 2.6vh, 26px);
-  max-width: 52rem;
-  will-change: transform, opacity;
-}
-
-.hero__headline {
-  margin: 0;
-  font-family: var(--hero-font-serif);
-  font-weight: 400;
-  font-size: clamp(2.8rem, 4.8vw, 4.85rem);
-  line-height: 1.04;
-  letter-spacing: -0.035em;
-  color: var(--hero-ink);
-  display: flex;
-  flex-direction: column;
-}
-
-.hero__line {
-  display: block;
-}
-
-.hero__line--italic {
-  font-style: italic;
-  color: var(--hero-accent);
-  margin-top: 2px;
-  white-space: nowrap;
-}
-
-.hero__bio {
-  margin: 0;
-  font-family: var(--hero-font-sans);
-  font-size: clamp(1.02rem, 1.35vw, 1.2rem);
-  line-height: 1.5;
-  color: var(--hero-ink-muted);
-  max-width: 32rem;
-  letter-spacing: -0.01em;
-}
-
-.hero__actions {
-  display: flex;
-  align-items: center;
-  gap: clamp(16px, 2vw, 24px);
-  margin-top: clamp(8px, 1.6vh, 16px);
-}
-
-.hero__btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 13px 24px;
-  background: var(--hero-ink);
-  color: #FFFFFF;
-  border-radius: 999px;
-  font-family: var(--hero-font-sans);
-  font-size: 0.92rem;
-  font-weight: 500;
-  text-decoration: none;
-  box-shadow: 0 4px 14px rgba(22, 21, 19, 0.12);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, box-shadow 0.25s ease;
-}
-
-.hero__btn-primary:hover {
-  transform: translateY(-2px);
-  background: #2B2824;
-  box-shadow: 0 8px 24px rgba(22, 21, 19, 0.2);
-}
-
-.hero__btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--hero-ink-muted);
-  text-decoration: none;
-  font-family: var(--hero-font-sans);
-  font-size: 0.95rem;
-  font-weight: 400;
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.hero__btn-secondary:hover {
-  color: var(--hero-ink);
-  transform: translateX(3px);
-}
-
-/* --------------------------------------------------------------------------
-   3. Right Column: Layered High-Res Macintosh with Copper Sphere & Ambient Shadows
-   -------------------------------------------------------------------------- */
-.hero__pc-stage {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  width: 100%;
-  margin: 0;
-  perspective: 1200px;
-  will-change: transform;
-}
-
-/* Layer 1: Ambient Copper Sphere Backdrop with Counter-Parallax */
-.hero__pc-backdrop {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  will-change: transform;
-}
-
-.hero__copper-disk {
-  position: absolute;
-  right: 14%;
-  top: 8%;
-  width: clamp(200px, 24vw, 340px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 36% 36%, #8C4F33 0%, #A25A37 38%, #B76842 68%, #C87E58 100%);
-  box-shadow: 0 12px 48px rgba(140, 79, 51, 0.16);
-  pointer-events: none;
-}
-
-/* Layer 2: Pristine Transparent Acrylic Macintosh Rig */
-.hero__pc-wrapper {
-  position: relative;
-  z-index: 2;
-  width: clamp(290px, 33vw, 460px);
-  aspect-ratio: 694 / 840;
-  cursor: pointer;
-  transform-style: preserve-3d;
-  will-change: transform;
-  transition: transform 0.15s ease-out;
-}
-
-.hero__pc-img {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-  pointer-events: none;
-  user-select: none;
-}
-
-/* Layer 3: Dual-Mode Interactive CRT Screen Display */
-.hero__pc-display {
-  position: absolute;
-  left: 19.45%;
-  top: 8.45%;
-  width: 58.79%;
-  height: 35.24%;
-  z-index: 3;
-  border-radius: 20px 20px 15px 15px;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-/* Mode A: Dark Glowing Wave Display */
-.hero__screen-dark {
-  position: absolute;
-  inset: 0;
-  background: #141312;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.85);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s ease;
-  opacity: 1;
-}
-
-.hero__pc-wave {
-  width: 78%;
-  height: 65%;
-  overflow: visible;
-}
-
-.hero__wave-line {
-  stroke-dasharray: 300;
-  stroke-dashoffset: 0;
-  animation: waveFloat 3.6s ease-in-out infinite alternate;
-}
-
-@keyframes waveFloat {
-  0% {
-    d: path("M 15 35 Q 45 14, 75 35 T 135 35");
-    opacity: 0.88;
+/* ---------- small screens ---------- */
+@media (max-width: 760px) {
+  .hero {
+    --name-size: min(19vw, 12svh);
+    --type-y: 28%;
+    --roles-size: min(var(--t-h1), 7.6vw);
   }
-  50% {
-    d: path("M 15 35 Q 45 28, 75 35 T 135 35");
-    opacity: 1;
-  }
-  100% {
-    d: path("M 15 35 Q 45 48, 75 35 T 135 35");
-    opacity: 0.92;
-  }
-}
 
-/* Mode B: Vintage 1984 "hello" Signature Stroke */
-.hero__screen-hello {
-  position: absolute;
-  left: 14.5%;
-  top: 23.5%;
-  width: 80.5%;
-  height: 64.2%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s ease;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.hero__pc-hello {
-  width: 84%;
-  height: auto;
-  overflow: visible;
-}
-
-.hero__pc-hello path {
-  stroke-dasharray: 1005;
-  stroke-dashoffset: 1005;
-  animation: draw-hello 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
-}
-
-@keyframes draw-hello {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-/* Mode toggle switching */
-[data-mode="wave"] .hero__screen-dark {
-  opacity: 1;
-  transform: scale(1);
-}
-
-[data-mode="wave"] .hero__screen-hello {
-  opacity: 0;
-  transform: scale(0.96);
-  pointer-events: none;
-}
-
-[data-mode="hello"] .hero__screen-dark {
-  opacity: 0;
-  transform: scale(1.04);
-  pointer-events: none;
-}
-
-[data-mode="hello"] .hero__screen-hello {
-  opacity: 1;
-  transform: scale(1);
-  pointer-events: auto;
-}
-
-/* Layer 4: Multi-Layered Soft Ambient Grounding Table Shadows */
-.hero__pc-shadows {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.hero__shadow-tight {
-  position: absolute;
-  bottom: 0px;
-  left: 6%;
-  right: 4%;
-  height: 12px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(30, 24, 18, 0.34) 0%, rgba(30, 24, 18, 0) 72%);
-  filter: blur(4px);
-}
-
-.hero__shadow-ambient {
-  position: absolute;
-  bottom: -6px;
-  left: -2%;
-  right: -2%;
-  height: 24px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(42, 34, 26, 0.16) 0%, rgba(42, 34, 26, 0) 70%);
-  filter: blur(8px);
-}
-
-.hero__shadow-table {
-  position: absolute;
-  bottom: -16px;
-  left: -14%;
-  right: -10%;
-  height: 44px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(168, 90, 56, 0.08) 0%, rgba(32, 26, 20, 0.05) 50%, transparent 75%);
-  filter: blur(14px);
-}
-
-/* --------------------------------------------------------------------------
-   4. Bottom Minimal Bar matching reference
-   -------------------------------------------------------------------------- */
-.hero__foot {
-  display: flex;
-  align-items: center;
-  gap: clamp(14px, 2vw, 28px);
-  width: 100%;
-  font-family: var(--hero-font-sans);
-  font-size: 0.88rem;
-  color: var(--hero-ink-muted);
-  will-change: transform, opacity;
-}
-
-.hero__foot-meta {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  white-space: nowrap;
-}
-
-.hero__foot-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--hero-accent);
-  display: inline-block;
-}
-
-.hero__foot-slash {
-  color: rgba(22, 21, 19, 0.28);
-}
-
-.hero__foot-rule {
-  flex: 1;
-  height: 1px;
-  background: var(--hero-rule);
-}
-
-.hero__foot-location {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  white-space: nowrap;
-}
-
-.hero__foot-sep {
-  color: rgba(22, 21, 19, 0.32);
-}
-
-/* --------------------------------------------------------------------------
-   5. Responsive Breakpoints
-   -------------------------------------------------------------------------- */
-@media (max-width: 959px) {
-  .hero__main {
+  .hero__identity {
     grid-template-columns: 1fr;
-    gap: clamp(28px, 4.5vh, 44px);
-    margin: auto 0;
+    row-gap: 20px;
+    padding: clamp(24px, 4vh, 40px) 24px;
   }
-  .hero__pc-stage {
-    justify-content: center;
-  }
-  .hero__pc-wrapper {
-    width: clamp(280px, 72vw, 420px);
-  }
-  .hero__headline {
-    font-size: clamp(2.8rem, 8vw, 4.2rem);
-  }
-}
 
-@media (max-width: 640px) {
-  .hero__canvas {
-    padding: 20px 20px 24px;
-    gap: 24px;
+  .roles {
+    align-items: flex-start;
+    text-align: left;
   }
-  .hero__nav-links .hero__nav-link {
-    display: none;
-  }
-  .hero__headline {
-    font-size: clamp(2rem, 9.2vw, 2.9rem);
-    line-height: 1.08;
-  }
-  .hero__line--italic {
-    white-space: normal;
-  }
-  .hero__bio {
-    font-size: 0.98rem;
-    line-height: 1.48;
-  }
-  .hero__pc-wrapper {
-    width: 100%;
-    max-width: 320px;
-  }
-  .hero__foot {
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 12px 16px;
-  }
-  .hero__foot-rule {
-    display: none;
+
+  .intro {
+    max-width: 100%;
+    font-size: var(--t-body);
   }
 }
