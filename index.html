@@ -115,28 +115,52 @@
                   <path d="M 2.5 9.5 L 9.5 2.5 M 9.5 2.5 H 4.5 M 9.5 2.5 V 7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
-              <a class="hero__btn-secondary" href="#about">
+              <a class="hero__btn-secondary" href="#work" data-scroll-cue>
                 <span class="hero__dash" aria-hidden="true">—</span>
                 <span>Playground</span>
               </a>
             </div>
           </div>
 
-          <!-- Right: The Transparent Macintosh Computer with Copper Gradient Circle -->
+          <!-- Right: High-Res Layered Macintosh Stage -->
           <div class="hero__pc-stage" data-hero-pc-stage>
-            <div class="hero__pc-wrapper" data-hero-pc title="Flynn Maxwel Hardware Specimen">
-              <!-- Clear Acrylic Macintosh with Gradient Circle & Contact Shadow -->
-              <img class="hero__pc-img" src="assets/hero-fm-pc.png" alt="Clear acrylic vintage Macintosh 128K computer with keyboard and mouse" width="570" height="310" decoding="async">
+            
+            <!-- Layer 1: Ambient Copper Gradient Sphere (Independent 3D Parallax Layer) -->
+            <div class="hero__pc-backdrop" data-hero-pc-backdrop aria-hidden="true">
+              <div class="hero__copper-disk"></div>
+            </div>
+
+            <!-- Layer 2: Pristine Transparent Acrylic Macintosh Rig -->
+            <div class="hero__pc-wrapper" data-hero-pc title="Click to toggle display mode">
+              <!-- Ultra High-Res Transparent Macintosh 128K Chassis -->
+              <img class="hero__pc-img" src="assets/hero-mac-pristine.png" alt="Clear acrylic vintage Macintosh 128K computer with keyboard and mouse" width="694" height="840" decoding="async">
               
-              <!-- CRT Screen with Animated Glowing Sine Wave -->
-              <div class="hero__pc-screen" data-pc-screen aria-hidden="true">
-                <div class="hero__pc-crt">
+              <!-- Layer 3: Interactive Dual-Mode CRT Screen Overlay -->
+              <div class="hero__pc-display" data-pc-display data-mode="wave" aria-hidden="true">
+                <!-- Mode A: Dark Illuminated Sine Wave Display -->
+                <div class="hero__screen-dark">
                   <svg class="hero__pc-wave" viewBox="0 0 140 70" fill="none">
-                    <path class="hero__wave-line" d="M 15 35 Q 45 12, 75 35 T 135 35" stroke="rgba(255, 255, 255, 0.9)" stroke-width="2" stroke-linecap="round" />
+                    <path class="hero__wave-line" d="M 15 35 Q 45 14, 75 35 T 135 35" stroke="rgba(255, 255, 255, 0.92)" stroke-width="2.2" stroke-linecap="round" />
+                  </svg>
+                </div>
+
+                <!-- Mode B: Vintage 1984 "hello" Signature Stroke -->
+                <div class="hero__screen-hello">
+                  <svg class="hero__pc-hello" viewBox="0 0 267 97" fill="none" aria-label="hello">
+                    <path d="M 0 74.325 C 18.167 62.158 43.5 45.44 51.5 23.39 C 58.492 4.119 50.501 -5.108 42.5 2.873 C 31 14.344 32.5 56.886 29 84.825 C 30.167 70.194 35.5 46.045 54.5 46.825 C 71.5 47.523 51.613 80.809 65 84.825 C 91.667 92.825 117 45.325 98.5 45.325 C 84.5 45.325 69.5 80.959 98.5 84.825 C 132.25 89.325 157 8.325 139 8.325 C 124 8.325 109 81.325 136.5 83.325 C 173.618 86.025 194.5 11.325 177 9.325 C 159.5 7.325 147 83.5 173.5 83.5 C 194.155 83.5 192 63.386 212.5 48.386 C 204 51.386 184.012 77.95 209.5 85 C 234.425 88.012 239.5 45.325 219.5 46.825 C 207.025 47.761 221 72.825 257 49.325" 
+                      stroke="#111111" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
                 </div>
               </div>
+
+              <!-- Layer 4: Multi-Layered Soft Ambient Grounding Shadow on Table Floor -->
+              <div class="hero__pc-shadows" aria-hidden="true">
+                <div class="hero__shadow-tight"></div>
+                <div class="hero__shadow-ambient"></div>
+                <div class="hero__shadow-table"></div>
+              </div>
             </div>
+
           </div>
         </div>
 
