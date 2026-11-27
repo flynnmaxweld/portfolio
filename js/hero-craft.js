@@ -1,7 +1,10 @@
 /**
  * hero-craft.js
- * Vintage Transparent Macintosh: 3D Spring Tilt & Smooth Scroll Handover into #work.
- * Pure vanilla JS, 120fps GPU accelerated, zero external dependencies.
+ * Flynn Maxwel Hero Section:
+ * 1. 3D Spring Perspective Tilt on the Acrylic Macintosh
+ * 2. Floating Animated Sine Wave on CRT Screen with interactive pulse
+ * 3. Smooth Scroll Handover into #work WebGL Gallery
+ * 4. Quiet Dock Navigation auto-reveal on scroll
  */
 (() => {
   // 1. Interactive 3D Spring Tilt on the Macintosh
@@ -71,8 +74,8 @@
       const dy = (e.clientY - centerY) / (window.innerHeight / 2);
 
       // Subtle, tactile 3D perspective tilt
-      targetRotY = Math.max(-8, Math.min(8, dx * 7));
-      targetRotX = Math.max(-6, Math.min(6, -dy * 5));
+      targetRotY = Math.max(-7, Math.min(7, dx * 6));
+      targetRotX = Math.max(-5, Math.min(5, -dy * 5));
 
       if (!animId) {
         lastTime = performance.now();
@@ -81,27 +84,30 @@
     });
   }
 
-  // 2. Interactive "hello" Drawing & Re-play
-  function initHelloReplay() {
+  // 2. Interactive Sine Wave Ripple on Click
+  function initWaveInteraction() {
     const pcWrapper = document.querySelector('[data-hero-pc]');
-    const helloPath = document.querySelector('.hero__pc-hello path');
-    if (!pcWrapper || !helloPath) return;
+    const waveLine = document.querySelector('.hero__wave-line');
+    if (!pcWrapper || !waveLine) return;
 
     pcWrapper.addEventListener('click', () => {
-      // Re-trigger the handwritten stroke animation
-      helloPath.style.animation = 'none';
-      void helloPath.offsetHeight; // trigger reflow
-      helloPath.style.animation = 'draw-hello 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards';
+      waveLine.style.animation = 'none';
+      void waveLine.offsetHeight; // trigger reflow
+      waveLine.style.animation = 'waveFloat 1.2s ease-in-out 3 alternate';
+      setTimeout(() => {
+        waveLine.style.animation = 'waveFloat 3.6s ease-in-out infinite alternate';
+      }, 3600);
     });
   }
 
-  // 3. Smooth Scroll Handover & Zoom Handover to #work
+  // 3. Smooth Scroll Handover into #work & Dock Reveal
   function initScrollHandover() {
     const hero = document.querySelector('[data-hero]');
     const head = document.querySelector('[data-hero-head]');
     const pcStage = document.querySelector('[data-hero-pc-stage]');
     const foot = document.querySelector('[data-hero-foot]');
     const workSection = document.querySelector('[data-work]');
+    const dock = document.querySelector('.dock');
     const cue = document.querySelector('[data-scroll-cue]');
 
     if (!hero || !workSection) return;
@@ -120,29 +126,41 @@
 
     if (cue) cue.addEventListener('click', scrollToWork);
 
-    if (reduceMotion) return;
-
     let ticking = false;
 
     function onScroll() {
       const scrollY = window.scrollY;
       const heroHeight = hero.offsetHeight || window.innerHeight;
 
+      // Reveal dock when leaving the hero frame
+      if (dock) {
+        if (scrollY > heroHeight * 0.4) {
+          dock.classList.add('dock--visible');
+        } else {
+          dock.classList.remove('dock--visible');
+        }
+      }
+
+      if (reduceMotion) {
+        ticking = false;
+        return;
+      }
+
       if (scrollY <= heroHeight + 50) {
         const p = Math.min(1, Math.max(0, scrollY / (heroHeight * 0.75)));
 
         // Header slides up and gracefully fades
         if (head) {
-          const headY = -p * 70;
+          const headY = -p * 60;
           const headOpacity = Math.max(0, 1 - p * 1.4);
           head.style.transform = `translate3d(0, ${headY.toFixed(2)}px, 0)`;
           head.style.opacity = headOpacity.toFixed(3);
         }
 
-        // The Macintosh zooms in toward the CRT screen on the stage container
+        // The Macintosh zooms in toward the CRT screen
         if (pcStage) {
-          const pcY = -p * 60;
-          const pcScale = 1 + p * 0.22;
+          const pcY = -p * 50;
+          const pcScale = 1 + p * 0.2;
           pcStage.style.transform = `translate3d(0, ${pcY.toFixed(2)}px, 0) scale(${pcScale.toFixed(4)})`;
         }
 
@@ -159,38 +177,20 @@
         ticking = true;
       }
     }, { passive: true });
-  }
-
-  // 4. Live Clock on Status Pill
-  function initClock() {
-    const clockEl = document.querySelector('[data-clock]');
-    if (!clockEl) return;
-
-    function update() {
-      const timeStr = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Asia/Kolkata',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false
-      }).format(new Date());
-      clockEl.textContent = `· ${timeStr} IST · Bengaluru, IN`;
-    }
-
-    update();
-    setInterval(update, 10000);
+    
+    // Initial check
+    onScroll();
   }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       initMacintosh3DTilt();
-      initHelloReplay();
+      initWaveInteraction();
       initScrollHandover();
-      initClock();
     });
   } else {
     initMacintosh3DTilt();
-    initHelloReplay();
+    initWaveInteraction();
     initScrollHandover();
-    initClock();
   }
 })();
