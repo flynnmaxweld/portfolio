@@ -97,13 +97,37 @@
 }
 
 .intro {
-  max-width: 26rem;
+  max-width: 28rem;
   margin: 0;
   font-family: var(--text);
   font-size: var(--t-lead);
   line-height: 1.55;
   color: var(--ink);
   text-wrap: pretty;
+}
+
+.intro__quote {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.14em;
+  line-height: 1.32;
+  margin-bottom: 0.55em;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.intro__quote em {
+  font-style: italic;
+  font-family: var(--display);
+  color: var(--accent, #B66A4B);
+}
+
+.intro__bio {
+  display: block;
+  font-family: var(--text);
+  font-size: 0.9em;
+  line-height: 1.5;
+  color: var(--ink-muted, #5C564C);
 }
 
 /* Reset negative margins on work section so it flows directly below */
