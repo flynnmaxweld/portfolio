@@ -99,7 +99,7 @@
   function initScrollHandover() {
     const hero = document.querySelector('[data-hero]');
     const head = document.querySelector('[data-hero-head]');
-    const pcWrapper = document.querySelector('[data-hero-pc]');
+    const pcStage = document.querySelector('[data-hero-pc-stage]');
     const foot = document.querySelector('[data-hero-foot]');
     const workSection = document.querySelector('[data-work]');
     const cue = document.querySelector('[data-scroll-cue]');
@@ -139,11 +139,11 @@
           head.style.opacity = headOpacity.toFixed(3);
         }
 
-        // The Macintosh zooms in toward the CRT screen
-        if (pcWrapper) {
-          const pcY = -p * 80;
+        // The Macintosh zooms in toward the CRT screen on the stage container
+        if (pcStage) {
+          const pcY = -p * 60;
           const pcScale = 1 + p * 0.22;
-          pcWrapper.style.transform = `translate3d(0, ${pcY.toFixed(2)}px, 0) scale(${pcScale.toFixed(4)})`;
+          pcStage.style.transform = `translate3d(0, ${pcY.toFixed(2)}px, 0) scale(${pcScale.toFixed(4)})`;
         }
 
         if (foot) {
