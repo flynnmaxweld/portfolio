@@ -72,25 +72,37 @@
   </header>
 
   <main id="top">
-    <!-- Original Hero Section (Without 3D WebGL scene) -->
+    <!-- Editorial Hero: Minimal, Grounded & Crafted (Zero 3D clutter) -->
     <section class="hero" aria-labelledby="hero-name" data-hero>
       <div class="hero__frame" data-frame>
 
-        <h1 class="hero__name" id="hero-name" data-name>
-          <span class="mask"><span class="word" data-word>Flynn</span></span><br>
-          <span class="mask"><span class="word" data-word>Maxwel</span></span>
-        </h1>
-
-        <div class="hero__identity" data-identity>
-          <p class="roles">
-            <span class="mask roles__line"><span class="roles__text" data-role>Product Engineer</span></span>
-            <span class="mask roles__line roles__line--2"><span class="roles__text" data-role>Interface Craftsman</span></span>
-          </p>
-          <div class="intro" data-intro>
-            <span class="intro__quote">“Learning how systems work. <em>Designing how they feel.</em>”</span>
-            <span class="intro__bio">Product engineering, intelligent systems and thoughtful digital experiences.</span>
+        <!-- Main Headline & Statement -->
+        <div class="hero__main">
+          <div class="hero__lead-group">
+            <span class="hero__tag">Product Engineer &amp; Interface Craftsman</span>
+            <h1 class="hero__headline" id="hero-name">
+              <span>Learning how systems work.</span>
+              <em class="hero__headline-accent">Designing how they feel.</em>
+            </h1>
+            <p class="hero__statement">
+              Designing and engineering digital products with relentless focus on interaction feel, systems architecture, and tactile simplicity.
+            </p>
           </div>
         </div>
+
+        <!-- Bottom Status & Navigation Bar -->
+        <footer class="hero__foot" data-identity>
+          <div class="hero__status">
+            <span class="hero__status-dot" aria-hidden="true"></span>
+            <span>Available for select engineering commissions</span>
+            <span class="hero__status-sep" aria-hidden="true">·</span>
+            <span>Bengaluru, IN</span>
+          </div>
+          <a class="hero__scroll-cue" href="#work">
+            <span>Selected Work</span>
+            <span class="hero__scroll-arrow" aria-hidden="true">&darr;</span>
+          </a>
+        </footer>
 
       </div>
     </section>

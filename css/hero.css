@@ -1,17 +1,15 @@
 /* ==========================================================================
-   Hero: Original Editorial Hero Layout (Without 3D WebGL Scene)
-   Warm paper card frame, monumental serif name, stacked uppercase roles,
-   and thoughtful intro paragraph from gsvarsha.vercel.app.
-   Zero 3D WebGL dollhouse, zero 460vh scroll locking.
+   Hero: Editorial, Minimal & Crafted
+   Pure typography, generous whitespace, warm paper materiality.
+   Zero 3D dollhouse/desk setup, zero scroll locking.
    ========================================================================== */
 
 :root {
-  --inset: clamp(8px, 1vw, 14px);
-  --radius: clamp(14px, 1.6vw, 24px);
-  --name-size: min(9.4vw, 15.5svh);
-  --roles-size: var(--t-h1);
-  --type-y: 35%;
-  --roles-y: 27%;
+  --inset: clamp(8px, 1.2vw, 16px);
+  --radius: clamp(14px, 1.8vw, 24px);
+  --terra: #B66A4B;
+  --ink: #161513;
+  --ink-soft: #5C564C;
 }
 
 .hero {
@@ -19,118 +17,152 @@
   z-index: 1;
 }
 
-/* the frame: a card of paper inset from the page */
+/* The frame: warm paper card inset from page edges */
 .hero__frame {
   position: relative;
-  height: calc(100vh - var(--inset) * 2);
-  height: calc(100svh - var(--inset) * 2);
+  min-height: calc(100vh - var(--inset) * 2);
+  min-height: calc(100svh - var(--inset) * 2);
   margin: var(--inset);
-  overflow: hidden;
   border-radius: var(--radius);
   background: linear-gradient(170deg, #E6D3C3 0%, #EADFD2 40%, #F1EBE2 100%);
   box-shadow: 0 0 0 1px rgba(36, 34, 31, 0.05);
-}
-
-/* ---------- the name ---------- */
-.hero__name {
-  position: absolute;
-  left: 50%;
-  top: var(--type-y);
-  z-index: 1;
-  transform: translate(-50%, -50%);
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: var(--name-size);
-  line-height: 0.94;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-  text-align: center;
-  color: var(--ink);
-  margin: 0;
-}
-
-/* a word sits in a mask so it can roll in and out of its own line */
-.mask {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  padding: 0.07em 0.04em;
-  margin: -0.07em -0.04em;
-}
-
-.word,
-.roles__text {
-  display: inline-block;
-}
-
-/* ---------- roles + introduction ---------- */
-.hero__identity {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: auto minmax(0, 26rem);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  align-items: end;
-  column-gap: 48px;
-  padding: clamp(32px, 6vh, 64px) calc(var(--gutter) + var(--inset));
+  padding: clamp(100px, 15vh, 150px) clamp(28px, 6vw, 96px) clamp(28px, 4.5vh, 48px);
+  overflow: hidden;
 }
 
-.roles {
-  display: inline-flex;
+/* Main typography core */
+.hero__main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 68rem;
+}
+
+.hero__lead-group {
+  display: flex;
   flex-direction: column;
   align-items: flex-start;
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: var(--roles-size);
-  line-height: 0.98;
-  letter-spacing: -0.012em;
-  text-transform: uppercase;
-  color: var(--ink);
-  margin: 0;
 }
 
-.roles__line {
+/* Eyebrow discipline */
+.hero__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--text, "DM Sans", sans-serif);
+  font-size: clamp(0.78rem, 0.88vw, 0.88rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: clamp(18px, 2.8vh, 32px);
+}
+
+/* Monumental headline */
+.hero__headline {
+  margin: 0;
+  font-family: var(--display, "PP Fragment Glare", serif);
+  font-weight: 400;
+  font-size: clamp(2.75rem, min(6.8vw, 11svh), 6.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.hero__headline span {
   display: block;
 }
 
-.intro {
-  max-width: 28rem;
-  margin: 0;
-  font-family: var(--text);
-  font-size: var(--t-lead);
-  line-height: 1.55;
-  color: var(--ink);
+.hero__headline em.hero__headline-accent {
+  display: block;
+  font-style: italic;
+  font-family: var(--display, "PP Fragment Glare", serif);
+  color: var(--terra);
+  margin-top: 0.04em;
+}
+
+/* Body statement */
+.hero__statement {
+  max-width: 38rem;
+  margin: clamp(24px, 3.5vh, 40px) 0 0;
+  font-family: var(--text, "DM Sans", sans-serif);
+  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+  line-height: 1.58;
+  color: var(--ink-soft);
   text-wrap: pretty;
 }
 
-.intro__quote {
-  display: block;
-  font-family: var(--display);
-  font-size: 1.14em;
-  line-height: 1.32;
-  margin-bottom: 0.55em;
-  letter-spacing: -0.015em;
+/* Bottom status & scroll navigation */
+.hero__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: clamp(24px, 4vh, 44px);
+  border-top: 1px solid rgba(36, 34, 31, 0.08);
+  font-family: var(--text, "DM Sans", sans-serif);
+  font-size: clamp(0.82rem, 0.95vw, 0.92rem);
   color: var(--ink);
 }
 
-.intro__quote em {
-  font-style: italic;
-  font-family: var(--display);
-  color: var(--accent, #B66A4B);
+.hero__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-soft);
 }
 
-.intro__bio {
-  display: block;
-  font-family: var(--text);
-  font-size: 0.9em;
-  line-height: 1.5;
-  color: var(--ink-muted, #5C564C);
+.hero__status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2E7D32;
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.16);
+  display: inline-block;
+  animation: pulse-status 2.8s ease-in-out infinite;
 }
 
-/* Reset negative margins on work section so it flows directly below */
+@keyframes pulse-status {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.9); }
+}
+
+.hero__status-sep {
+  opacity: 0.35;
+}
+
+.hero__scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  padding-block: 6px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.hero__scroll-cue:hover {
+  opacity: 0.65;
+  transform: translateY(2px);
+}
+
+.hero__scroll-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.hero__scroll-cue:hover .hero__scroll-arrow {
+  transform: translateY(3px);
+}
+
+/* Seamless document flow into the work section */
 .work,
 .motion .work,
 .motion.work-live .work,
@@ -141,27 +173,34 @@
   background: var(--bg, #F3EFE7);
 }
 
-/* ---------- small screens ---------- */
-@media (max-width: 760px) {
-  .hero {
-    --name-size: min(19vw, 12svh);
-    --type-y: 28%;
-    --roles-size: min(var(--t-h1), 7.6vw);
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hero__frame {
+    margin: 0;
+    border-radius: 0;
+    min-height: 100svh;
+    padding: clamp(84px, 14vh, 110px) 24px 28px;
   }
 
-  .hero__identity {
-    grid-template-columns: 1fr;
-    row-gap: 20px;
-    padding: clamp(24px, 4vh, 40px) 24px;
+  .hero__headline {
+    font-size: clamp(2.3rem, 9.2vw, 3.8rem);
   }
 
-  .roles {
+  .hero__statement {
+    font-size: 1rem;
+    margin-top: 20px;
+    line-height: 1.55;
+  }
+
+  .hero__foot {
+    flex-direction: column;
     align-items: flex-start;
-    text-align: left;
+    gap: 16px;
+    padding-top: 24px;
   }
 
-  .intro {
-    max-width: 100%;
-    font-size: var(--t-body);
+  .hero__status {
+    flex-wrap: wrap;
+    gap: 6px 10px;
   }
 }
