@@ -30,6 +30,7 @@
     })();
   </script>
   <script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a[href*='work/'], a[href*='index.html']"},"eagerness":"moderate"}]}</script>
+  <script defer src="js/hero-awwwards.js"></script>
   <script defer src="js/nav.js"></script>
   <script defer src="js/projects.js"></script>
   <script defer src="js/outro.js"></script>
@@ -72,23 +73,30 @@
   </header>
 
   <main id="top">
-    <!-- Ultra-Minimal Centered Editorial Hero -->
+    <!-- Awwwards-Level Kinetic Editorial Hero -->
     <section class="hero" aria-labelledby="hero-name" data-hero>
       <div class="hero__frame" data-frame>
 
+        <!-- Ambient WebGL Paper Lighting Canvas -->
+        <canvas class="hero__paper-canvas" aria-hidden="true" data-hero-canvas></canvas>
+
         <!-- Centered Typographic Subject -->
-        <div class="hero__center">
-          <h1 class="hero__headline" id="hero-name">
-            <span class="hero__headline-lead">Learning how systems work.</span>
-            <em class="hero__headline-accent">Designing how they feel.</em>
+        <div class="hero__center" data-hero-content>
+          <h1 class="hero__headline" id="hero-name" aria-label="Learning how systems work. Designing how they feel.">
+            <span class="hero__headline-lead" aria-hidden="true">
+              <span class="word">Learning</span> <span class="word">how</span> <span class="word">systems</span> <span class="word">work.</span>
+            </span>
+            <em class="hero__headline-accent" aria-hidden="true">
+              <span class="word">Designing</span> <span class="word">how</span> <span class="word">they</span> <span class="word">feel.</span>
+            </em>
           </h1>
-          <p class="hero__statement">
+          <p class="hero__statement" data-hero-statement>
             Product engineering, systems architecture, and tactile digital interfaces.
           </p>
         </div>
 
         <!-- Quiet Minimal Scroll Cue -->
-        <footer class="hero__foot">
+        <footer class="hero__foot" data-hero-foot>
           <a class="hero__scroll-cue" href="#work" aria-label="Scroll to selected work">
             <span class="hero__scroll-text">Selected Work</span>
             <span class="hero__scroll-arrow" aria-hidden="true">&darr;</span>
