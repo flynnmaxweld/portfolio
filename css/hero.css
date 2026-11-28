@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Hero: Editorial, Minimal & Crafted
-   Pure typography, generous whitespace, warm paper materiality.
-   Zero 3D dollhouse/desk setup, zero scroll locking.
+   Hero: Ultra-Minimal & Restrained Editorial
+   Centered optical balance, monumental serif typography, generous negative space.
+   Zero 3D dollhouses, zero widgets, zero synthetic noise.
    ========================================================================== */
 
 :root {
@@ -9,7 +9,7 @@
   --radius: clamp(14px, 1.8vw, 24px);
   --terra: #B66A4B;
   --ink: #161513;
-  --ink-soft: #5C564C;
+  --ink-soft: #635D52;
 }
 
 .hero {
@@ -30,36 +30,20 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(100px, 15vh, 150px) clamp(28px, 6vw, 96px) clamp(28px, 4.5vh, 48px);
+  align-items: center;
+  padding: clamp(80px, 12vh, 120px) clamp(24px, 5vw, 64px) clamp(24px, 4vh, 40px);
+  text-align: center;
   overflow: hidden;
 }
 
-/* Main typography core */
-.hero__main {
+/* Centered typographic core with optical elevation */
+.hero__center {
+  margin: auto 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  max-width: 68rem;
-}
-
-.hero__lead-group {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-/* Eyebrow discipline */
-.hero__tag {
-  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-family: var(--text, "DM Sans", sans-serif);
-  font-size: clamp(0.78rem, 0.88vw, 0.88rem);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  margin-bottom: clamp(18px, 2.8vh, 32px);
+  max-width: 58rem;
+  padding-top: clamp(10px, 2vh, 30px);
 }
 
 /* Monumental headline */
@@ -67,90 +51,64 @@
   margin: 0;
   font-family: var(--display, "PP Fragment Glare", serif);
   font-weight: 400;
-  font-size: clamp(2.75rem, min(6.8vw, 11svh), 6.5rem);
-  line-height: 1.05;
+  font-size: clamp(2.8rem, min(6.5vw, 11svh), 6.4rem);
+  line-height: 1.04;
   letter-spacing: -0.035em;
   color: var(--ink);
   text-wrap: balance;
 }
 
-.hero__headline span {
+.hero__headline-lead {
   display: block;
 }
 
-.hero__headline em.hero__headline-accent {
+.hero__headline-accent {
   display: block;
   font-style: italic;
   font-family: var(--display, "PP Fragment Glare", serif);
   color: var(--terra);
-  margin-top: 0.04em;
+  margin-top: 0.06em;
 }
 
-/* Body statement */
+/* Understated single-line statement */
 .hero__statement {
-  max-width: 38rem;
-  margin: clamp(24px, 3.5vh, 40px) 0 0;
+  max-width: 34rem;
+  margin: clamp(24px, 4vh, 36px) 0 0;
   font-family: var(--text, "DM Sans", sans-serif);
-  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
-  line-height: 1.58;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.6;
   color: var(--ink-soft);
   text-wrap: pretty;
+  letter-spacing: -0.005em;
 }
 
-/* Bottom status & scroll navigation */
+/* Quiet bottom scroll navigation */
 .hero__foot {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-top: clamp(24px, 4vh, 44px);
-  border-top: 1px solid rgba(36, 34, 31, 0.08);
-  font-family: var(--text, "DM Sans", sans-serif);
-  font-size: clamp(0.82rem, 0.95vw, 0.92rem);
-  color: var(--ink);
-}
-
-.hero__status {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--ink-soft);
-}
-
-.hero__status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #2E7D32;
-  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.16);
-  display: inline-block;
-  animation: pulse-status 2.8s ease-in-out infinite;
-}
-
-@keyframes pulse-status {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.55; transform: scale(0.9); }
-}
-
-.hero__status-sep {
-  opacity: 0.35;
+  justify-content: center;
+  width: 100%;
+  padding-top: clamp(16px, 3vh, 32px);
 }
 
 .hero__scroll-cue {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  font-family: var(--text, "DM Sans", sans-serif);
+  font-size: clamp(0.82rem, 0.95vw, 0.9rem);
   font-weight: 500;
   color: var(--ink);
   text-decoration: none;
-  padding-block: 6px;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  padding: 8px 16px;
+  border-radius: 999px;
+  transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
 }
 
 .hero__scroll-cue:hover {
-  opacity: 0.65;
+  opacity: 0.75;
   transform: translateY(2px);
+  background: rgba(36, 34, 31, 0.04);
 }
 
 .hero__scroll-arrow {
@@ -179,28 +137,16 @@
     margin: 0;
     border-radius: 0;
     min-height: 100svh;
-    padding: clamp(84px, 14vh, 110px) 24px 28px;
+    padding: clamp(84px, 14vh, 100px) 24px 28px;
   }
 
   .hero__headline {
-    font-size: clamp(2.3rem, 9.2vw, 3.8rem);
+    font-size: clamp(2.35rem, 9.4vw, 3.8rem);
   }
 
   .hero__statement {
-    font-size: 1rem;
-    margin-top: 20px;
-    line-height: 1.55;
-  }
-
-  .hero__foot {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-    padding-top: 24px;
-  }
-
-  .hero__status {
-    flex-wrap: wrap;
-    gap: 6px 10px;
+    font-size: 0.95rem;
+    margin-top: 18px;
+    max-width: 26rem;
   }
 }
