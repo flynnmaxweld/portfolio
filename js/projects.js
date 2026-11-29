@@ -31,35 +31,6 @@
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 
-  // Case studies: put each page's path here once it's built (e.g.
-  // "work/craft.html"). Until then the cards don't link anywhere.
-  const CASES = {
-    spacture: "work/spacture-ai.html",
-    spatiallite: "work/spatiallite.html",
-    craft: "work/craft.html",
-    flex: "work/flex-academy.html",
-  };
-  section.querySelectorAll("[data-case]").forEach((a) => {
-    const url = CASES[a.dataset.case];
-    if (url) a.href = url;
-  });
-  // Spatial Key has no case study: its card opens a small card over the
-  // projects with two ways to ask, and closing it leaves you where you were.
-  // (Without the script its link still goes to Contact.)
-  const keycard = document.querySelector("[data-keycard]");
-  if (keycard) {
-    section.querySelectorAll("[data-locked]").forEach((a) =>
-      a.addEventListener("click", (e) => {
-        e.preventDefault();
-        keycard.showModal();
-        keycard.focus(); // the card, not its close button
-      })
-    );
-    keycard.querySelector("[data-keycard-close]").addEventListener("click", () => keycard.close());
-    keycard.addEventListener("click", (e) => {
-      if (e.target === keycard) keycard.close(); // the backdrop
-    });
-  }
   const roomy = matchMedia("(min-width: 900px) and (min-height: 620px)");
   // phones: the same lens over the row as tablets, so the neighbours curve
   // away at the sides as you move from one project to the next
@@ -175,6 +146,25 @@
     };
   }
 
+  // Smooth hero dissolution: in-place fade, subtle scale recession and defocus
+  function getHeroDissolution(p) {
+    if (p > -0.58) return { o: 0, s: 0.965, y: -28, blur: 4, visible: false, interactive: false };
+    const th = clamp01((p - (-1.0)) / 0.42);
+    const fade = smoothstep(0.0, 1.0, th);
+    const o = 1.0 - fade;
+    const s = 1.0 - 0.035 * fade;
+    const y = -28 * fade;
+    const blur = 3.5 * Math.pow(fade, 1.4);
+    return {
+      o,
+      s,
+      y,
+      blur,
+      visible: o > 0.005,
+      interactive: p <= -0.92,
+    };
+  }
+
   /* ---------- the lens: the cards on a curved field, in WebGL ----------
      One canvas behind the cards. Each card is a strip of 64 columns; the
      vertex shader stretches each column vertically by where it is on the
@@ -233,7 +223,7 @@
       in float vD;
       uniform sampler2D uTex;
       uniform vec2 uSize;     // the card, css px
-      uniform float uDpr, uRadius, uMaxBlur, uBlurFrom, uFadeFrom, uFade;
+      uniform float uDpr, uRadius, uMaxBlur, uBlurFrom, uFadeFrom, uFade, uAlpha;
       out vec4 outColor;
       void main() {
         float b = uMaxBlur * smoothstep(uBlurFrom, 0.98, vD); // blur, css px
@@ -262,7 +252,7 @@
         float soft = max(0.6, b * 0.9);
         float mask = 1.0 - smoothstep(-soft, soft, sd);
         float fade = smoothstep(uFadeFrom, 1.0, vD) * uFade;
-        float a = mask * (1.0 - fade);
+        float a = mask * (1.0 - fade) * uAlpha;
         outColor = vec4(c.rgb * a, a);
       }`;
     const sh = (type, src) => {
@@ -295,7 +285,7 @@
     gl.enableVertexAttribArray(aPos);
     gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
     const U = {};
-    for (const k of ["uView", "uCard", "uFlat", "uWarp", "uK", "uShape", "uTex", "uSize", "uDpr", "uRadius", "uMaxBlur", "uBlurFrom", "uFadeFrom", "uFade"]) U[k] = gl.getUniformLocation(prog, k);
+    for (const k of ["uView", "uCard", "uFlat", "uWarp", "uK", "uShape", "uTex", "uSize", "uDpr", "uRadius", "uMaxBlur", "uBlurFrom", "uFadeFrom", "uFade", "uAlpha"]) U[k] = gl.getUniformLocation(prog, k);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
@@ -334,6 +324,13 @@
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
+      if (p < -0.58) return; // cards are completely hidden while hero is dissolving
+
+      const tc = p < 0 ? clamp01((p - (-0.58)) / 0.58) : 1.0;
+      const cardEntranceAlpha = p < 0 ? smoothstep(0.0, 0.65, tc) : 1.0;
+      const yLift = p < 0 ? (1 - tc) * (1 - tc) * 35 : 0;
+      if (cardEntranceAlpha < 0.002) return;
+
       const step = CW + GAP;
       const flat = Math.min(0.9, (CW / 2 + GAP * 0.5) / (W / 2));
       gl.uniform2f(U.uView, W, H);
@@ -366,9 +363,11 @@
         const x = W / 2 + (j - p) * step;
         if (Math.abs(x - W / 2) > W * 2.2) return;
         const body = li.querySelector(".card3__body");
-        const y = ROWY !== null ? ROWY : CY - li.offsetHeight / 2 + body.offsetTop + BODY / 2;
+        const y = (ROWY !== null ? ROWY : CY - li.offsetHeight / 2 + body.offsetTop + BODY / 2) + yLift;
         gl.bindTexture(gl.TEXTURE_2D, tex[j]);
         gl.uniform4f(U.uCard, x, y, CW, BODY);
+        const cardAlpha = (j === 0) ? cardEntranceAlpha : (p < 0 ? cardEntranceAlpha * smoothstep(0.15, 0.75, tc) : 1.0);
+        gl.uniform1f(U.uAlpha, cardAlpha);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, (COLS + 1) * 2);
       });
     }
@@ -416,6 +415,10 @@
   // (with a margin), no wider than half the screen
   const topEl = section.querySelector(".work__top");
   const sideEl = section.querySelector(".work__side");
+  const heroEl = document.querySelector("[data-hero]");
+  const introDist = () => Math.round(Math.min(innerHeight * 0.95, 800));
+  const galleryDist = () => (n - 1) * 240;
+
   function measure() {
     W = stage.clientWidth;
     H = stage.clientHeight;
@@ -428,34 +431,83 @@
     CY = (above + below) / 2;
     GAP = Math.max(36, CW * 0.1);
     section.style.setProperty("--card-w", `${CW.toFixed(1)}px`);
+    section.style.setProperty("--intro-step", `${introDist()}px`);
     if (lensOn) lens.resize();
   }
 
-  // After the hero hands over, the first project rests a little longer
-  // before the row starts to move.
-  const lead = () => (root.classList.contains("motion") ? innerHeight * 0.3 : 0);
+  // Unified scroll coordinate mapping:
+  // p in [-1.0, -0.58]: Hero smooth in-place dissolution (cards 100% hidden)
+  // p in [-0.58,  0.0]: Cards entrance along cylindrical curve (hero 100% hidden)
+  // p in [ 0.0, n - 1]: Standard gallery traversal
   function progress() {
     const r = section.getBoundingClientRect();
-    const L = lead();
-    const total = r.height - innerHeight - L;
-    return total > 0 ? clamp01((-r.top - L) / total) * (n - 1) : 0;
+    const topScrolled = Math.max(0, -r.top);
+    const I = introDist();
+    const G = galleryDist();
+
+    if (topScrolled <= I) {
+      const rIntro = clamp01(topScrolled / I);
+      if (rIntro <= 0.04) return -1.0;
+      if (rIntro < 0.42) {
+        const th = (rIntro - 0.04) / 0.38;
+        const eh = th * th * (3 - 2 * th);
+        return -1.0 + 0.42 * eh; // ranges -1.0 to -0.58
+      }
+      const tc = (rIntro - 0.42) / 0.58;
+      const ec = tc * tc * (3 - 2 * tc);
+      return -0.58 * (1 - ec); // ranges -0.58 to 0.00
+    }
+
+    const rGallery = clamp01((topScrolled - I) / G);
+    return rowAt(rGallery * (n - 1));
   }
 
-  function place(p = rowAt(progress())) {
+  function place(p = progress()) {
+    // 1. Transform Hero (Smooth in-place dissolution)
+    if (heroEl) {
+      const h = getHeroDissolution(p);
+      const hst = heroEl.style;
+      hst.setProperty("--hero-x", "0px");
+      hst.setProperty("--hero-y", `${h.y.toFixed(1)}px`);
+      hst.setProperty("--hero-z", "0px");
+      hst.setProperty("--hero-ry", "0");
+      hst.setProperty("--hero-rz", "0");
+      hst.setProperty("--hero-s", h.s.toFixed(4));
+      hst.setProperty("--hero-blur", h.blur.toFixed(2));
+      hst.setProperty("--hero-o", h.o.toFixed(3));
+      heroEl.classList.toggle("is-interactive", h.interactive);
+      heroEl.inert = !h.interactive;
+      heroEl.style.visibility = h.visible ? "visible" : "hidden";
+    }
+
+    // 2. Modulate Work UI (Heading & Side notes/nav)
+    const tc = p < 0 ? clamp01((p - (-0.58)) / 0.58) : 1.0;
+    const uiAlpha = p < -0.58 ? 0.0 : (p < 0 ? smoothstep(0.35, 0.95, tc) : 1.0);
+    const cardEntranceAlpha = p < -0.58 ? 0.0 : (p < 0 ? smoothstep(0.0, 0.65, tc) : 1.0);
+    section.style.setProperty("--work-ui-o", uiAlpha.toFixed(3));
+    section.style.setProperty("--work-cards-o", cardEntranceAlpha.toFixed(3));
+    section.toggleAttribute("data-gallery-active", p >= -0.05);
+
+    // 3. Transform Project Cards
+    const yLift = p < 0 && p >= -0.58 ? (1 - tc) * (1 - tc) * 35 : (p < -0.58 ? 35 : 0);
+
     cards.forEach((c, j) => {
       const o = optical(j - p);
+      const alpha = p < -0.58 ? 0 : (j === 0 ? o.o * cardEntranceAlpha : (p < 0 ? o.o * cardEntranceAlpha * smoothstep(0.15, 0.75, tc) : o.o));
       const st = c.style;
       st.setProperty("--x", `${o.x.toFixed(1)}px`);
-      st.setProperty("--y", `${o.y.toFixed(1)}px`);
+      st.setProperty("--y", `${(o.y + yLift).toFixed(1)}px`);
       st.setProperty("--s", o.s.toFixed(4));
       st.setProperty("--rz", o.rz.toFixed(3));
       st.setProperty("--blur", o.blur.toFixed(2));
-      st.setProperty("--o", o.o.toFixed(3));
+      st.setProperty("--o", alpha.toFixed(3));
       st.setProperty("--f", o.f.toFixed(3));
       st.setProperty("--z", String(100 - Math.round(Math.abs(j - p) * 10)));
+      c.style.visibility = alpha > 0.005 ? "visible" : "hidden";
     });
+
     if (lensOn) lens.draw(p);
-    setCurrent(Math.round(p));
+    if (p >= -0.3) setCurrent(Math.max(0, Math.round(p)));
   }
 
   // the row glides after the scroll rather than jumping with each wheel
@@ -465,13 +517,9 @@
   let lastT = 0;
   function tick(now) {
     queued = false;
-    const target = rowAt(progress());
-    const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
+    const target = progress();
     lastT = now;
-    // the scroll itself is already smooth (and the snap glides it): the
-    // row follows it exactly, with no lag
     shown = target;
-    if (Math.abs(target - shown) < 0.0004) shown = target;
     place(shown);
     if (shown !== target) {
       queued = true;
@@ -479,7 +527,7 @@
     }
   }
   const schedule = () => {
-    if (!live || queued) return;
+    if (queued) return;
     queued = true;
     lastT = performance.now();
     requestAnimationFrame(tick);
@@ -500,6 +548,7 @@
     current = i;
     markEnd(i);
     if (counter) counter.textContent = String(i + 1).padStart(2, "0");
+    cards.forEach((card, j) => card.toggleAttribute("data-current", j === i));
     abouts.forEach((a, j) => a.toggleAttribute("data-current", j === i));
     [...dots.children].forEach((d, j) => d.toggleAttribute("data-on", j === i));
   };
@@ -576,7 +625,7 @@
   new ResizeObserver(() => { measureStage(); driveRow(); }).observe(topEl);
   // the ride: from the section reaching the top (where the hero lets go)
   // until the section's end meets the block's foot
-  const driveTotal = () => section.offsetHeight - (svh.offsetHeight + stageH) / 2;
+  const driveTotal = () => Math.max(1, section.offsetHeight - svh.offsetHeight - Math.max(0, (stageH - svh.offsetHeight) / 2));
   function driveFrac() {
     const total = driveTotal();
     return total > 0 ? clamp01(-section.getBoundingClientRect().top / total) : 0;
@@ -659,10 +708,7 @@
   // past n - 1 below the last)
   function rawNow() {
     if (live) {
-      const r = section.getBoundingClientRect();
-      const L = lead();
-      const total = section.offsetHeight - innerHeight - L;
-      return total > 0 ? ((-r.top - L) / total) * (n - 1) : 0;
+      return progress();
     }
     if (drive) {
       const total = driveTotal();
@@ -672,9 +718,10 @@
   }
   // the scroll (from the section's top) that shows project i in place
   function offsetFor(i) {
+    if (i < 0) return 0;
     if (drive) return (i / (n - 1)) * driveTotal();
-    const L = lead();
-    return L + (i / (n - 1)) * (section.offsetHeight - innerHeight - L);
+    const I = introDist();
+    return I + (i / (n - 1)) * galleryDist();
   }
   const settling = () => (live || drive) && !reduce.matches && n > 1;
   function stopEase() {
@@ -696,7 +743,7 @@
       const t = Math.min(1, (now - t0) / dur);
       scrollTo({ top: y0 + d * settleEase(t), behavior: "instant" });
       // the row follows this very frame (not only on the scroll event)
-      if (live) { shown = rowAt(progress()); place(shown); }
+      if (live) { shown = progress(); place(shown); }
       else if (drive) driveRow();
       if (t < 1) easeRaf = requestAnimationFrame(frame);
       else { easing = false; lastY = scrollY; }
@@ -705,7 +752,7 @@
   }
   // the page's scroll to project i, eased
   function scrollToProject(i) {
-    i = Math.max(0, Math.min(n - 1, i));
+    i = Math.max(-1, Math.min(n - 1, i));
     easeTo(section.getBoundingClientRect().top + scrollY + offsetFor(i));
   }
   // at rest between two projects: ease on (or back)
@@ -713,7 +760,7 @@
     if (!settling() || easing || fingers > 0 || touching || swiping) return;
     if (document.querySelector("dialog[open]")) return;
     const raw = rawNow();
-    if (raw === null || raw <= 0.003 || raw >= n - 1.003) return; // not between two
+    if (raw === null || raw <= 0.003 || raw >= n - 1.003) return; // the hero and about are never touched
     const lo = Math.floor(raw), f = raw - lo;
     if (f < 0.003 || f > 0.997) return; // already on one
     const to = lastDirY > 0 ? (f > 0.25 ? lo + 1 : lo) : lastDirY < 0 ? (f < 0.75 ? lo : lo + 1) : Math.round(raw);
@@ -769,9 +816,16 @@
     const r = section.getBoundingClientRect();
     if (r.top > 1 || r.bottom < innerHeight - 1) return; // not pinned
     const raw = rawNow();
+    if (raw === null) return;
+    if (raw < -0.05) {
+      const to = Math.sign(e.deltaY) > 0 ? 0 : -1;
+      e.preventDefault();
+      scrollToProject(to);
+      return;
+    }
     const here = Math.max(0, Math.min(n - 1, Math.round(raw)));
     const to = here + Math.sign(e.deltaY);
-    if (to < 0 || to > n - 1 || raw < -0.05) return;
+    if (to < -1 || to > n - 1) return;
     e.preventDefault();
     scrollToProject(to);
   }, { passive: false });
@@ -804,6 +858,13 @@
 
   function setMode() {
     live = !reduce.matches && roomy.matches;
+    if (heroEl && live && heroEl.parentNode !== stage) stage.prepend(heroEl);
+    if (heroEl && !live && heroEl.parentNode === stage) {
+      section.before(heroEl);
+      heroEl.removeAttribute("style");
+      heroEl.classList.add("is-interactive");
+      heroEl.inert = false;
+    }
     root.classList.toggle("work-live", live);
     root.classList.toggle("work-row", !live);
     cards.forEach((c) => {
@@ -835,7 +896,7 @@
     }
     if (live) {
       measure();
-      shown = rowAt(progress());
+      shown = progress();
       place(shown);
     } else onRow();
     driveRow();
@@ -846,14 +907,15 @@
   // the index and the arrows: go to a project (scroll to where it's in
   // focus; on the swipe row, slide to it)
   function goTo(i) {
-    i = Math.max(0, Math.min(n - 1, i));
+    i = Math.max(-1, Math.min(n - 1, i));
     if (live || drive) { scrollToProject(i); return; }
+    if (i < 0) { scrollTo({ top: 0, behavior: reduce.matches ? "auto" : "smooth" }); return; }
     row.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: reduce.matches ? "auto" : "smooth" });
   }
   const onGoto = (e) => goTo(Number(e.currentTarget.dataset.goto));
   gotos.forEach((g) => g.addEventListener("click", onGoto));
   // where the row is right now, from the scroll itself (not the last frame)
-  const here = () => (live ? Math.round(rowAt(progress())) : Math.max(0, current));
+  const here = () => (live ? Math.round(progress()) : Math.max(0, current));
   const onStep = (e) => goTo(here() + Number(e.currentTarget.dataset.step));
   steps.forEach((b) => b.addEventListener("click", onStep));
   // with the keyboard on the gallery, ← → move between projects
@@ -861,7 +923,28 @@
     if (!live || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
     if (e.target.closest("input, textarea")) return;
     e.preventDefault();
-    goTo(here() + (e.key === "ArrowRight" ? 1 : -1));
+    const pNow = here();
+    if (e.key === "ArrowLeft" && pNow <= 0) {
+      goTo(-1);
+      return;
+    }
+    goTo(pNow + (e.key === "ArrowRight" ? 1 : -1));
+  });
+
+  // Nav links: smooth traversal to Work and Top
+  document.querySelectorAll('a[href="#work"]').forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      scrollToProject(0);
+      history.replaceState(null, "", "#work");
+    });
+  });
+  document.querySelectorAll('a[href="#top"]').forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      scrollToProject(-1);
+      history.replaceState(null, "", "#top");
+    });
   });
 
 

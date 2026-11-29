@@ -61,6 +61,13 @@
   text-transform: uppercase;
   color: var(--ink-soft);
 }
+.card3__summary {
+  max-width: 52ch;
+  margin: 14px 2px 0;
+  color: var(--ink-soft);
+  font-size: var(--t-small);
+  line-height: 1.45;
+}
 .card3__body {
   position: relative;
   display: block;
@@ -89,6 +96,14 @@ a.card3__body:not([href]) { cursor: default; }
 .card3--flex { --panel: #DCCDB9; }
 .card3--spatiallite { --panel: #24221F; color: #F3EFE7; }
 .card3--locked { --panel: #E2D4C2; }
+.card3--vision { --panel: #35322e; }
+.card3--aeris-pod { --panel: #162b31; }
+.card3--vigilant-dex { --panel: #282b2a; }
+.card3--void { --panel: #222629; }
+.card3--aris { --panel: #20252b; }
+.card3--ultron { --panel: #1d252b; }
+.card3--photography { --panel: #272625; }
+.card3--mono { --panel: #21242d; }
 
 /* the real screen, filling the panel */
 .card3__shot {
@@ -143,6 +158,7 @@ a.card3__body:not([href]) { cursor: default; }
   border-radius: 999px;
   background: #24221F;
   color: #F3EFE7;
+  text-decoration: none;
   font-size: var(--t-small);
   font-weight: 500;
   line-height: 1;
@@ -193,8 +209,6 @@ a.card3__body:not([href]) { cursor: default; }
   letter-spacing: -0.015em;
   white-space: nowrap;
 }
-.card3--locked:hover .card3__shackle,
-.card3--locked:focus-visible .card3__shackle { translate: 0 -34px; }
 
 /* ---------- the notes and the project index ---------- */
 
@@ -336,16 +350,26 @@ a.card3__body:not([href]) { cursor: default; }
 
 /* one project's worth of scroll (js/projects.js eases the rest of the way
    when the scroll stops between two) */
-.work { --work-step: 240px; }
-.work-live .work { padding: 0; height: calc(100svh + (var(--n, 5) - 1) * var(--work-step) + 24svh); }
+.work { --work-step: 240px; --intro-step: 800px; }
+.work-live .work { padding: 0; height: calc(100svh + var(--intro-step, 800px) + (var(--n, 5) - 1) * var(--work-step) + 24svh); }
 .work-live .work__stage {
   position: sticky;
   top: 0;
   height: 100vh;
   height: 100svh;
   overflow: hidden;
+  perspective: 1200px;
+  perspective-origin: 50% 50%;
 }
-.work-live .work__top { position: absolute; left: 0; right: 0; top: clamp(112px, 14vh, 150px); }
+.work-live .work__top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: clamp(112px, 14vh, 150px);
+  opacity: var(--work-ui-o, 0);
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
 .work-live .work__cards {
   display: block;
   position: absolute;
@@ -375,6 +399,7 @@ a.card3__body:not([href]) { cursor: default; }
   translate: 0 calc((1 - var(--f, 1)) * 14px);
 }
 .work-live .card3__head { opacity: calc(0.35 + var(--f, 1) * 0.65); }
+.work-live .card3__summary { opacity: clamp(0, calc((var(--f, 1) - 0.55) * 2.3), 1); }
 
 /* the notes (left) and the index (right), under the gallery */
 .work-live .work__side {
@@ -387,6 +412,13 @@ a.card3__body:not([href]) { cursor: default; }
   justify-content: space-between;
   gap: 40px;
   padding: 0;
+  opacity: var(--work-ui-o, 0);
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.work-live .work[data-gallery-active] .work__top,
+.work-live .work[data-gallery-active] .work__side {
+  pointer-events: auto;
 }
 .work-live .work__nav {
   order: 2;
@@ -446,7 +478,7 @@ a.card3__body:not([href]) { cursor: default; }
   margin-top: calc(-100svh - 45svh);
 }
 .motion.work-live .work[data-waiting] { visibility: hidden; }
-.motion.work-live .work { height: calc(100svh + (var(--n, 5) - 1) * var(--work-step) + 24svh + 30svh); }
+.motion.work-live .work { height: calc(100svh + var(--intro-step, 800px) + (var(--n, 5) - 1) * var(--work-step) + 24svh); }
 .motion.work-live .work__stage { opacity: var(--handover, 1); }
 /* a backdrop only while it covers the end of the hero; after that the
    page's own paper and grain show through, so there is no seam */
@@ -488,20 +520,35 @@ a.card3__body:not([href]) { cursor: default; }
    ride: (100svh + the block) / 2, plus --work-step per project after the first.
    The row doesn't snap by itself (the script settles a swipe on a project). */
 .motion.work-rowdrive .work {
-  height: calc((100svh + var(--stage-h, 100svh)) / 2 + (var(--n, 5) - 1) * var(--work-step));
+  height: calc(100svh + var(--intro-step, 540px) + (var(--n, 5) - 1) * var(--work-step, 240px) + 20svh);
   padding-bottom: 0;
 }
-.motion.work-rowdrive .work__stage,
-.motion.work-rowdrive .work[data-pinned] .work__stage {
-  top: calc((100svh - var(--stage-h, 100svh)) / 2);
-  display: flex;
-  flex-direction: column;
-  height: auto;
-  min-height: 0;
-  padding-top: 64px;
-  padding-bottom: 24px;
+.motion.work-rowdrive .work__stage {
+  top: 0;
+  display: block;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  position: sticky;
+  perspective: 1000px;
+  perspective-origin: 50% 50%;
 }
-.motion.work-rowdrive .work__stage { position: sticky; }
+.motion.work-rowdrive .work__top {
+  opacity: var(--work-ui-o, 0);
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.motion.work-rowdrive .work__cards,
+.motion.work-rowdrive .work__lens,
+.motion.work-rowdrive .work__dots,
+.motion.work-rowdrive .work__side {
+  opacity: var(--work-cards-o, 0);
+  transition: opacity 0.25s ease;
+}
+.motion.work-rowdrive .work[data-gallery-active] .work__top,
+.motion.work-rowdrive .work[data-gallery-active] .work__side {
+  pointer-events: auto;
+}
 /* held by the hero, the block is the same size in the same spot (so the lens
    lines up), and a full-screen sheet of paper behind it covers the hero */
 .motion.work-rowdrive .work[data-over-hero] .work__stage { background: none; }
@@ -588,7 +635,7 @@ a.card3__body:not([href]) { cursor: default; }
   pointer-events: none;
 }
 .work-lens .card3__body { background: transparent; box-shadow: none; }
-.work-lens .card3__body > :not(.card3__cta) { visibility: hidden; }
+.work-lens .card3__body > :not(.card3__cta):not(.card3__status) { visibility: hidden; }
 /* opened from disk, a picture the lens couldn't read shows as itself */
 .work-lens .card3__body > .card3__shot.is-own { visibility: visible; }
 .work-lens .card3 { filter: none; }
@@ -610,12 +657,11 @@ a.card3__body:not([href]) { cursor: default; }
   padding-bottom: 48px;
 }
 .work-rowlens .work__cards .card3 { flex-basis: min(70vw, 460px); }
-.work-rowlens .card3__head { opacity: clamp(0, calc((var(--f, 1) - 0.5) * 2), 1); transition: none; }
+.work-rowlens .card3__head,
+.work-rowlens .card3__summary { opacity: 0; transition: opacity .2s ease; }
+.work-rowlens .card3[data-current] .card3__head,
+.work-rowlens .card3[data-current] .card3__summary { opacity: 1; }
 .work-rowlens .card3__cta { opacity: clamp(0, calc((var(--f, 1) - 0.6) * 2.5), 1); }
-
-/* over the gallery the header keeps its paper tint, without the stacked
-   blur (costly over cards that move every frame; only paper is there) */
-.work-pinned .dock__blur i { display: none; }
 
 /* ---------- Spatial Key's card (js/projects.js) ----------
    Over the projects, which stay where they are underneath. */

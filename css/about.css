@@ -89,12 +89,24 @@
   width: min(420px, 70vw);
   aspect-ratio: 4 / 5;
 }
-/* me on a soft blob. Once it's up the photo comes into focus: it fades in
-   from a soft blur, settling from a touch larger (js/about.js adds .is-in).
-   Without the script, or with reduced motion: just the photograph */
-.meet__photo { position: absolute; inset: 0; margin: 0; }
-.meet__blob { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--sand); }
-.meet__photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The original photograph fills a tall, gently rounded frame. */
+.meet__photo {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 20px;
+}
+.meet__blob { display: none; }
+.meet__photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+}
 .story.is-live .meet__photo img {
   opacity: 0;
   filter: blur(16px);
@@ -168,9 +180,9 @@
   grid-template-rows: 100%;
 }
 .story.is-live .meet__pic {
-  width: auto;
-  height: 100%;
-  max-height: 600px;
+  width: min(400px, 46svh, 70vw);
+  height: auto;
+  max-height: none;
   align-self: center;
 }
 
@@ -199,6 +211,7 @@
   /* the photo takes what the words leave, so the words take less: the full
      width, a touch smaller, and the block starts higher */
   .story.is-live .meet { top: 25svh; bottom: 3svh; row-gap: 16px; }
+  .story.is-live .meet__pic { width: min(270px, 32svh, 64vw); }
   .story.is-live .meet__text { max-width: none; font-size: var(--t-small); line-height: 1.45; }
   .story.is-live .meet__text p + p { margin-top: 0.7em; }
   .story.is-live .meet__text .meet__hey { font-size: 22px; }
@@ -221,14 +234,12 @@
   margin: 0;
   font-family: var(--display);
   font-weight: 400;
-  /* four lines, always: as large as fits, the longest line being about
-     19.5em with its logos in */
-  font-size: min(var(--t-h2), calc((100vw - 2 * var(--gutter)) / 19.5));
+  font-size: clamp(20px, 2.8vw, 38px);
   line-height: 1.32;
   letter-spacing: -0.02em;
   text-align: center;
 }
-.kit__row { display: block; white-space: nowrap; }
+.kit__row { display: block; }
 /* a logo's place in the line */
 .chip {
   position: relative;
@@ -240,6 +251,11 @@
 }
 .chip > img,
 .chip > svg { display: block; width: 100%; height: 100%; }
+.chip > img { object-fit: contain; }
+.chip img[src$="antigravity-mark.webp"],
+.chip img[src$="ollama-mark.webp"],
+.kit__fly img[src$="antigravity-mark.webp"],
+.kit__fly img[src$="ollama-mark.webp"] { mix-blend-mode: multiply; }
 .chip__pad { padding: 10%; }
 .kit__cursor { display: none; }
 
@@ -308,6 +324,7 @@
 .kit__cursor--c b { background: var(--sand); color: var(--ink); }
 
 @media (max-width: 760px) {
+  .kit__row { display: contents; }
   .kit__cursor svg { width: 22px; height: 22px; }
   .kit__cursor b { font-size: var(--t-label); left: 17px; top: 19px; }
 }
@@ -341,26 +358,19 @@
   color: rgba(36, 34, 31, 0.72);
 }
 
-/* ---------- the bento ----------
-   Three columns on four rows. The sides hold two tall tiles each (two rows
-   apiece); the middle holds a short tile over a taller poster (three rows),
-   so it steps out of line with the sides and they all end level. A row is half a
-   tall tile less half a gap, the tall tiles being a touch wider than tall. */
+/* ---------- the bento ---------- */
 .bento {
   --g: clamp(12px, 1.6vw, 22px);
-  --w: 100cqw; /* the bento's own width: the inside of .beyond__canvas */
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(4, calc(((var(--w) - 2 * var(--g)) / 3 / 1.08 - var(--g)) / 2));
   gap: var(--g);
   margin-top: clamp(40px, 5vw, 64px);
 }
-.tile--a { grid-area: 1 / 1 / 3 / 2; }
-.tile--e { grid-area: 3 / 1 / 5 / 2; }
-.tile--b { grid-area: 1 / 2 / 2 / 3; }
-.tile--d { grid-area: 2 / 2 / 5 / 3; }
-.tile--c { grid-area: 1 / 3 / 3 / 4; }
-.tile--f { grid-area: 3 / 3 / 5 / 4; }
+.tile--a { grid-area: 1 / 1; }
+.tile--e { grid-area: 1 / 2; }
+.tile--b { grid-area: 1 / 3; }
+.bento > .tile { aspect-ratio: 1; }
+.bento > .tile--music { border-radius: 50%; }
 
 /* a tile */
 .tile {
@@ -381,6 +391,32 @@
 }
 button.tile { cursor: pointer; }
 .tile:focus-visible { outline: 2px solid var(--terra); outline-offset: 4px; }
+.tile--a, .tile--e {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(18px, 2.2vw, 30px);
+  background: #e7ded1;
+  transition: background 0.3s ease;
+}
+.tile--e { background: #d9d1c5; }
+.tile--a:hover, .tile--a:focus-visible { background: #ded3c3; }
+.tile--e:hover, .tile--e:focus-visible { background: #cec3b5; }
+.tile__category, .tile__hint {
+  font-size: clamp(10px, 0.9vw, 12px);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(36, 34, 31, 0.58);
+}
+.tile__label {
+  align-self: flex-start;
+  margin-top: auto;
+  font-family: var(--display);
+  font-size: clamp(26px, 3vw, 48px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.tile__hint { margin-top: 16px; letter-spacing: 0.02em; text-transform: none; }
 /* its picture fills it, and leans in a little on hover */
 .tile__media {
   position: absolute;
@@ -393,8 +429,7 @@ button.tile { cursor: pointer; }
 .tile:hover .tile__media,
 .tile:focus-visible .tile__media { transform: scale(1.04); }
 /* what it is, bottom left: small plain text, only on hover or focus, over
-   a soft shade so it reads on light pictures too. The designed tiles (On
-   repeat, the rally) have no tag; they say what they are themselves */
+   a soft shade so it reads on light pictures too. */
 .tile__tag {
   position: absolute;
   z-index: 2;
@@ -436,7 +471,7 @@ button.tile { cursor: pointer; }
   transition: opacity 0.6s ease calc(var(--i) * 0.07s), transform 0.8s var(--ease-out) calc(var(--i) * 0.07s);
 }
 
-/* words on a tile (On repeat, Fancy a rally?) */
+/* words on a tile */
 .tile__big {
   display: block;
   font-family: var(--display);
@@ -451,16 +486,19 @@ button.tile { cursor: pointer; }
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
+  align-items: center;
   padding: clamp(18px, 2vw, 28px);
+  padding-bottom: 18%;
   background: var(--ink);
   color: var(--paper);
+  text-align: center;
 }
 .tile__disc {
   position: absolute;
   z-index: -1;
-  right: -14%;
+  right: 0;
   top: 50%;
-  width: 62%;
+  width: 100%;
   aspect-ratio: 1;
   translate: 0 -50%;
   border-radius: 50%;
@@ -470,7 +508,7 @@ button.tile { cursor: pointer; }
   transition: right 0.7s var(--ease-out);
 }
 .tile--music:hover .tile__disc,
-.tile--music:focus-visible .tile__disc { right: -6%; animation: spin 3s linear infinite; }
+.tile--music:focus-visible .tile__disc { animation: spin 3s linear infinite; }
 @keyframes spin { to { rotate: 360deg; } }
 
 
@@ -512,8 +550,8 @@ button.tile { cursor: pointer; }
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
 }
-/* the page holds still behind it (and behind the game) */
-html:has(.songs[open], .rally[open]) { overflow: hidden; }
+/* the page holds still behind the music player */
+html:has(.songs[open]) { overflow: hidden; }
 .songs { overscroll-behavior: contain; }
 .songs[open] { animation: songs-in 0.45s var(--ease-out); }
 @keyframes songs-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
@@ -598,6 +636,10 @@ html:has(.songs[open], .rally[open]) { overflow: hidden; }
   padding: 0;
   list-style: none;
   counter-reset: track;
+  max-height: min(52svh, 480px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
 }
 .songs .repeat__list li { counter-increment: track; }
 .track__btn {
@@ -706,6 +748,7 @@ html:has(.songs[open], .rally[open]) { overflow: hidden; }
 @media (max-width: 700px) {
   .songs { border-radius: 22px; }
   .deck { grid-template-columns: minmax(0, 1fr); }
+  .songs .repeat__list { max-height: 42svh; }
   .now {
     display: grid;
     grid-template-columns: 72px minmax(0, 1fr);
@@ -802,25 +845,7 @@ html:has(.songs[open], .rally[open]) { overflow: hidden; }
 .gallery__close:hover { background: var(--terra); color: var(--white); }
 .gallery button:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
 
-/* ---------- tablets: two columns, still offset ---------- */
-@media (max-width: 860px) {
-  .bento {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: none;
-    grid-auto-rows: calc((var(--w) - var(--g)) / 2 / 2.2);
-  }
-  .tile--a { grid-area: span 2 / span 1; }
-  .tile--b { grid-area: span 2 / span 1; }
-  .tile--c { grid-area: span 2 / span 1; }
-  .tile--d { grid-area: span 2 / span 1; }
-  .tile--e { grid-area: span 2 / span 1; }
-  .tile--f { grid-area: span 2 / span 1; }
-  .bento { grid-auto-flow: dense; }
-}
-
-/* ---------- phones: still a bento, two columns, so it's a short scroll:
-   the photograph tall on the left beside the two posters; On repeat across;
-   drawings and the second photograph side by side ---------- */
+/* ---------- phones ---------- */
 @media (max-width: 560px) {
   .beyond__canvas {
     padding-left: 16px;
@@ -828,19 +853,11 @@ html:has(.songs[open], .rally[open]) { overflow: hidden; }
   }
   .bento {
     --g: 10px;
-    --c: calc((var(--w) - var(--g)) / 2);
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: var(--c) var(--c) calc(var(--c) * 0.62) calc(var(--c) * 1.1);
-    grid-auto-rows: auto;
-    grid-auto-flow: row;
   }
-  .bento > .tile { aspect-ratio: auto; border-radius: 16px; }
-  .bento > .tile--a { grid-area: 1 / 1 / 3 / 2; }
-  .bento > .tile--c { grid-area: 1 / 2 / 2 / 3; }
-  .bento > .tile--d { grid-area: 2 / 2 / 3 / 3; }
-  .bento > .tile--b { grid-area: 3 / 1 / 4 / 3; }
-  .bento > .tile--e { grid-area: 4 / 1 / 5 / 2; }
-  .bento > .tile--f { grid-area: 4 / 2 / 5 / 3; }
+  .bento > .tile { border-radius: 16px; }
+  .bento > .tile--b { grid-area: 2 / 1 / 3 / 3; width: min(60cqw, 240px); justify-self: center; border-radius: 50%; }
+  .bento > .tile--music { padding: 16px 12px 17%; }
   /* smaller tags and arrow on the small tiles */
   .bento .tile__tag { left: 12px; bottom: 10px; }
 }

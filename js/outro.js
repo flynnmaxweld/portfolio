@@ -21,8 +21,10 @@
   /* ---------- links: put the real addresses here ---------- */
 
   const LINKS = {
-    email: "gsvarsha11@gmail.com",
-    linkedin: "https://www.linkedin.com/in/gsvarsha/",
+    email: "flynnmaxweld@gmail.com",
+    linkedin: "https://www.linkedin.com/in/flynn-maxwel/",
+    github: "https://github.com/flynnmaxweld",
+    instagram: "https://www.instagram.com/flynnmaxwel",
     // the header's Resume link already has the right path from this page
     // (and, in the one-file share copy, the PDF itself)
     resume: document.querySelector("[data-resume]")?.getAttribute("href") || "",
@@ -191,15 +193,4 @@
     new ResizeObserver(() => { measure(); update(); }).observe(document.body); // page height moves the end point
   })();
 
-  // the racket: a tap on touch screens plays the swing once
-  const sig = foot.querySelector(".sig");
-  if (sig) {
-    sig.addEventListener("pointerdown", (e) => {
-      if (e.pointerType !== "touch") return;
-      sig.classList.remove("is-playing");
-      void sig.offsetWidth;
-      sig.classList.add("is-playing");
-    });
-    sig.addEventListener("animationend", () => sig.classList.remove("is-playing"));
-  }
 })();

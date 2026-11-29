@@ -1,0 +1,82 @@
+/* Three collaborators carry the seven tool marks into the sentence. */
+(() => {
+  const kit = document.querySelector('[data-kit]');
+  if (!kit || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const stage = kit.querySelector('[data-kit-stage]');
+  const line = kit.querySelector('[data-kit-line]');
+  const chips = [...kit.querySelectorAll('[data-chip]')];
+  const cursors = [...kit.querySelectorAll('[data-kit-cursor]')];
+  if (chips.length !== 7 || cursors.length !== 3) return;
+  kit.classList.add('is-live');
+
+  const flies = chips.map(chip => {
+    const fly = document.createElement('span');
+    fly.className = 'kit__fly';
+    fly.hidden = true;
+    fly.setAttribute('aria-hidden', 'true');
+    fly.append(...[...chip.children].map(child => child.cloneNode(true)));
+    stage.append(fly);
+    return fly;
+  });
+  const groups = [[0, 3, 6], [1, 4], [2, 5]];
+  const starts = [0, 450, 900];
+  const travel = 1050, hold = 240, leave = 520, step = travel + hold + leave;
+  let started = false, start = 0, frame = 0;
+  const clamp = x => Math.max(0, Math.min(1, x));
+  const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+  const mix = (a, b, t) => a + (b - a) * t;
+  const origin = (index, width, height) => [
+    [-58, height * .42], [width + 48, height * .2], [width * .57, height + 50]
+  ][index];
+  const position = (element, x, y) => {
+    element.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+  };
+
+  function draw(now) {
+    const elapsed = (now - start) / 1000;
+    const bounds = stage.getBoundingClientRect();
+    const size = parseFloat(getComputedStyle(line).fontSize) * 1.08;
+    stage.style.setProperty('--chip', `${size}px`);
+    groups.forEach((group, groupIndex) => {
+      const cursor = cursors[groupIndex];
+      const home = origin(groupIndex, bounds.width, bounds.height);
+      const time = elapsed - starts[groupIndex] / 1000;
+      const item = Math.floor(time / (step / 1000));
+      if (time < 0 || item >= group.length) {
+        cursor.style.opacity = '0';
+        return;
+      }
+      const phase = time * 1000 - item * step;
+      const index = group[item];
+      const chip = chips[index];
+      const fly = flies[index];
+      if (phase > travel * .58) chip.classList.add('is-open');
+      const rect = chip.getBoundingClientRect();
+      const target = [rect.left - bounds.left + rect.width / 2, rect.top - bounds.top + rect.height / 2];
+      const arriving = ease(phase / travel);
+      const departing = ease((phase - travel - hold) / leave);
+      const x = phase < travel + hold ? mix(home[0], target[0], arriving) : mix(target[0], home[0], departing);
+      const y = phase < travel + hold ? mix(home[1], target[1], arriving) - Math.sin(Math.PI * arriving) * size : mix(target[1], home[1], departing);
+      cursor.style.opacity = String(Math.min(1, time * 4, phase < travel + hold ? 1 : 1 - departing));
+      position(cursor, x + size * .45, y + size * .4);
+      if (phase < travel + hold * .5) {
+        fly.hidden = false;
+        position(fly, x - size / 2, y - size / 2);
+      } else {
+        fly.hidden = true;
+        chip.classList.add('is-in');
+      }
+    });
+    const finish = Math.max(...groups.map((group, index) => starts[index] + group.length * step));
+    if (elapsed * 1000 < finish + 100) frame = requestAnimationFrame(draw);
+    else cursors.forEach(cursor => cursor.style.opacity = '0');
+  }
+  const observer = new IntersectionObserver(entries => {
+    if (started || !entries.some(entry => entry.isIntersecting)) return;
+    started = true;
+    observer.disconnect();
+    start = performance.now();
+    frame = requestAnimationFrame(draw);
+  }, { threshold: .45 });
+  observer.observe(line);
+})();

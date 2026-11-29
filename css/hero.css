@@ -1,202 +1,86 @@
-/* ==========================================================================
-   Hero: Awwwards-Level Kinetic Editorial Experience
-   Ambient WebGL Paper Lighting + Tactile Variable Scrub Character Physics
-   Monumental serif typography, zero 3D dollhouses, zero artificial widgets.
-   ========================================================================== */
-
 :root {
   --inset: clamp(8px, 1.2vw, 16px);
   --radius: clamp(14px, 1.8vw, 24px);
   --terra: #B66A4B;
+  --terra-soft: rgba(182, 106, 75, 0.12);
   --ink: #161513;
-  --ink-soft: #635D52;
+  --ink-soft: #5C564C;
+  --ink-faint: #8E887E;
+  --hairline: rgba(36, 34, 31, 0.08);
 }
 
+/* The hero occupies the introductory surface along the cylinder */
 .hero {
-  position: relative;
-  z-index: 1;
-}
-
-/* The frame: warm paper card inset from page edges */
-.hero__frame {
-  position: relative;
-  min-height: calc(100vh - var(--inset) * 2);
-  min-height: calc(100svh - var(--inset) * 2);
-  margin: var(--inset);
-  border-radius: var(--radius);
-  /* CSS gradient stands in until WebGL shader draws */
-  background: linear-gradient(170deg, #E6D3C3 0%, #EADFD2 40%, #F1EBE2 100%);
-  box-shadow: 0 0 0 1px rgba(36, 34, 31, 0.05);
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  padding: clamp(80px, 12vh, 120px) clamp(24px, 5vw, 64px) clamp(24px, 4vh, 40px);
-  text-align: center;
-  overflow: hidden;
-}
-
-/* Ambient WebGL Paper Lighting Canvas */
-.hero__paper-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  z-index: 4;
   pointer-events: none;
-  z-index: 0;
-  border-radius: inherit;
-  display: block;
-}
-
-/* Centered typographic core with optical elevation */
-.hero__center {
-  position: relative;
-  z-index: 1;
-  margin: auto 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  max-width: 58rem;
-  padding-top: clamp(10px, 2vh, 30px);
-  will-change: transform, opacity;
-}
-
-/* Monumental headline */
-.hero__headline {
-  margin: 0;
-  font-family: var(--display, "PP Fragment Glare", serif);
-  font-weight: 400;
-  font-size: clamp(2.85rem, min(6.5vw, 11svh), 6.5rem);
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-  color: var(--ink);
-  text-wrap: balance;
-  user-select: none;
-}
-
-.hero__headline-lead {
-  display: block;
-}
-
-.hero__headline-accent {
-  display: block;
-  font-style: italic;
-  font-family: var(--display, "PP Fragment Glare", serif);
-  color: var(--terra);
-  margin-top: 0.06em;
-}
-
-/* Words and kinetic characters */
-.word {
-  display: inline-block;
-  white-space: nowrap;
-}
-
-.k-char {
-  display: inline-block;
-  position: relative;
-  will-change: transform, margin-right;
-  transform-origin: 50% 85%;
-  pointer-events: none;
-}
-
-/* Staggered entrance animation */
-.is-animating .k-char {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.is-ready .k-char {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Understated single-line statement */
-.hero__statement {
-  max-width: 34rem;
-  margin: clamp(24px, 4vh, 36px) 0 0;
-  font-family: var(--text, "DM Sans", sans-serif);
-  font-size: clamp(1rem, 1.25vw, 1.15rem);
-  line-height: 1.6;
-  color: var(--ink-soft);
-  text-wrap: pretty;
-  letter-spacing: -0.005em;
-}
-
-/* Quiet bottom scroll navigation */
-.hero__foot {
-  position: relative;
-  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+  transform-origin: 50% 50%;
+  transform:
+    translate3d(var(--hero-x, 0px), var(--hero-y, 0px), var(--hero-z, 0px))
+    rotateY(calc(var(--hero-ry, 0) * 1deg))
+    rotateZ(calc(var(--hero-rz, 0) * 1deg))
+    scale(var(--hero-s, 1));
+  filter: blur(calc(var(--hero-blur, 0) * 1px));
+  opacity: var(--hero-o, 1);
+  will-change: transform, filter, opacity;
+  transform-style: preserve-3d;
+}
+
+.hero.is-interactive {
+  pointer-events: auto;
+}
+
+
+.hero__frame {
   width: 100%;
-  padding-top: clamp(16px, 3vh, 32px);
-}
-
-.hero__scroll-cue {
-  display: inline-flex;
+  height: 100%;
+  background: #f4f0e8;
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
   align-items: center;
-  gap: 8px;
-  font-family: var(--text, "DM Sans", sans-serif);
-  font-size: clamp(0.82rem, 0.95vw, 0.9rem);
-  font-weight: 500;
-  color: var(--ink);
-  text-decoration: none;
-  padding: 8px 18px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.32);
-  border: 1px solid rgba(36, 34, 31, 0.08);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 1px 3px rgba(36, 34, 31, 0.03);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease, border-color 0.25s ease;
+  padding: 4rem var(--edge, 6vw) 1rem;
 }
-
-.hero__scroll-cue:hover {
-  background: rgba(255, 255, 255, 0.65);
-  border-color: rgba(36, 34, 31, 0.16);
-  transform: translateY(2px);
+.hero__headline {
+  margin: 0;
+  font: 400 clamp(2.8rem, min(6.6vw, 13svh), 7.5rem)/.99 var(--display);
+  letter-spacing: -.052em;
 }
-
-.hero__scroll-arrow {
-  display: inline-block;
-  transition: transform 0.2s ease;
-}
-
-.hero__scroll-cue:hover .hero__scroll-arrow {
-  transform: translateY(3px);
-}
-
-/* Seamless document flow into the work section */
-.work,
-.motion .work,
-.motion.work-live .work,
-.motion.work-row .work {
-  margin-top: 0 !important;
+.hero__headline span, .hero__headline em { display: block; }
+.hero__headline em { color: #8e533d; margin-top: .15em; }
+.hero__sculpture {
   position: relative;
-  z-index: 2;
-  background: var(--bg, #F3EFE7);
+  justify-self: center;
+  width: min(100%, 68svh);
+  aspect-ratio: 1;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: #745e50;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
 }
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
+.hero__sculpture:active { cursor: grabbing; }
+.hero__sculpture:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 50%; }
+.hero__sculpture canvas { display: block; width: 100%; height: 100%; }
+.hero__gesture { position: absolute; bottom: 0; left: 50%; translate: -50% 0; font: 1.35rem/1 system-ui; }
+main > .hero { position: relative; height: 100svh; }
+html.motion.work-row .work, html.motion.work-live .work { margin-top: 0; }
+@media (max-width: 700px) and (orientation: portrait) {
   .hero__frame {
-    margin: 0;
-    border-radius: 0;
-    min-height: 100svh;
-    padding: clamp(84px, 14vh, 100px) 24px 28px;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    align-content: center;
+    gap: 1.3rem;
+    padding: 5rem 7vw 1rem;
   }
-
-  .hero__headline {
-    font-size: clamp(2.35rem, 9.4vw, 3.8rem);
-  }
-
-  .hero__statement {
-    font-size: 0.95rem;
-    margin-top: 18px;
-    max-width: 26rem;
-  }
+  .hero__headline { font-size: clamp(2.45rem, min(10vw, 7.2svh), 4.7rem); }
+  .hero__headline br { display: none; }
+  .hero__sculpture { width: min(78vw, 43svh); }
 }

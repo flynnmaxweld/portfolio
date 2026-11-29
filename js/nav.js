@@ -67,13 +67,11 @@
   // arriving at the projects from a case study: Work is current from the start
   const arriving = location.hash === "#work";
   let workOn = arriving, workInView = arriving, aboutOn = false, contactOn = false;
-  // the header's blur: never over the hero; it comes in with the projects
-  // and stays from there on (on a case study, once you scroll)
+  // The fixed header gains a soft backdrop as content passes beneath it.
   const blur = document.querySelector("[data-dock-blur]");
   const syncBlur = () => {
     if (!blur) return;
-    const pastWork = work && work.getBoundingClientRect().bottom < innerHeight * 0.5;
-    blur.toggleAttribute("data-on", work ? (workOn && workInView) || aboutOn || pastWork : scrollY > 8);
+    blur.toggleAttribute("data-on", scrollY > 24);
   };
   const update = () => {
     const pick = contactOn ? contactLink : aboutOn ? aboutLink : workOn && workInView ? workLink : caseLink;

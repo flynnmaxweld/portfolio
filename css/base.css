@@ -86,7 +86,7 @@ a { color: inherit; }
 /* the navigation waits out the greeting, then fades in after the name */
 .greet .dock { opacity: 0; visibility: hidden; }
 .dock {
-  transition: opacity 0.8s ease 0.9s, visibility 0s linear 0.9s;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
   /* always on top: name on the left, links on the right, on one line; the
      edges line up with the content of the projects panel */
   --edge: calc(var(--inset) + (100vw - 2 * var(--inset)) * 0.055);
@@ -102,7 +102,36 @@ a { color: inherit; }
   padding: calc(max(var(--inset), env(safe-area-inset-top)) + clamp(14px, 1.6vw, 22px)) var(--edge) 0;
   pointer-events: none;
 }
+@media (min-width: 761px) {
+  .dock {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .dock__identity {
+    justify-self: start;
+    grid-column: 1;
+  }
+  .dock__nav {
+    justify-self: end;
+    grid-column: 2;
+  }
+}
 .dock > * { pointer-events: auto; }
+.dock__identity {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.dock__designation {
+  font-family: var(--text, "DM Sans", sans-serif);
+  font-size: clamp(0.72rem, 0.82vw, 0.82rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+}
 /* a soft blur behind it from the projects on: stacked backdrop blurs, each
    masked to a shorter band from the top, so it's strongest at the very top
    and melts away below the bar with no edge, under a whisper of paper. All
@@ -131,9 +160,9 @@ a { color: inherit; }
   /* eased, so its end never shows as an edge, even over a dark picture */
   background: linear-gradient(to bottom, rgba(243, 239, 231, 0.500) 0%, rgba(243, 239, 231, 0.397) 10%, rgba(243, 239, 231, 0.306) 20%, rgba(243, 239, 231, 0.228) 30%, rgba(243, 239, 231, 0.163) 40%, rgba(243, 239, 231, 0.109) 50%, rgba(243, 239, 231, 0.067) 60%, rgba(243, 239, 231, 0.035) 70%, rgba(243, 239, 231, 0.014) 80%, rgba(243, 239, 231, 0.003) 90%, rgba(243, 239, 231, 0.000) 100%);
 }
-/* js/nav.js sets data-on from the projects on (never over the hero) */
-.dock__blur[data-on] i,
-.dock__blur[data-on]::after { opacity: 1; }
+/* The backdrop settles in once the page starts moving beneath the header. */
+.dock__blur[data-on] i { opacity: .4; }
+.dock__blur[data-on]::after { opacity: .7; }
 .dock__blur i:nth-child(1) { -webkit-backdrop-filter: blur(1px); backdrop-filter: blur(1px); --m: linear-gradient(to bottom, #000 0%, #000 35%, rgba(0, 0, 0, 0.93) 45.8%, rgba(0, 0, 0, 0.74) 56.7%, rgba(0, 0, 0, 0.50) 67.5%, rgba(0, 0, 0, 0.26) 78.3%, rgba(0, 0, 0, 0.07) 89.2%, transparent 100%); }
 .dock__blur i:nth-child(2) { -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); --m: linear-gradient(to bottom, #000 0%, #000 31.5%, rgba(0, 0, 0, 0.93) 41.2%, rgba(0, 0, 0, 0.74) 51.0%, rgba(0, 0, 0, 0.50) 60.8%, rgba(0, 0, 0, 0.26) 70.5%, rgba(0, 0, 0, 0.07) 80.2%, transparent 90%); }
 .dock__blur i:nth-child(3) { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); --m: linear-gradient(to bottom, #000 0%, #000 27.3%, rgba(0, 0, 0, 0.93) 35.8%, rgba(0, 0, 0, 0.74) 44.2%, rgba(0, 0, 0, 0.50) 52.7%, rgba(0, 0, 0, 0.26) 61.1%, rgba(0, 0, 0, 0.07) 69.6%, transparent 78%); }
@@ -143,7 +172,7 @@ a { color: inherit; }
 .dock__blur i { -webkit-mask-image: var(--m); mask-image: var(--m); }
 .dock__name {
   font-family: var(--display);
-  font-size: var(--t-lead);
+  font-size: clamp(23px, 2vw, 29px);
   line-height: 1;
   letter-spacing: -0.01em;
   color: var(--ink);
@@ -248,7 +277,7 @@ a { color: inherit; }
 .dock__end,
 .dock__extra { display: none; }
 @media (max-width: 760px) {
-  .dock__name { font-size: var(--t-lead); }
+  .dock__name { font-size: clamp(21px, 5.2vw, 25px); }
   .dock__end { display: block; }
   /* above the dimmed page while the menu is open */
   .dock__name, .dock__end { position: relative; z-index: 2; }

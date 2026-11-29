@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0ebe3">
+  <title>Project | Flynn Maxwel D.</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { min-height: 100svh; margin: 0; background: #f0ebe3; color: #24221f; font-family: Arial, sans-serif; }
+    main { min-height: 100svh; display: flex; flex-direction: column; padding: clamp(24px, 4vw, 60px); }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid #a65e49; outline-offset: 5px; }
+    header { display: flex; justify-content: space-between; gap: 24px; align-items: center; font-size: 14px; }
+    .brand { font-family: Georgia, serif; font-size: clamp(22px, 2.5vw, 32px); }
+    .back { padding-bottom: 4px; border-bottom: 1px solid currentColor; }
+    .content { margin: auto 0; max-width: 760px; }
+    .eyebrow { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #8b6559; }
+    h1 { margin: 20px 0; font-family: Georgia, serif; font-weight: 400; font-size: clamp(55px, 10vw, 126px); line-height: .95; letter-spacing: -.055em; }
+    p { max-width: 48ch; font-size: clamp(18px, 2.2vw, 25px); line-height: 1.45; color: #665f58; }
+    footer { font-size: 13px; color: #8a8178; }
+  </style>
+</head>
+<body>
+  <main>
+    <header><a class="brand" href="../index.html#work">Flynn Maxwel</a><a class="back" href="../index.html#work">Back to work</a></header>
+    <div class="content">
+      <div class="eyebrow">Selected project / Case study in preparation</div>
+      <h1 id="project-title">Project</h1>
+      <p id="project-description"></p>
+    </div>
+    <footer>More details and process will be added here.</footer>
+  </main>
+  <script>
+    const projects = {
+      vision: ['V.I.S.I.O.N.', 'Old photo restoration through computer vision and a GAN pipeline.'],
+      'aeris-pod': ['AERIS-POD', 'An emergency response pod designed to locate and assist survivors during floods.'],
+      'vigilant-dex': ['Vigilant DEX', 'Vehicle detection and automatic license plate recognition.'],
+      void: ['VOID', 'A personal AI workspace for focused research and browser workflows.'],
+      aris: ['A.R.I.S.', 'Advance Response Intelligence System. LLM-assisted threat modeling and mitigation.']
+    };
+    const project = projects[new URLSearchParams(location.search).get('project')] || ['Project', 'Case study in preparation.'];
+    document.title = project[0] + ' | Flynn Maxwel D.';
+    document.querySelector('#project-title').textContent = project[0];
+    document.querySelector('#project-description').textContent = project[1];
+  </script>
+</body>
+</html>

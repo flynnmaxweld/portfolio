@@ -229,43 +229,7 @@
   transition: scale 0.6s cubic-bezier(0.34, 1.45, 0.64, 1), opacity 0.2s ease, visibility 0s;
 }
 
-/* ---------- the racket and ©, bottom right ---------- */
-
-.sig {
-  position: absolute;
-  z-index: 2;
-  opacity: var(--fo, 1);
-  right: clamp(24px, 3.6vw, 60px);
-  bottom: clamp(48px, 4.6vw, 66px);
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
-  padding: 6px;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-}
-.sig__label {
-  padding-bottom: 6px;
-  font-family: var(--display);
-  font-size: var(--t-body);
-  color: var(--ink);
-  transition: color 0.25s ease, translate 0.35s var(--ease-out);
-}
-.sig:hover .sig__label, .sig:focus-visible .sig__label { color: var(--terra); translate: -2px 0; }
-.sig__art { display: block; overflow: visible; image-rendering: pixelated; }
-.sig__racket { transform-box: view-box; transform-origin: 8px 23px; rotate: 8deg; }
-.sig__shuttle { transform-box: view-box; }
-.sig:hover .sig__racket, .sig.is-playing .sig__racket { animation: sig-swing 1.1s cubic-bezier(0.3, 0, 0.2, 1) both; }
-.sig:hover .sig__shuttle, .sig.is-playing .sig__shuttle { animation: sig-fly 1.1s cubic-bezier(0.4, 0, 0.2, 1) both; }
-@keyframes sig-swing {
-  0% { rotate: 8deg; } 22% { rotate: -28deg; } 40% { rotate: 30deg; } 62% { rotate: 16deg; } 100% { rotate: 8deg; }
-}
-@keyframes sig-fly {
-  0%, 30% { translate: 0 0; rotate: 0deg; } 62% { translate: 8px -14px; rotate: 40deg; } 100% { translate: 0 0; rotate: 0deg; }
-}
+/* ---------- copyright ---------- */
 .fpanel__copy {
   position: absolute;
   right: clamp(30px, 3.6vw + 6px, 66px);
@@ -282,8 +246,6 @@
   .fpanel { padding-bottom: calc(var(--me-w) * 1.05 + 70px); }
   .foot__me { left: 4px; }
   .foot__say { max-width: 13rem; }
-  .sig { flex-direction: column; align-items: flex-end; gap: 4px; bottom: 44px; right: 18px; }
-  .sig__label { padding-bottom: 0; font-size: var(--t-small); }
   .fpanel__copy { right: 24px; bottom: 18px; font-size: var(--t-label); }
 }
 /* phones */
@@ -294,7 +256,6 @@
   /* the © on its own line along the bottom, centred, with clear room
      between it and you (and the racket) above it */
   .foot__me { bottom: 44px; }
-  .sig { bottom: 88px; }
   .fpanel__copy { left: 0; right: 0; bottom: 18px; text-align: center; }
 }
 @media (max-width: 400px) {
@@ -306,6 +267,23 @@
 @media (prefers-reduced-motion: reduce) {
   .foot__say, .foot__me.is-saying .foot__say { transition: none; }
   .fchip, .fchip__a, .fchip__b { transition: none; }
-  .sig:hover .sig__racket, .sig:hover .sig__shuttle { animation: none; }
-  .sig:hover .sig__racket { rotate: -6deg; }
+}
+
+/* Keep the closing panel fully in view at the end of the page. */
+.foot { display: flex; min-height: 100svh; }
+.fpanel {
+  flex: 1;
+  min-height: calc(100svh - var(--inset) - clamp(8px, 2vh, 24px));
+  justify-content: center;
+  gap: clamp(28px, 4vh, 42px);
+  padding: clamp(56px, 8vh, 90px) clamp(24px, 6vw, 96px) 88px;
+}
+.fconnect { gap: 0; }
+.fchips { gap: 13px; }
+.fchip { width: 56px; height: 56px; }
+.fpanel__copy { bottom: 26px; right: 0; left: 0; text-align: center; color: rgba(36,34,31,.68); }
+@media (max-width: 600px) {
+  .fpanel { padding: 70px 20px 82px; gap: 30px; }
+  .fchip { width: 52px; height: 52px; }
+  .fpanel__copy { bottom: 24px; padding-inline: 12px; }
 }

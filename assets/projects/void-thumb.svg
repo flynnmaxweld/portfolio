@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+    <defs><linearGradient id="back" x2="1" y2="1"><stop stop-color="#dfd8cb"/><stop offset="1" stop-color="#b9afa1"/></linearGradient>
+    <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#555858"/><stop offset=".45" stop-color="#242729"/><stop offset="1" stop-color="#777a76"/></linearGradient></defs>
+    <rect x="0" y="0" width="1200" height="750" rx="0" fill="url(#back)" />
+    <ellipse cx="600" cy="694" rx="515" ry="28" fill="#35332e" opacity=".25"/>
+    <rect x="97" y="39" width="1006" height="618" rx="25" fill="#17191b" stroke="#70716f" stroke-width="3"/>
+    <circle cx="600" cy="53" r="3" fill="#6e7878" />
+    <svg x="113" y="65" width="974" height="574" viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice">
+    <defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".055"/></feComponentTransfer></filter>
+    <linearGradient id="shade" x2="1" y2="1"><stop stop-color="#222629"/><stop offset="1" stop-color="#151718"/></linearGradient></defs>
+    <rect x="0" y="0" width="1200" height="750" rx="0" fill="url(#shade)" />
+    <rect x="45" y="44" width="1110" height="662" rx="24" fill="none" stroke="#ffffff" stroke-opacity=".15"/>
+    <text x="78" y="91" fill="#ffffff" font-family="Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="3">F M / SELECTED WORK</text>
+    <text x="1086" y="91" fill="#b8c8d3" font-family="Arial, sans-serif" font-size="16" font-weight="600" text-anchor="end" letter-spacing="2">04 / 08</text>
+    <path d="M78 110L1120 110" stroke="#ffffff33" stroke-width="1" />
+    <text x="85" y="159" fill="#b8c8d3" font-family="Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="3">A SPACE TO THINK CLEARLY</text>
+     <rect x="86" y="184" width="1028" height="356" rx="12" fill="#e7e5dd" />
+     <rect x="86" y="184" width="230" height="356" rx="12" fill="#d8dbd8" />
+     <text x="112" y="224" fill="#252b2e" font-family="Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="4">VOID</text>
+     <path d="M112 245L290 245" stroke="#a7afad" stroke-width="1" />
+     <text x="112" y="284" fill="#667274" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2">WORKSPACES</text>
+     <rect x="103" y="303" width="194" height="37" rx="7" fill="#bfcac9" /><text x="117" y="328" fill="#2d3e41" font-family="Arial, sans-serif" font-size="15" font-weight="600" >Research / active</text>
+     <text x="117" y="370" fill="#5a686b" font-family="Arial, sans-serif" font-size="15" font-weight="400" >Ideas &amp; notes</text><text x="117" y="411" fill="#5a686b" font-family="Arial, sans-serif" font-size="15" font-weight="400" >Browser tabs</text>
+     <text x="348" y="224" fill="#263135" font-family="Arial, sans-serif" font-size="30" font-weight="500" >Today, in focus.</text>
+     <rect x="348" y="254" width="345" height="242" rx="10" fill="#f7f6f1" />
+     <text x="370" y="287" fill="#7d8888" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2">ACTIVE CONTEXT</text>
+     <text x="370" y="333" fill="#263135" font-family="Arial, sans-serif" font-size="21" font-weight="500" >One place for the things</text>
+     <text x="370" y="362" fill="#263135" font-family="Arial, sans-serif" font-size="21" font-weight="500" >you are building.</text>
+     <path d="M370 395L667 395" stroke="#d1d6d2" stroke-width="1" />
+     <text x="370" y="431" fill="#738281" font-family="Arial, sans-serif" font-size="14" font-weight="400" >03 references collected</text>
+     <text x="370" y="458" fill="#738281" font-family="Arial, sans-serif" font-size="14" font-weight="400" >02 next actions</text>
+     <rect x="713" y="254" width="373" height="242" rx="10" fill="#dce4e1" />
+     <text x="737" y="287" fill="#627b79" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2">AI / WORKING SESSION</text>
+     <rect x="738" y="317" width="278" height="51" rx="8" fill="#f6f7f3" /><text x="754" y="348" fill="#3e5354" font-family="Arial, sans-serif" font-size="15" font-weight="400" >Summarize these ideas…</text>
+     <rect x="765" y="387" width="279" height="72" rx="8" fill="#c6d5d1" /><text x="782" y="417" fill="#294444" font-family="Arial, sans-serif" font-size="15" font-weight="400" >Three threads connect here.</text>
+     <text x="782" y="440" fill="#526c69" font-family="Arial, sans-serif" font-size="14" font-weight="400" >Keep exploring →</text>
+    <path d="M78 588L1120 588" stroke="#ffffff33" stroke-width="1" />
+    <text x="78" y="643" fill="#f6f2e9" font-family="Arial, sans-serif" font-size="49" font-weight="500" letter-spacing="-1">VOID</text>
+    <text x="1120" y="641" fill="#b8c8d3" font-family="Arial, sans-serif" font-size="15" font-weight="600" text-anchor="end" letter-spacing="2">PERSONAL AI WORKSPACE</text>
+    <rect x="0" y="0" width="1200" height="750" rx="0" fill="#ffffff" filter="url(#grain)" opacity=".35"/>
+    </svg>
+    <path d="M97 657H1103L1158 689Q1168 697 1153 701H47Q32 697 42 689Z" fill="url(#metal)"/>
+    <path d="M506 657H694L676 669H524Z" fill="#838580" opacity=".75"/>
+  </svg>
