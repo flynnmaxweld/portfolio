@@ -5,8 +5,6 @@
  * the two views (css/base.css). On a case study Work stays selected: its link
  * carries aria-current in the markup and goes back to the projects. */
 (() => {
-  // true: the PDF is at assets/G-S-Varsha-Resume.pdf (false shows "soon")
-  const RESUME_READY = true;
 
   const nav = document.querySelector(".dock__nav");
   if (!nav) return;
@@ -25,16 +23,6 @@
     else go();
   };
 
-  // every Resume link (the nav's and the footer's) until the PDF is in place
-  document.querySelectorAll("[data-resume]").forEach((resume) => {
-    if (RESUME_READY) return;
-    resume.setAttribute("aria-disabled", "true");
-    resume.removeAttribute("href");
-    resume.removeAttribute("target");
-    resume.setAttribute("role", "link");
-    resume.setAttribute("tabindex", "0");
-    resume.insertAdjacentHTML("beforeend", ' <span class="dock__soon">· soon</span>');
-  });
 
   // the slab rests under the current section's link
   const caseLink = nav.querySelector('.dock__link[aria-current="true"]');
