@@ -3,8 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f0ebe3">
-  <title>Project | Flynn Maxwel D.</title>
+  <meta name="theme-color" content="#F3EFE7">
+  <title>Case Study | Flynn Maxwel D.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23F3EFE7'/%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%23B66A4B'/%3E%3C/svg%3E">
+  <link rel="preload" href="../fonts/PPFragment-GlareRegular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;display=swap">
   <style>
     @font-face {
       font-family: "PP Fragment Glare";
@@ -14,42 +19,753 @@
       font-style: normal;
       font-display: swap;
     }
-    :root { color-scheme: light; }
-    * { box-sizing: border-box; }
-    body { min-height: 100svh; margin: 0; background: #f0ebe3; color: #24221f; font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
-    main { min-height: 100svh; display: flex; flex-direction: column; padding: clamp(24px, 4vw, 60px); }
+
+    :root {
+      --paper: #F3EFE7;
+      --surface: #FAF7F2;
+      --ink: #24221F;
+      --ink-soft: #544D47;
+      --terra: #964B2E;
+      --sand: #D8C8B4;
+      --hair: rgba(36, 34, 31, 0.14);
+      --display: "PP Fragment Glare", Georgia, serif;
+      --text: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      color-scheme: light;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; background: var(--paper); }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: rgba(182, 106, 75, 0.22); }
     a { color: inherit; text-decoration: none; }
-    a:focus-visible { outline: 2px solid #964B2E; outline-offset: 5px; }
-    header { display: flex; justify-content: space-between; gap: 24px; align-items: center; font-size: 14px; }
-    .brand { font-family: "PP Fragment Glare", Georgia, serif; font-size: clamp(22px, 2.5vw, 32px); }
-    .back { min-height: 44px; display: inline-flex; align-items: center; padding-bottom: 2px; border-bottom: 1px solid currentColor; }
-    .content { margin: auto 0; max-width: 760px; }
-    h1 { margin: 0 0 20px; font-family: "PP Fragment Glare", Georgia, serif; font-weight: 400; font-size: clamp(55px, 10vw, 126px); line-height: .95; letter-spacing: -.035em; }
-    p { max-width: 48ch; font-size: clamp(18px, 2.2vw, 25px); line-height: 1.45; color: #544D47; }
-    footer { font-size: 14px; color: #5E564E; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--terra);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding:
+        max(24px, env(safe-area-inset-top))
+        max(clamp(20px, 5vw, 48px), env(safe-area-inset-right))
+        max(48px, env(safe-area-inset-bottom))
+        max(clamp(20px, 5vw, 48px), env(safe-area-inset-left));
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--hair);
+    }
+    .brand {
+      font-family: var(--display);
+      font-size: clamp(22px, 2.5vw, 28px);
+      line-height: 1;
+    }
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--hair);
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .back:hover { background: rgba(216, 200, 180, 0.35); border-color: rgba(36, 34, 31, 0.25); }
+
+    .hero {
+      padding: clamp(36px, 6vh, 64px) 0 28px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: clamp(42px, 8vw, 88px);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+    }
+    .hero__sub {
+      margin: 14px 0 0;
+      max-width: 52ch;
+      font-size: clamp(18px, 2.2vw, 23px);
+      line-height: 1.4;
+      color: var(--ink-soft);
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 28px;
+      padding: 18px 0;
+      margin: 24px 0 28px;
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+    }
+    .meta dt {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .meta dd {
+      margin: 4px 0 0;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .shot {
+      margin: 0 0 clamp(32px, 5vh, 52px);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #E6DACB;
+      box-shadow: 0 24px 56px -28px rgba(36, 34, 31, 0.28), 0 0 0 1px rgba(36, 34, 31, 0.08);
+    }
+    .shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .article {
+      max-width: 68ch;
+    }
+    .section {
+      margin-top: clamp(32px, 5vh, 48px);
+    }
+    .section h2 {
+      margin: 0 0 12px;
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: clamp(24px, 3vw, 32px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+    .section p {
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+    .section p:last-child { margin-bottom: 0; }
+    .section ul {
+      margin: 12px 0 0;
+      padding-left: 20px;
+    }
+    .section li {
+      margin-bottom: 8px;
+    }
+
+    .diagram {
+      margin: 14px 0 18px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--hair);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .tags li {
+      margin: 0;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(216, 200, 180, 0.35);
+      border: 1px solid rgba(36, 34, 31, 0.1);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .eval-table {
+      width: 100%;
+      margin: 14px 0 16px;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 0 1px var(--hair);
+    }
+    .eval-table th,
+    .eval-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--hair);
+    }
+    .eval-table th:not(:first-child),
+    .eval-table td:not(:first-child) {
+      text-align: right;
+    }
+    .eval-table tr:last-child td { border-bottom: 0; }
+    .eval-table th {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .pager {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: clamp(44px, 7vh, 72px);
+      padding-top: 24px;
+      border-top: 1px solid var(--hair);
+    }
+    .pager a {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-height: 44px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--hair);
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    .pager a:hover {
+      border-color: var(--terra);
+      background: #FDFBF7;
+    }
+    .pager__dir {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--terra);
+    }
+    .pager__name {
+      font-family: var(--display);
+      font-size: 22px;
+      line-height: 1.1;
+    }
+    .pager__next { text-align: right; align-items: flex-end; }
+
+    .note {
+      margin-top: 32px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+
+    @media (max-width: 640px) {
+      .meta { grid-template-columns: 1fr; gap: 12px; }
+      .pager { grid-template-columns: 1fr; }
+      .pager__next { text-align: left; align-items: flex-start; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <header><a class="brand" href="../index.html#work">Flynn Maxwel</a><a class="back" href="../index.html#work">Back to work</a></header>
-    <div class="content">
-      <h1 id="project-title">Project</h1>
-      <p id="project-description"></p>
-    </div>
-    <footer>Case study in preparation · More details and process will be added here.</footer>
-  </main>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../index.html#work">Flynn Maxwel</a>
+      <a class="back" href="../index.html#work">← All projects</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1 id="project-title">Project</h1>
+        <p class="hero__sub" id="project-sub"></p>
+        <dl class="meta">
+          <div>
+            <dt>Status</dt>
+            <dd id="project-status"></dd>
+          </div>
+          <div>
+            <dt>Domain</dt>
+            <dd id="project-domain"></dd>
+          </div>
+        </dl>
+      </section>
+
+      <figure class="shot">
+        <img id="project-img" src="../assets/projects/vision-thumb.svg" alt="Concept mockup of a damaged photograph being restored, with a before and after split" width="1200" height="750">
+      </figure>
+
+      <article class="article" id="project-body"></article>
+
+      <nav class="pager" aria-label="Project navigation" id="project-pager"></nav>
+
+      <p class="note">
+        Note: These case studies distinguish implemented prototypes from proposed capabilities and rely on prior project descriptions and reported development results rather than a fresh source-code audit.
+      </p>
+    </main>
+  </div>
+
   <script>
-    const projects = {
-      vision: ['V.I.S.I.O.N.', 'Old photo restoration through computer vision and a GAN pipeline.'],
-      'aeris-pod': ['AERIS-POD', 'An emergency response pod designed to locate and assist survivors during floods.'],
-      'vigilant-dex': ['Vigilant DEX', 'Vehicle detection and automatic license plate recognition.'],
-      void: ['VOID', 'A personal AI workspace for focused research and browser workflows.'],
-      aris: ['A.R.I.S.', 'Advance Response Intelligence System. LLM-assisted threat modeling and mitigation.']
+    const ORDER = ["vision", "aeris-pod", "vigilant-dex", "void", "aris"];
+    const PROJECTS = {
+      vision: {
+        title: "V.I.S.I.O.N.",
+        sub: "AI-powered photograph restoration",
+        status: "Experimental prototype",
+        domain: "Computer vision, generative AI",
+        img: "../assets/projects/vision-thumb.svg",
+        alt: "Concept mockup of a damaged photograph being restored, with a before and after split",
+        sections: [
+          {
+            heading: "Overview",
+            paragraphs: [
+              "V.I.S.I.O.N. explores how generative adversarial networks can restore degraded photographs while preserving meaningful visual details. The project combines classical image processing with learned image-to-image restoration."
+            ]
+          },
+          {
+            heading: "Problem",
+            paragraphs: [
+              "Old photographs can contain noise, scratches, fading and loss of detail. Conventional filters may remove noise but also erase texture. Generative models can reconstruct plausible details, but may introduce artifacts or alter the original image."
+            ]
+          },
+          {
+            heading: "Objective",
+            paragraphs: [
+              "Build and evaluate a restoration pipeline that accepts degraded images, produces restored outputs and allows direct comparison with a conventional baseline."
+            ]
+          },
+          {
+            heading: "Approach and architecture",
+            diagram: "Degraded photograph → Preprocessing → U-Net generator → Restored photograph\n                                         ↓\n                           PatchGAN discriminator (training)",
+            bullets: [
+              "OpenCV baseline for conventional restoration and comparison.",
+              "U-Net generator with skip connections to retain spatial information.",
+              "PatchGAN discriminator to assess local image realism.",
+              "Adversarial, L1 reconstruction and frequency-domain (FFT) loss components.",
+              "Upsampling followed by convolution explored to reduce checkerboard artifacts."
+            ]
+          },
+          {
+            heading: "Technology",
+            tags: ["Python", "PyTorch", "OpenCV", "U-Net", "PatchGAN", "GAN training", "Image-quality evaluation"]
+          },
+          {
+            heading: "Evaluation and findings",
+            paragraphs: [
+              "A previously reported experiment produced the following results on a small demonstration dataset of five clean photographs used for testing:"
+            ],
+            table: {
+              headers: ["Method", "PSNR (dB)", "SSIM"],
+              rows: [
+                ["OpenCV baseline", "17.53", "0.6735"],
+                ["GAN prototype", "11.46", "0.212"]
+              ]
+            },
+            afterParagraphs: [
+              "The baseline outperformed the GAN in this experiment. These figures are historical project results, not independently reproduced benchmarks. They highlight the need for better training data, loss balancing and validation. The GAN should not be presented as superior to the baseline."
+            ]
+          },
+          {
+            heading: "Design and engineering lessons",
+            paragraphs: [
+              "A restoration interface should prioritize the photograph, make before-and-after comparison easy and communicate that generated details may not be historically accurate. The experiment demonstrates why quantitative evaluation matters alongside visual quality."
+            ]
+          },
+          {
+            heading: "Next steps",
+            paragraphs: [
+              "Expand paired training data, tune loss weights, compare architectures, evaluate on a larger held-out dataset and improve artifact detection."
+            ]
+          }
+        ]
+      },
+      "aeris-pod": {
+        title: "AERIS-POD",
+        sub: "Autonomous Emergency Response & Intervention System",
+        status: "Concept and software simulation prototype",
+        domain: "Disaster response, computer vision, autonomous systems",
+        img: "../assets/projects/aeris-pod-thumb.svg",
+        alt: "Concept mockup of a floating rescue pod locating a survivor in floodwater",
+        sections: [
+          {
+            heading: "Overview",
+            paragraphs: [
+              "AERIS-POD investigates a deployable emergency-response pod intended to support rescue teams in flood and disaster environments. The concept combines survivor detection, localization and emergency assistance with a simulated mission-control workflow."
+            ]
+          },
+          {
+            heading: "Problem",
+            paragraphs: [
+              "Flooded or inaccessible environments can delay search-and-rescue operations. Responders need timely information about survivor locations and environmental conditions without unnecessarily exposing personnel to danger."
+            ]
+          },
+          {
+            heading: "Objective",
+            paragraphs: [
+              "Design a system concept that can be deployed into an affected area, detect possible survivors and communicate useful information to rescue teams."
+            ]
+          },
+          {
+            heading: "Proposed mission workflow",
+            diagram: "Deployment → Landing → Environment scanning → Survivor detection\n                                                    ↓\n                             Rescue assistance ← Localization and alert",
+            paragraphs: [
+              "The proposed physical pod includes parachute-assisted deployment, water-landing capability, cameras, visual and audible alerts, rescue markers and emergency oxygen support. These are design concepts, not verified field capabilities."
+            ]
+          },
+          {
+            heading: "Software architecture",
+            bullets: [
+              "Mission-state controller coordinating deployment and response phases.",
+              "Computer vision module for potential survivor detection.",
+              "WebSocket communication between simulation, vision and controller components.",
+              "Blender-based simulation integration explored for mission visualization.",
+              "Proposed infrared sensing to complement visible-light detection."
+            ]
+          },
+          {
+            heading: "Technology",
+            tags: ["Python", "TypeScript", "WebSockets", "YOLO", "Blender simulation"]
+          },
+          {
+            heading: "Implementation and validation",
+            paragraphs: [
+              "Historical development records describe 21 canonical mission states, 114 passing transport tests and 12 passing Python tests for a Blender server component. A YOLO11n model was reported loaded on CPU during runtime testing. Full end-to-end live verification remained incomplete because controller connectivity was unavailable during later checks. These component-level results do not establish physical rescue performance."
+            ]
+          },
+          {
+            heading: "Design and engineering lessons",
+            paragraphs: [
+              "A mission-state model helps make complex autonomous behavior inspectable. Emergency systems require predictable failure handling, human oversight, reliable communications and extensive environmental validation."
+            ]
+          },
+          {
+            heading: "Next steps",
+            paragraphs: [
+              "Validate complete simulation workflows, measure detection performance in realistic flood imagery, prototype hardware, assess buoyancy and power requirements, and conduct supervised safety testing before any operational deployment."
+            ]
+          }
+        ]
+      },
+      "vigilant-dex": {
+        title: "Vigilant DEX",
+        sub: "Intelligent vehicle detection and licence plate recognition",
+        status: "Computer vision prototype",
+        domain: "Object detection, intelligent transportation",
+        img: "../assets/projects/vigilant-dex-thumb.svg",
+        alt: "Concept mockup of a vehicle detection camera with a license plate recognition overlay",
+        sections: [
+          {
+            heading: "Overview",
+            paragraphs: [
+              "Vigilant DEX explores automated vehicle recognition using YOLO-based computer vision. It focuses on detecting vehicles and recognizing licence plates from visual input."
+            ]
+          },
+          {
+            heading: "Problem",
+            paragraphs: [
+              "Manual vehicle monitoring is time-consuming, especially when processing large volumes of traffic footage. Motion blur, lighting changes, viewing angles and small plate regions make automated recognition challenging."
+            ]
+          },
+          {
+            heading: "Objective",
+            paragraphs: [
+              "Develop a pipeline that identifies vehicles and extracts licence plate information from images or video frames."
+            ]
+          },
+          {
+            heading: "Architecture",
+            diagram: "Image/video → Vehicle detection → Plate localization → Plate recognition → Output",
+            bullets: [
+              "YOLOv8n and YOLOv9 were used in the project.",
+              "Detection identifies relevant vehicle or plate regions.",
+              "Plate recognition converts localized plate imagery into readable information; the exact recognition backend requires source-code verification.",
+              "Visual outputs can display bounding boxes and recognized plate information."
+            ]
+          },
+          {
+            heading: "Technology",
+            tags: ["Python", "YOLOv8n", "YOLOv9", "Computer vision", "Image processing"]
+          },
+          {
+            heading: "Challenges",
+            paragraphs: [
+              "Small objects, occlusion, poor lighting, motion blur, perspective distortion and incorrect character recognition. Detection and recognition errors must be evaluated separately."
+            ]
+          },
+          {
+            heading: "Evaluation",
+            paragraphs: [
+              "No verified accuracy, FPS, precision, recall or OCR benchmark is available for this case study. Appropriate future metrics include detection mAP, exact plate-match accuracy, character error rate and inference latency."
+            ]
+          },
+          {
+            heading: "Design and engineering lessons",
+            paragraphs: [
+              "Detection confidence is not equivalent to correct plate transcription. A useful monitoring interface should distinguish uncertain predictions and avoid treating automated results as definitive identification."
+            ]
+          },
+          {
+            heading: "Next steps",
+            paragraphs: [
+              "Test diverse traffic conditions, benchmark both models, improve plate recognition, and introduce appropriate data retention and privacy safeguards."
+            ]
+          }
+        ]
+      },
+      void: {
+        title: "VOID",
+        sub: "AI-assisted browser workspace",
+        status: "Workspace prototype",
+        domain: "Productivity, browser extensions, interface design",
+        img: "../assets/projects/void-thumb.svg",
+        alt: "Concept mockup of a focused AI workspace with organized tabs, notes, and a conversation panel",
+        sections: [
+          {
+            heading: "Overview",
+            paragraphs: [
+              "VOID explores a focused digital workspace that reduces browser clutter and helps users organize ongoing work. The project has also been framed as a broader personal AI workspace for creation, research and automation."
+            ]
+          },
+          {
+            heading: "Problem",
+            paragraphs: [
+              "Research and development often involve many open tabs, interrupted sessions and scattered information. Switching contexts repeatedly can make it difficult to resume work efficiently."
+            ]
+          },
+          {
+            heading: "Objective",
+            paragraphs: [
+              "Create a unified workspace experience for organizing tabs, restoring work sessions and supporting focused productivity with AI-assisted workflows."
+            ]
+          },
+          {
+            heading: "Product direction",
+            bullets: [
+              "Tab organization and workspace management.",
+              "Session restoration to help users resume ongoing tasks.",
+              "Distraction management and focused browsing.",
+              "AI-assisted productivity as an extension of the workspace experience.",
+              "Broader concepts include chat, agents, projects, files and tools."
+            ]
+          },
+          {
+            heading: "Conceptual architecture",
+            diagram: "Browser workspace UI → Tab/session management → Workspace state\n          ↓\n   AI assistance layer (integration scope to verify)",
+            paragraphs: [
+              "React is associated with the browser extension prototype. Python, FastAPI and local LLM integration have appeared in broader workspace concepts, but their implementation in the current extension is not verified."
+            ]
+          },
+          {
+            heading: "Design rationale",
+            paragraphs: [
+              "Prioritize quick access, clear workspace hierarchy, minimal visual noise and predictable session recovery. AI should assist the workflow rather than interrupt it."
+            ]
+          },
+          {
+            heading: "Evaluation",
+            paragraphs: [
+              "No verified usability study, latency benchmark or productivity improvement is available. A previously mentioned latency figure is excluded because its measurement method was not established."
+            ]
+          },
+          {
+            heading: "Next steps",
+            paragraphs: [
+              "Confirm the current feature set, test restoration reliability and browser permissions, document AI data flows and evaluate task-resumption usability."
+            ]
+          }
+        ]
+      },
+      aris: {
+        title: "A.R.I.S.",
+        sub: "Advance Response Intelligence System",
+        status: "In development / prototype",
+        domain: "AI-assisted cybersecurity, threat modelling",
+        img: "../assets/projects/aris-thumb.svg",
+        alt: "Concept mockup of a system threat graph and real-time mitigation recommendations",
+        sections: [
+          {
+            heading: "Overview",
+            paragraphs: [
+              "A.R.I.S. is an integrated LLM-assisted threat-modelling framework designed to explore complex vulnerability scenarios and generate mitigation recommendations through an interactive analysis interface."
+            ]
+          },
+          {
+            heading: "Problem",
+            paragraphs: [
+              "Security analysis requires understanding system context, identifying potential threats and translating findings into actionable defensive measures. Manual analysis can be fragmented, while ungrounded AI recommendations may be inaccurate."
+            ]
+          },
+          {
+            heading: "Objective",
+            paragraphs: [
+              "Develop a structured environment for exploring security scenarios, reasoning about potential vulnerabilities and presenting defensive recommendations for human review."
+            ]
+          },
+          {
+            heading: "Conceptual architecture",
+            diagram: "System context / threat scenario → Structured analysis → LLM reasoning\n                                                            ↓\n                                    Human review ← Mitigation recommendations",
+            bullets: [
+              "Interactive dashboard for threat-scenario exploration.",
+              "LLM-assisted analysis of supplied system context.",
+              "Proposed scenario simulation and structured mitigation generation.",
+              "Human review of findings before any security decision or action."
+            ]
+          },
+          {
+            heading: "Design rationale",
+            paragraphs: [
+              "Security information should be organized by relevance, severity and supporting evidence. The interface should distinguish observed facts from model-generated hypotheses and make recommendations traceable."
+            ]
+          },
+          {
+            heading: "Engineering challenges",
+            paragraphs: [
+              "LLM hallucinations, incomplete system context, sensitive input handling, inconsistent risk classifications and the need for defensible recommendations. Real-time mitigation generation is a project goal, not a verified performance claim."
+            ]
+          },
+          {
+            heading: "Technology",
+            paragraphs: [
+              "LLM-assisted reasoning, threat-modelling workflows and an interactive dashboard. Specific model providers, backend frameworks and integrations require verification against the current repository."
+            ]
+          },
+          {
+            heading: "Evaluation",
+            paragraphs: [
+              "No verified threat-detection accuracy, response latency or security effectiveness benchmark is available. Future evaluation should compare recommendations against expert-reviewed scenarios and measure correctness, completeness and false positives."
+            ]
+          },
+          {
+            heading: "Next steps",
+            paragraphs: [
+              "Define a structured threat schema, incorporate trusted security references, establish evaluation scenarios, implement input privacy safeguards and validate recommendations with human reviewers."
+            ]
+          }
+        ]
+      }
     };
-    const project = projects[new URLSearchParams(location.search).get('project')] || ['Project', 'Case study in preparation.'];
-    document.title = project[0] + ' | Flynn Maxwel D.';
-    document.querySelector('#project-title').textContent = project[0];
-    document.querySelector('#project-description').textContent = project[1];
+
+    const slug = new URLSearchParams(location.search).get("project");
+    const key = PROJECTS[slug] ? slug : "vision";
+    const data = PROJECTS[key];
+
+    document.title = `${data.title} | Flynn Maxwel D.`;
+    document.getElementById("project-title").textContent = data.title;
+    document.getElementById("project-sub").textContent = data.sub;
+    document.getElementById("project-status").textContent = data.status;
+    document.getElementById("project-domain").textContent = data.domain;
+
+    const img = document.getElementById("project-img");
+    img.src = data.img;
+    img.alt = data.alt;
+
+    const body = document.getElementById("project-body");
+    data.sections.forEach((sec) => {
+      const el = document.createElement("section");
+      el.className = "section";
+      const h2 = document.createElement("h2");
+      h2.textContent = sec.heading;
+      el.append(h2);
+
+      if (sec.diagram) {
+        const pre = document.createElement("pre");
+        pre.className = "diagram";
+        pre.textContent = sec.diagram;
+        el.append(pre);
+      }
+      if (sec.paragraphs) {
+        sec.paragraphs.forEach((text) => {
+          const p = document.createElement("p");
+          p.textContent = text;
+          el.append(p);
+        });
+      }
+      if (sec.table) {
+        const table = document.createElement("table");
+        table.className = "eval-table";
+        const thead = document.createElement("thead");
+        const hr = document.createElement("tr");
+        sec.table.headers.forEach((h) => {
+          const th = document.createElement("th");
+          th.textContent = h;
+          hr.append(th);
+        });
+        thead.append(hr);
+        const tbody = document.createElement("tbody");
+        sec.table.rows.forEach((row) => {
+          const tr = document.createElement("tr");
+          row.forEach((cell) => {
+            const td = document.createElement("td");
+            td.textContent = cell;
+            tr.append(td);
+          });
+          tbody.append(tr);
+        });
+        table.append(thead, tbody);
+        el.append(table);
+      }
+      if (sec.afterParagraphs) {
+        sec.afterParagraphs.forEach((text) => {
+          const p = document.createElement("p");
+          p.textContent = text;
+          el.append(p);
+        });
+      }
+      if (sec.bullets) {
+        const ul = document.createElement("ul");
+        sec.bullets.forEach((b) => {
+          const li = document.createElement("li");
+          li.textContent = b;
+          ul.append(li);
+        });
+        el.append(ul);
+      }
+      if (sec.tags) {
+        const ul = document.createElement("ul");
+        ul.className = "tags";
+        sec.tags.forEach((t) => {
+          const li = document.createElement("li");
+          li.textContent = t;
+          ul.append(li);
+        });
+        el.append(ul);
+      }
+      body.append(el);
+    });
+
+    const idx = ORDER.indexOf(key);
+    const prevKey = ORDER[(idx - 1 + ORDER.length) % ORDER.length];
+    const nextKey = ORDER[(idx + 1) % ORDER.length];
+    const pager = document.getElementById("project-pager");
+    pager.innerHTML = `
+      <a href="project.html?project=${prevKey}">
+        <span class="pager__dir">← Previous</span>
+        <span class="pager__name">${PROJECTS[prevKey].title}</span>
+      </a>
+      <a class="pager__next" href="project.html?project=${nextKey}">
+        <span class="pager__dir">Next →</span>
+        <span class="pager__name">${PROJECTS[nextKey].title}</span>
+      </a>
+    `;
   </script>
 </body>
 </html>
