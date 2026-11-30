@@ -787,3 +787,91 @@ html:has(.keycard[open]) { overflow: hidden; }
   bottom: clamp(24px, 4.5svh, 44px);
   margin: 0;
 }
+
+/* ---------- Mobile & compact screens: scroll-stacking cards (.work-stack) ---------- */
+.work-stack .work {
+  height: auto;
+  padding: clamp(48px, 7vh, 72px) var(--edge) clamp(56px, 8vh, 84px);
+  background: var(--paper);
+  overflow: visible;
+}
+.work-stack .work__stage {
+  position: static;
+  height: auto;
+  overflow: visible;
+  perspective: none;
+}
+.work-stack .work__top {
+  position: static;
+  opacity: 1;
+  padding: 0;
+  margin-bottom: 24px;
+}
+.work-stack .work__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  position: static;
+  overflow: visible;
+  padding: 0;
+  margin: 0;
+}
+.work-stack .card3 {
+  position: sticky;
+  top: calc(var(--dock-h, 74px) + 12px + var(--stack-i, 0) * 14px);
+  z-index: calc(10 + var(--stack-i, 0));
+  width: 100%;
+  flex: none;
+  background: #F7F3EC;
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow:
+    0 -8px 24px -10px rgba(36, 34, 31, 0.08),
+    0 16px 36px -18px rgba(36, 34, 31, 0.18),
+    0 0 0 1px rgba(36, 34, 31, 0.09);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-out);
+}
+.work-stack .card3:active {
+  transform: scale(0.985);
+}
+.work-stack .card3__head {
+  margin-bottom: 12px;
+  opacity: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.work-stack .card3__name {
+  font-size: clamp(20px, 5vw, 24px);
+}
+.work-stack .card3__kind {
+  font-size: 11px;
+  text-align: right;
+}
+.work-stack .card3__body {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(36, 34, 31, 0.06);
+}
+.work-stack .card3__cta {
+  opacity: 1;
+  translate: none;
+  min-height: 44px;
+  padding: 10px 14px;
+}
+.work-stack .card3__summary {
+  opacity: 1;
+  margin-top: 12px;
+  font-size: var(--t-small);
+  line-height: 1.48;
+  color: var(--ink-soft);
+}
+.work-stack .work__lens,
+.work-stack .work__dots,
+.work-stack .work__side,
+.work-stack .work__hint {
+  display: none;
+}
+

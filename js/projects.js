@@ -872,9 +872,13 @@
       heroEl.inert = false;
     }
     root.classList.toggle("work-live", live);
-    root.classList.toggle("work-row", !live);
-    cards.forEach((c) => {
+    root.classList.toggle("work-stack", !live);
+    root.classList.remove("work-row", "work-rowlens", "work-rowdrive");
+    cards.forEach((c, j) => {
       for (const k of ["--x", "--y", "--s", "--rz", "--blur", "--o", "--f", "--z"]) c.style.removeProperty(k);
+      c.style.removeProperty("visibility");
+      if (!live) c.style.setProperty("--stack-i", String(j));
+      else c.style.removeProperty("--stack-i");
       c.removeAttribute("data-current");
       c.inert = false;
     });
@@ -883,32 +887,41 @@
       a.removeAttribute("aria-hidden");
     });
     current = -1;
-    // the lens: only where WebGL 2 works and the pictures can be read (not
-    // from a file:// page); otherwise the cards bend in CSS instead
-    if (!reduce.matches && !lens && picturesReadable()) lens = createLens();
+    // the lens: only where WebGL 2 works on roomy desktop screens
+    if (live && !reduce.matches && !lens && picturesReadable()) lens = createLens();
     lensOn = live && !!lens;
-    rowLens = !live && !reduce.matches && !!lens;
+    rowLens = false;
     ROWY = null;
+    drive = false;
     if (lens) for (const k of ["top", "left", "width", "height"]) lens.canvas.style.removeProperty(k);
-    root.classList.toggle("work-lens", lensOn || rowLens);
-    root.classList.toggle("work-rowlens", rowLens);
-    drive = !live && !reduce.matches && root.classList.contains("motion");
-    root.classList.toggle("work-rowdrive", drive);
+    root.classList.toggle("work-lens", lensOn);
     section.style.setProperty("--n", String(n));
-    measureStage();
-    if (rowLens) {
-      measureRow();
-      drawRow();
+    if (!live) {
+      section.style.removeProperty("--card-w");
+      section.style.removeProperty("--intro-step");
+      section.style.removeProperty("--work-ui-o");
+      section.style.removeProperty("--work-cards-o");
+      section.removeAttribute("data-over-hero");
+      section.removeAttribute("data-gallery-active");
     }
+    measureStage();
     if (live) {
       measure();
       shown = progress();
       place(shown);
-    } else onRow();
-    driveRow();
+    }
     markPinned();
     changed();
   }
+
+  // Mobile stacking cards: clicking anywhere on a card opens its case study
+  row.addEventListener("click", (e) => {
+    if (live) return;
+    if (e.target.closest("a, button")) return;
+    const card = e.target.closest("[data-card]");
+    const cta = card?.querySelector(".card3__cta");
+    if (cta) cta.click();
+  });
 
   // the index and the arrows: go to a project (scroll to where it's in
   // focus; on the swipe row, slide to it)
