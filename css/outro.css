@@ -1,32 +1,37 @@
-/* The close: the footer (js/outro.js). */
-
-/* ---------- the footer: a drop of paint (js/outro.js) ---------- */
+/* The close: the footer (js/outro.js).
+   Warm Paper Editorial Card with liquid-drop scroll reveal,
+   split 2-column layout (Proverbs 16:3 left, hybrid connect right),
+   and a hairline bottom metadata bar. */
 
 .foot {
   position: relative;
+  display: flex;
+  min-height: 100svh;
   padding: clamp(8px, 2vh, 24px) var(--inset) var(--inset);
   color: var(--ink);
-  --me-w: clamp(200px, 17vw, 270px);
 }
-/* the panel: paper underneath; the quote and Connect centred; you bottom
-   left, the racket and © bottom right */
+
 .fpanel {
   position: relative;
+  flex: 1;
   isolation: isolate;
   overflow: hidden;
   border-radius: clamp(14px, 1.6vw, 24px);
+  min-height: calc(100svh - var(--inset) - clamp(8px, 2vh, 24px));
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(18px, 1.6vw, 24px);
-  /* the bottom leaves room for you to sit beside Connect, not under it,
-     and for your speech bubble above your head */
-  padding: clamp(40px, 4vw, 64px) clamp(24px, 6vw, 96px) calc(var(--me-w) * 0.62);
-  text-align: center;
-  background: linear-gradient(120deg, #EFE6DA, #F3EFE7 45%, #E3D2BF); /* until the colour draws */
+  justify-content: space-between;
+  gap: clamp(32px, 5vh, 56px);
+  padding: clamp(48px, 7vh, 88px) clamp(24px, 6vw, 88px) max(28px, 3.5vh, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(65% 55% at 88% 18%, rgba(235, 182, 146, 0.34), rgba(235, 182, 146, 0) 70%),
+    radial-gradient(60% 50% at 10% 85%, rgba(182, 106, 75, 0.18), rgba(182, 106, 75, 0) 70%),
+    linear-gradient(125deg, #EFE6DA 0%, #F3EFE7 48%, #E4D3C0 100%);
   will-change: clip-path;
   touch-action: pan-y;
 }
+
 .fpanel__paper {
   position: absolute;
   inset: 0;
@@ -34,257 +39,294 @@
   width: 100%;
   height: 100%;
   display: block;
+  pointer-events: none;
 }
-.fquote, .fconnect, .fpanel__copy {
+
+.fmain,
+.fbottom {
   position: relative;
   z-index: 1;
+  width: 100%;
+  max-width: 1180px;
   opacity: var(--fo, 1);
   transform: translateY(calc((1 - var(--fo, 1)) * 14px));
 }
-.foot a:focus-visible, .foot button:focus-visible { outline: 2px solid var(--terra); outline-offset: 4px; border-radius: 3px; }
 
-/* ---------- the quote: the footer's headline ---------- */
+.foot a:focus-visible,
+.foot button:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
 
-.fquote { margin: 0; min-width: 0; max-width: 100%; }
+/* ---------- Main 2-column split ---------- */
+
+.fmain {
+  margin: auto 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: end;
+  gap: clamp(36px, 6vw, 96px);
+}
+
+/* Left: Proverbs 16:3 quote */
+.fquote {
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  text-align: left;
+}
 .fquote blockquote { margin: 0; }
 .fquote p {
   font-family: var(--display);
   font-weight: 400;
-  font-size: var(--t-h1);
-  line-height: 1.08;
-  letter-spacing: -0.022em;
+  font-size: clamp(32px, 3.8vw, 56px);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
   color: var(--ink);
   text-wrap: balance;
 }
-/* the two halves of the quote, a line each where there is room */
 .fquote p span { display: block; }
-.fquote p span + span { color: var(--terra); }
+.fquote p span + span {
+  color: #8F492E;
+  margin-top: 0.08em;
+}
 .fquote figcaption {
-  margin-top: 14px;
+  margin-top: 18px;
   font-size: var(--t-small);
-  letter-spacing: 0.02em;
-  color: rgba(36, 34, 31, 0.62);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: rgba(36, 34, 31, 0.65);
 }
 
-/* ---------- connect: round buttons and the email pill ---------- */
-
+/* Right: Hybrid editorial connect */
 .fconnect {
-  display: grid;
-  justify-items: center;
-  gap: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
 }
-.fconnect h3 {
+
+.fstatus {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-family: var(--text);
   font-size: var(--t-label);
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: rgba(36, 34, 31, 0.72);
 }
-.fchips { display: flex; align-items: center; justify-content: center; gap: 10px; }
+
+.fstatus__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--terra);
+  flex: none;
+}
+
+/* Primary Email me hover-reveal pill */
 .fchip {
   position: relative;
   display: inline-grid;
   place-items: center;
-  width: 52px;
   height: 52px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.3);
-  box-shadow: inset 0 0 0 1px rgba(36, 34, 31, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.42);
+  box-shadow: inset 0 0 0 1px rgba(36, 34, 31, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.6);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: var(--ink);
   font-size: var(--t-small);
+  font-weight: 500;
   text-decoration: none;
   transition: background 0.3s ease, box-shadow 0.3s ease, translate 0.35s var(--ease-out);
 }
-.fchip:hover { background: rgba(255, 255, 255, 0.58); box-shadow: inset 0 0 0 1px rgba(182, 106, 75, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.6); translate: 0 -2px; }
-.fchip:focus-visible { outline: 2px solid var(--terra); outline-offset: 3px; border-radius: 999px; }
 
-/* the pill: "Email me", and on hover the address rolls up into its place */
+.fchip:hover {
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(182, 106, 75, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  translate: 0 -2px;
+}
+
+.fchip:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
 .fchip--wide {
   width: auto;
-  min-width: 13.5rem;
-  padding: 0 22px;
+  min-width: 14.5rem;
+  padding: 0 26px;
   overflow: hidden;
 }
-.fchip__a, .fchip__b {
+
+.fchip__a,
+.fchip__b {
   grid-area: 1 / 1;
   white-space: nowrap;
   transition: translate 0.45s var(--ease-out), opacity 0.3s ease;
 }
-.fchip__b { translate: 0 120%; opacity: 0; color: var(--terra); font-weight: 500; }
-.fchip--wide:hover .fchip__a, .fchip--wide:focus-visible .fchip__a { translate: 0 -120%; opacity: 0; }
-.fchip--wide:hover .fchip__b, .fchip--wide:focus-visible .fchip__b { translate: 0 0; opacity: 1; }
 
-/* not available yet */
-.fchip[aria-disabled="true"] { cursor: default; opacity: 0.55; }
-.fchip[aria-disabled="true"]:hover { translate: none; }
-.fchip[data-soon]::after {
-  content: attr(data-soon);
-  position: absolute;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  translate: -50% 4px;
-  padding: 4px 9px 5px;
-  border-radius: 7px;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: var(--t-label);
-  white-space: nowrap;
+.fchip__b {
+  translate: 0 120%;
   opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease, translate 0.3s var(--ease-out);
+  color: #8F492E;
+  font-weight: 500;
 }
-.fchip[data-soon]:hover::after, .fchip[data-soon]:focus-visible::after { opacity: 1; translate: -50% 0; }
 
-/* ---------- you, meditating, bottom left ---------- */
-
-.foot__me {
-  position: absolute;
-  z-index: 1;
-  left: clamp(6px, 3.6vw, 60px);
-  bottom: 0;
-  width: var(--me-w);
-  aspect-ratio: 1 / 1.05;
-  opacity: var(--fo, 1);
-  text-align: left;
-}
-.foot__me.is-saying { z-index: 3; }
-.foot__me canvas { display: block; width: 100%; height: 100%; }
-.foot__me-hit {
-  -webkit-tap-highlight-color: transparent;
-  -webkit-user-select: none;
-  user-select: none;
-  touch-action: manipulation;
-  position: absolute;
-  inset: 12% 14% 0;
-  padding: 0;
-  border: 0;
-  border-radius: 14px;
-  background: none;
-  cursor: pointer;
-}
-.foot__me-hit:focus { outline: none; }
-.foot__me-hit:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; }
-.foot__me canvas { -webkit-user-select: none; user-select: none; }
-
-/* the note: a speech bubble above your head, like the hero's, its tail
-   pointing down at you (the head is centred in the box, its top ~89% up);
-   it pops out of the tail with a soft spring */
-.foot__say {
-  position: absolute;
-  left: calc(50% - 2px);
-  bottom: calc(89% + 26px);
-  width: max-content;
-  max-width: 15rem;
-  padding: 13px 18px 14px;
-  border-radius: 20px 20px 20px 6px;
-  background: #F7F3EC;
-  box-shadow: 0 0 0 1px rgba(36, 34, 31, 0.08), 0 14px 30px -20px rgba(60, 40, 28, 0.45);
-  transform-origin: 20px calc(100% + 8px);
+.fchip--wide:hover .fchip__a,
+.fchip--wide:focus-visible .fchip__a {
+  translate: 0 -120%;
   opacity: 0;
-  scale: 0.55;
-  visibility: hidden;
-  transition: scale 0.3s cubic-bezier(0.4, 0, 1, 1), opacity 0.24s ease, visibility 0s linear 0.3s;
 }
-.foot__say::after {
-  content: "";
-  position: absolute;
-  left: 12px;
-  bottom: -7px;
-  width: 16px;
-  height: 16px;
-  background: #F7F3EC;
-  border-radius: 0 0 5px 0;
-  box-shadow: 1px 1px 0 rgba(36, 34, 31, 0.08);
-  transform: rotate(45deg) skew(-8deg, -8deg);
-}
-.foot__say p {
-  position: relative;
-  z-index: 1;
-  font-family: var(--display);
-  font-size: var(--t-body);
-  line-height: 1.3;
-  color: var(--ink);
-}
-.foot__say a {
-  position: relative;
-  z-index: 1;
-  display: inline-block;
-  margin-top: 8px;
-  font-size: var(--t-small);
-  color: var(--terra);
-  text-decoration: underline;
-  text-decoration-color: rgba(182, 106, 75, 0.35);
-  text-underline-offset: 4px;
-  transition: text-decoration-color 0.25s ease;
-}
-.foot__say a:hover { text-decoration-color: var(--terra); }
-.foot__say a:focus-visible { outline: 2px solid var(--terra); outline-offset: 3px; border-radius: 3px; }
-.foot__me.is-saying .foot__say {
+
+.fchip--wide:hover .fchip__b,
+.fchip--wide:focus-visible .fchip__b {
+  translate: 0 0;
   opacity: 1;
-  scale: 1;
-  visibility: visible;
-  transition: scale 0.6s cubic-bezier(0.34, 1.45, 0.64, 1), opacity 0.2s ease, visibility 0s;
 }
 
-/* ---------- copyright ---------- */
+/* Editorial social & resume link row */
+.flinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 22px;
+}
+
+.flink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  font-size: var(--t-body);
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.flink span {
+  font-size: 0.9em;
+  color: var(--terra);
+  transition: transform 0.3s var(--ease-out);
+}
+
+.flink:hover {
+  color: #8F492E;
+}
+
+.flink:hover span {
+  transform: translate(2px, -2px);
+}
+
+.flink[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.52;
+}
+
+/* ---------- Bottom metadata bar ---------- */
+
+.fbottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(36, 34, 31, 0.12);
+}
+
 .fpanel__copy {
-  position: absolute;
-  right: clamp(30px, 3.6vw + 6px, 66px);
-  bottom: clamp(20px, 2.2vw, 32px);
+  margin: 0;
   font-size: var(--t-label);
-  color: rgba(36, 34, 31, 0.55);
-  white-space: nowrap;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(36, 34, 31, 0.62);
 }
 
-/* ---------- small screens ---------- */
-
-@media (max-width: 900px) {
-  .foot { --me-w: clamp(190px, 44vw, 250px); }
-  .fpanel { padding-bottom: calc(var(--me-w) * 1.05 + 70px); }
-  .foot__me { left: 4px; }
-  .foot__say { max-width: 13rem; }
-  .fpanel__copy { right: 24px; bottom: 18px; font-size: var(--t-label); }
+.ftop {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: var(--t-label);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.25s ease;
 }
-/* phones */
+
+.ftop span {
+  color: var(--terra);
+  transition: transform 0.3s var(--ease-out);
+}
+
+.ftop:hover {
+  color: #8F492E;
+}
+
+.ftop:hover span {
+  transform: translateY(-2px);
+}
+
+/* ---------- Responsive (tablet & mobile) ---------- */
+
+@media (max-width: 860px) {
+  .fmain {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 36px;
+  }
+  .fquote {
+    text-align: center;
+  }
+  .fconnect {
+    align-items: center;
+  }
+  .flinks {
+    justify-content: center;
+  }
+}
+
 @media (max-width: 600px) {
-  .foot { --me-w: 190px; }
-  .fpanel { padding-top: 40px; padding-bottom: calc(var(--me-w) * 1.05 + 150px); }
-  .foot__say { max-width: min(14rem, calc(100vw - 90px)); }
-  /* the © on its own line along the bottom, centred, with clear room
-     between it and you (and the racket) above it */
-  .foot__me { bottom: 44px; }
-  .fpanel__copy { left: 0; right: 0; bottom: 18px; text-align: center; }
-}
-@media (max-width: 400px) {
-  .fchip { width: 46px; height: 46px; }
-  .fchip--wide { min-width: 11rem; padding: 0 14px; }
-  .fchip__b { font-size: var(--t-small); }
+  .fpanel {
+    padding: 56px 20px max(24px, env(safe-area-inset-bottom));
+    gap: 32px;
+  }
+  .fquote p {
+    font-size: clamp(28px, 7.6vw, 38px);
+  }
+  .fchip--wide {
+    min-width: 13rem;
+    padding: 0 22px;
+  }
+  .flinks {
+    gap: 4px 18px;
+  }
+  .fbottom {
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 4px;
+    padding-top: 16px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .foot__say, .foot__me.is-saying .foot__say { transition: none; }
-  .fchip, .fchip__a, .fchip__b { transition: none; }
-}
-
-/* Keep the closing panel fully in view at the end of the page. */
-.foot { display: flex; min-height: 100svh; }
-.fpanel {
-  flex: 1;
-  min-height: calc(100svh - var(--inset) - clamp(8px, 2vh, 24px));
-  justify-content: center;
-  gap: clamp(28px, 4vh, 42px);
-  padding: clamp(56px, 8vh, 90px) clamp(24px, 6vw, 96px) 88px;
-}
-.fconnect { gap: 0; }
-.fchips { gap: 13px; }
-.fchip { width: 56px; height: 56px; }
-.fpanel__copy { bottom: 26px; right: 0; left: 0; text-align: center; color: rgba(36,34,31,.68); }
-@media (max-width: 600px) {
-  .fpanel { padding: 64px 20px max(82px, calc(64px + env(safe-area-inset-bottom))); gap: 28px; }
-  .fchips { flex-wrap: wrap; justify-content: center; }
-  .fchip { width: 50px; height: 50px; }
-  .fpanel__copy { bottom: max(20px, env(safe-area-inset-bottom)); padding-inline: 12px; }
+  .fchip,
+  .fchip__a,
+  .fchip__b,
+  .flink,
+  .flink span,
+  .ftop,
+  .ftop span {
+    transition: none;
+  }
 }
