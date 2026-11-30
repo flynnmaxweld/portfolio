@@ -14,7 +14,7 @@
   background: #0B0D10;
   box-shadow: var(--frame);
   color: #FFFFFF;
-  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-family: "DM Sans", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 .sx-hero__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
@@ -39,10 +39,10 @@
 .sx-hero__btn--top { right: 6.25cqw; top: 2.5cqw; width: 12.9cqw; padding: 0; }
 
 /* the message, bottom left */
-.sx-hero__alert { left: 6.25cqw; top: 44.5cqw; translate: 0 -50%; display: flex; align-items: center; gap: 0.6cqw; font-family: "Inter", sans-serif; font-size: 1.24cqw; color: #FF3B30; }
+.sx-hero__alert { left: 6.25cqw; top: 44.5cqw; translate: 0 -50%; display: flex; align-items: center; gap: 0.6cqw; font-family: "DM Sans", system-ui, sans-serif; font-size: 1.24cqw; color: #FF3B30; }
 .sx-hero__alert::before { content: ""; width: 0.8cqw; height: 0.8cqw; border-radius: 50%; background: currentColor; }
 .sx-hero__h { left: 6.25cqw; top: 45.825cqw; font-size: 4.4cqw; font-weight: 700; line-height: 1; letter-spacing: -0.004em; }
-.sx-hero__sub { left: 6.25cqw; top: 56.55cqw; translate: 0 -50%; font-family: "Inter", sans-serif; font-size: 1.075cqw; letter-spacing: 0.01em; }
+.sx-hero__sub { left: 6.25cqw; top: 56.55cqw; translate: 0 -50%; font-family: "DM Sans", system-ui, sans-serif; font-size: 1.075cqw; letter-spacing: 0.01em; }
 .sx-hero__ctas { left: 6.25cqw; top: 59.05cqw; display: flex; align-items: center; gap: 3.2cqw; }
 .sx-hero__ctas .sx-hero__btn { width: 12.85cqw; padding: 0; }
 .sx-hero__link { font-size: 1.275cqw; font-weight: 500; letter-spacing: -0.01em; }

@@ -531,13 +531,13 @@ button.tile { cursor: pointer; }
   justify-content: flex-end;
   gap: 2px;
   padding: 8%;
-  background: repeating-linear-gradient(135deg, rgba(36, 34, 31, 0.035) 0 6px, transparent 6px 12px), #EDE4D8;
+  background: #EDE4D8;
   font-size: var(--t-label);
   line-height: 1.3;
-  color: rgba(36, 34, 31, 0.62);
+  color: rgba(36, 34, 31, 0.72);
 }
 .ph b { font-weight: 600; color: var(--ink); }
-.tile .ph { justify-content: center; align-items: center; text-align: center; padding-bottom: 18%; background: repeating-linear-gradient(135deg, rgba(36, 34, 31, 0.035) 0 7px, transparent 7px 14px), #E8DFD2; }
+.tile .ph { justify-content: center; align-items: center; text-align: center; padding-bottom: 18%; background: #E8DFD2; }
 
 /* ---------- the songs, opened from the record: a little player ----------
    On paper, like the site's other cards: the song playing on the left
@@ -593,7 +593,7 @@ html:has(.songs[open]) { overflow: hidden; }
   column-gap: clamp(20px, 2.8vw, 32px);
 }
 /* the song playing */
-.now { min-width: 0; padding-right: clamp(20px, 2.8vw, 32px); border-right: 1px solid var(--rule); }
+.now { min-width: 0; padding: 12px clamp(20px, 2.8vw, 32px) 12px 12px; border-right: 1px solid var(--rule); }
 .now__art {
   aspect-ratio: 1;
   border-radius: 14px;
@@ -766,7 +766,7 @@ html:has(.songs[open]) { overflow: hidden; }
     grid-template-columns: 72px minmax(0, 1fr);
     column-gap: 16px;
     align-items: center;
-    padding: 0 0 16px;
+    padding: 12px 12px 16px;
     margin-bottom: 8px;
     border-right: 0;
     border-bottom: 1px solid var(--rule);
@@ -828,7 +828,7 @@ html:has(.songs[open]) { overflow: hidden; }
   gap: 8px;
   text-align: center;
   font-size: var(--t-small);
-  background: repeating-linear-gradient(135deg, rgba(36, 34, 31, 0.04) 0 7px, transparent 7px 14px), #E3D6C6;
+  background: #E3D6C6;
 }
 .gallery__media .ph b { font-family: var(--display); font-weight: 400; font-size: var(--t-h2); }
 .gallery__media > .is-in { animation: pic-in 0.55s var(--ease-out); }
