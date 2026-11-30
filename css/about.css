@@ -205,18 +205,36 @@
   .story.is-live .meet__text .meet__hey { font-size: 24px; }
 }
 @media (max-width: 760px) {
-  .story.is-live { height: 400svh; }
-  .story__stage { padding-inline: 20px; }
-  .beat__line { font-size: clamp(32px, 8.8vw, 48px); line-height: 1.08; }
-  /* phones: the character steps onto the blob rather than off the screen */
+  .story {
+    padding: clamp(56px, 8vh, 80px) var(--edge, 20px) clamp(48px, 7vh, 72px);
+  }
+  .story__label {
+    margin-bottom: 28px;
+  }
+  .story__lines {
+    gap: 20px;
+  }
+  .beat__line {
+    font-size: clamp(28px, 7.8vw, 40px);
+    line-height: 1.08;
+  }
+  .meet {
+    margin-top: 44px;
+    row-gap: 28px;
+  }
+  .meet__pic {
+    width: min(260px, 68vw);
+  }
+  /* phones: the character steps onto the portrait rather than off the screen */
   .meet__me { left: -7%; width: 38%; }
-  /* the photo takes what the words leave, so the words take less: the full
-     width, a touch smaller, and the block starts cleanly below the lifted headline */
-  .story.is-live .meet { top: 26svh; bottom: 3svh; row-gap: 14px; padding-inline: 20px; width: 100%; }
-  .story.is-live .meet__pic { width: min(230px, 26svh, 58vw); }
-  .story.is-live .meet__text { max-width: none; font-size: var(--t-small); line-height: 1.48; }
-  .story.is-live .meet__text p + p { margin-top: 0.7em; }
-  .story.is-live .meet__text .meet__hey { font-size: 22px; }
+  .meet__text {
+    max-width: 40ch;
+    font-size: 15px;
+    line-height: 1.55;
+    text-align: left;
+  }
+  .meet__text p + p { margin-top: 0.85em; }
+  .meet__text .meet__hey { font-size: clamp(24px, 6vw, 28px); }
 }
 
 /* =====================================================================

@@ -13,6 +13,9 @@
   const character = story.querySelector('[data-story-me]');
   if (lines.length !== 3 || !stage) return;
 
+  const desktop = matchMedia('(min-width: 761px)');
+  let isLive = false;
+
   const words = lines.map(line => {
     const parts = line.textContent.trim().split(/\s+/);
     const inner = [];
@@ -27,7 +30,6 @@
     }));
     return inner;
   });
-  story.classList.add('is-live');
 
   const clamp = x => Math.max(0, Math.min(1, x));
   const range = (x, a, b) => clamp((x - a) / (b - a));
@@ -36,7 +38,34 @@
   const windows = [[-.24, -.04, .12, .20], [.16, .27, .36, .44], [.40, .51, null, null]];
   let height = innerHeight, typeSize = 60, targetSize = 60, last = null, raf = 0, active = false;
 
+  function syncMode() {
+    isLive = desktop.matches;
+    story.classList.toggle('is-live', isLive);
+    if (!isLive) {
+      raf = 0;
+      lines.forEach((line, index) => {
+        line.style.removeProperty('visibility');
+        line.style.removeProperty('transform');
+        words[index].forEach(w => w.style.removeProperty('transform'));
+      });
+      label.style.removeProperty('opacity');
+      meet.style.removeProperty('visibility');
+      picture.style.removeProperty('transform');
+      if (portrait) portrait.classList.add('is-in');
+      if (character) {
+        character.style.removeProperty('opacity');
+        character.style.removeProperty('transform');
+      }
+      if (copy) {
+        copy.style.removeProperty('opacity');
+        copy.style.removeProperty('transform');
+      }
+    }
+  }
+
   function measure() {
+    syncMode();
+    if (!isLive) return;
     height = stage.clientHeight;
     typeSize = parseFloat(getComputedStyle(lines[2]).fontSize) || 60;
     const probe = document.createElement('span');
@@ -53,6 +82,7 @@
     return clamp(-rect.top / Math.max(1, rect.height - innerHeight));
   }
   function paint(p) {
+    if (!isLive) return;
     lines.forEach((line, index) => {
       const [start, enterEnd, exitStart, exitEnd] = windows[index];
       words[index].forEach((word, order) => {
@@ -89,6 +119,7 @@
   let lastT = 0;
   function frame(now) {
     raf = 0;
+    if (!isLive) return;
     const target = progress();
     const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
     lastT = now;
@@ -98,16 +129,17 @@
     if (active && last !== target) raf = requestAnimationFrame(frame);
   }
   function schedule() {
-    if (!raf && active) {
+    if (isLive && !raf && active) {
       lastT = performance.now();
       raf = requestAnimationFrame(frame);
     }
   }
   new IntersectionObserver(entries => {
     active = entries[entries.length - 1].isIntersecting;
-    if (active) { last = null; schedule(); }
+    if (active && isLive) { last = null; schedule(); }
   }, { rootMargin: '30% 0px' }).observe(story);
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', measure, { passive: true });
+  desktop.addEventListener('change', measure);
   measure();
 })();
