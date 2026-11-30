@@ -379,7 +379,7 @@
       draw(lastP);
     }
 
-    stage.insertBefore(canvas, stage.querySelector(".work__cards"));
+    stage.insertBefore(canvas, row);
     // pictures (and fonts) that arrive later: paint them in
     const repaint = () => { if (lensOn || rowLens) { paintTextures(); draw(lastP); } };
     section.querySelectorAll(".card3__body img").forEach((img) => {
@@ -538,26 +538,68 @@
     requestAnimationFrame(tick);
   };
 
-  // the swipe row: the notes, the count and the dots follow the card you are on
+  // Editorial Expanding Index (mobile & compact):
+  // All 5 rows start collapsed as a clean typographic index; tapping any row
+  // expands its 16:10 preview, summary, and CTA in place (single-open).
   const row = section.querySelector(".work__cards");
-  const dots = document.createElement("div");
-  dots.className = "work__dots";
-  dots.setAttribute("aria-hidden", "true");
-  dots.append(...cards.map(() => document.createElement("i")));
-  row.after(dots);
-  const onRow = () => {
+  let openIdx = -1;
+
+  cards.forEach((card, j) => {
+    const head = card.querySelector(".card3__head");
+    const body = card.querySelector(".card3__body");
+    const summary = card.querySelector(".card3__summary");
+    const cta = card.querySelector(".card3__cta");
+    const img = card.querySelector(".card3__shot img");
+    if (img) img.loading = "eager";
+    if (head) {
+      head.dataset.index = String(j + 1).padStart(2, "0");
+      const plus = document.createElement("span");
+      plus.className = "card3__plus";
+      plus.setAttribute("aria-hidden", "true");
+      head.append(plus);
+      head.addEventListener("click", () => {
+        if (live) return;
+        setRowOpen(openIdx === j ? -1 : j);
+      });
+      head.addEventListener("keydown", (e) => {
+        if (live) return;
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setRowOpen(openIdx === j ? -1 : j);
+        }
+      });
+    }
+    if (body && summary) {
+      const drawer = document.createElement("div");
+      drawer.className = "card3__drawer";
+      const inner = document.createElement("div");
+      inner.className = "card3__drawer-inner";
+      body.before(drawer);
+      inner.append(body, summary);
+      drawer.append(inner);
+    }
+  });
+
+  function setRowOpen(i) {
     if (live) return;
-    const step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 1;
-    const i = Math.max(0, Math.min(n - 1, Math.round(row.scrollLeft / step)));
-    if (i === current) return;
+    openIdx = i;
     current = i;
-    markEnd(i);
-    if (counter) counter.textContent = String(i + 1).padStart(2, "0");
-    cards.forEach((card, j) => card.toggleAttribute("data-current", j === i));
+    markEnd(i >= 0 ? i : n - 1);
+    cards.forEach((card, j) => {
+      const isOpen = j === i;
+      card.toggleAttribute("data-open", isOpen);
+      card.toggleAttribute("data-current", isOpen);
+      const head = card.querySelector(".card3__head");
+      if (head) head.setAttribute("aria-expanded", String(isOpen));
+      const cta = card.querySelector(".card3__cta");
+      const inner = card.querySelector(".card3__drawer-inner");
+      const body = card.querySelector(".card3__body");
+      if (cta && inner && body) {
+        if (cta.parentNode !== inner) inner.append(cta);
+      }
+    });
     abouts.forEach((a, j) => a.toggleAttribute("data-current", j === i));
-    [...dots.children].forEach((d, j) => d.toggleAttribute("data-on", j === i));
-  };
-  row.addEventListener("scroll", onRow, { passive: true });
+  }
 
   // the lens on the swipe row: the canvas covers the row (plus room above
   // and below for the stretch at the sides) and the row's own scroll says
@@ -619,7 +661,7 @@
     if (!drive) { section.style.removeProperty("--stage-h"); return; }
     const cs = getComputedStyle(stage);
     // (to the foot of the "Scroll down" hint under the dots, when there is one)
-    const foot = section.querySelector(".work__hint") || dots;
+    const foot = section.querySelector(".work__hint") || row;
     const span = foot.getBoundingClientRect().bottom - topEl.getBoundingClientRect().top;
     const h = Math.ceil(span + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom));
     if (h === stageH) return;
@@ -651,8 +693,8 @@
     const left = rowAt(driveFrac() * (n - 1)) * stepNow();
     if (Math.abs(row.scrollLeft - left) < 0.5) return;
     row.scrollLeft = left;
-    // the dots and the lens now, not on the row's own (later) scroll event
-    onRow();
+    // the row's own scroll event
+    setRowOpen(Math.round(row.scrollLeft / Math.max(1, stepNow())));
     onRowLens();
   }
   addEventListener("scroll", driveRow, { passive: true });
@@ -872,15 +914,26 @@
       heroEl.inert = false;
     }
     root.classList.toggle("work-live", live);
-    root.classList.toggle("work-stack", !live);
-    root.classList.remove("work-row", "work-rowlens", "work-rowdrive");
-    cards.forEach((c, j) => {
-      for (const k of ["--x", "--y", "--s", "--rz", "--blur", "--o", "--f", "--z"]) c.style.removeProperty(k);
+    root.classList.toggle("work-row", !live);
+    root.classList.remove("work-stack", "work-rowlens", "work-rowdrive");
+    cards.forEach((c) => {
+      for (const k of ["--x", "--y", "--s", "--rz", "--blur", "--o", "--f", "--z", "--stack-i"]) c.style.removeProperty(k);
       c.style.removeProperty("visibility");
-      if (!live) c.style.setProperty("--stack-i", String(j));
-      else c.style.removeProperty("--stack-i");
       c.removeAttribute("data-current");
+      c.removeAttribute("data-open");
       c.inert = false;
+      const head = c.querySelector(".card3__head");
+      if (head) {
+        if (live) {
+          head.removeAttribute("role");
+          head.removeAttribute("tabindex");
+          head.removeAttribute("aria-expanded");
+        } else {
+          head.setAttribute("role", "button");
+          head.setAttribute("tabindex", "0");
+          head.setAttribute("aria-expanded", "false");
+        }
+      }
     });
     abouts.forEach((a) => {
       a.removeAttribute("data-current");
@@ -906,30 +959,30 @@
     }
     measureStage();
     if (live) {
+      cards.forEach((c) => {
+        const cta = c.querySelector(".card3__cta");
+        const body = c.querySelector(".card3__body");
+        if (cta && body && cta.parentNode !== body) body.append(cta);
+      });
+      row.style.removeProperty("transform");
+      row.style.removeProperty("transition");
       measure();
       shown = progress();
       place(shown);
+    } else {
+      setRowOpen(-1);
     }
     markPinned();
     changed();
   }
 
-  // Mobile stacking cards: clicking anywhere on a card opens its case study
-  row.addEventListener("click", (e) => {
-    if (live) return;
-    if (e.target.closest("a, button")) return;
-    const card = e.target.closest("[data-card]");
-    const cta = card?.querySelector(".card3__cta");
-    if (cta) cta.click();
-  });
-
   // the index and the arrows: go to a project (scroll to where it's in
-  // focus; on the swipe row, slide to it)
+  // focus; on mobile Editorial Expanding Index, open it)
   function goTo(i) {
     i = Math.max(-1, Math.min(n - 1, i));
     if (live || drive) { scrollToProject(i); return; }
     if (i < 0) { scrollTo({ top: 0, behavior: reduce.matches ? "auto" : "smooth" }); return; }
-    row.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: reduce.matches ? "auto" : "smooth" });
+    setRowOpen(i);
   }
   const onGoto = (e) => goTo(Number(e.currentTarget.dataset.goto));
   gotos.forEach((g) => g.addEventListener("click", onGoto));

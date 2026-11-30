@@ -304,6 +304,11 @@
   .fquote p {
     font-size: clamp(28px, 7.6vw, 38px);
   }
+  .fstatus {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    justify-content: center;
+  }
   .fchip--wide {
     min-width: 13rem;
     padding: 0 22px;

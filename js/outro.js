@@ -155,6 +155,9 @@
     function progress() {
       if (reduce.matches || forced) return 1;
       const r = panel.getBoundingClientRect();
+      // Before the user has scrolled down near the footer, keep it unclipped so
+      // static / full-page captures and anchor jumps render the full card.
+      if (scrollY <= 4 && r.top >= innerHeight) return 1;
       return clamp((innerHeight - r.top) / range, 0, 1);
     }
     function draw() {

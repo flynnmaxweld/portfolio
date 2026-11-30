@@ -44,7 +44,8 @@
     stage.append(probe);
     targetSize = parseFloat(getComputedStyle(probe).fontSize) || 60;
     probe.remove();
-    last = null;
+    last = progress();
+    paint(last);
     schedule();
   }
   function progress() {
@@ -63,9 +64,11 @@
       line.style.visibility = p < start - .02 || (exitEnd !== null && p > exitEnd + .06) ? 'hidden' : '';
     });
 
+    const isPhone = innerWidth <= 760;
     const lift = ease(range(p, .57, .71));
     const scale = (1 - lift) + lift * targetSize / typeSize;
-    lines[2].style.transform = `translate3d(0, ${(-.29 * height * lift).toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+    const liftY = isPhone ? -.34 * height * lift : -.29 * height * lift;
+    lines[2].style.transform = `translate3d(0, ${liftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
     label.style.opacity = (1 - range(p, .55, .63)).toFixed(3);
 
     const reveal = out(range(p, .60, .79));

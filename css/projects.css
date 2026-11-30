@@ -169,7 +169,7 @@ a.card3__body:not([href]) { cursor: default; }
 .card3__cta--light { background: #F3EFE7; color: #24221F; }
 .card3__body:hover .card3__cta span,
 .card3__body:focus-visible .card3__cta span { transform: translate(2px, -2px); }
-.card3__body:hover .card3__cta:not(.card3__cta--light) { background: var(--terra); }
+.card3__body:hover .card3__cta:not(.card3__cta--light) { background: #964B2E; }
 
 /* ---------- Spatial Key: under frosted glass ----------
    Frosted glass over the whole picture, edge to edge with no outline, so
@@ -439,19 +439,187 @@ a.card3__body:not([href]) { cursor: default; }
   .work-live .work__about { max-width: 46vw; }
 }
 
-/* the row (phones and tablets): a quieter header over each card, the name
-   and under it what kind of work, in plain small type, not capitals */
-.work-row .card3__head { display: grid; justify-content: start; gap: 4px; margin-bottom: 12px; }
-.work-row .card3__name { font-size: var(--t-h3); }
-.work-row .card3__kind {
-  font-size: var(--t-small);
-  font-weight: 400;
-  letter-spacing: 0;
-  text-transform: none;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+/* desktop: keep the drawer wrappers transparent to layout */
+.work-live .card3__drawer,
+.work-live .card3__drawer-inner { display: contents; }
+.work-live .card3__plus { display: none; }
+
+/* Editorial Expanding Index (phones and compact screens):
+   All 5 rows start collapsed as a clean typographic index; tapping any row
+   expands its 16:10 preview, summary, and CTA in place (single-open). */
+.work-row .work {
+  padding: clamp(72px, 10vh, 96px) var(--edge) clamp(48px, 7vh, 72px);
+  background: var(--paper);
 }
+.work-row .work__stage {
+  position: static;
+  height: auto;
+  overflow: visible;
+  perspective: none;
+  padding-top: 0;
+}
+.work-row .work__top {
+  position: static;
+  opacity: 1;
+  padding: 0;
+  margin-bottom: 20px;
+}
+.work-row .work__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: visible;
+  border-top: 1px solid rgba(36, 34, 31, 0.14);
+}
+.work-row .card3 {
+  flex: none;
+  width: 100%;
+  border-bottom: 1px solid rgba(36, 34, 31, 0.14);
+}
+.work-row .card3__head {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 3px;
+  min-height: 68px;
+  margin: 0;
+  padding: 14px 2px;
+  white-space: normal;
+  opacity: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.work-row .card3__head::before {
+  content: attr(data-index);
+  grid-row: 1 / 3;
+  align-self: center;
+  font-size: var(--t-label);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: rgba(36, 34, 31, 0.56);
+  transition: color 0.25s ease;
+}
+.work-row .card3[data-open] .card3__head::before {
+  color: var(--terra);
+}
+.work-row .card3__head:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.work-row .card3__name {
+  grid-column: 2;
+  font-size: clamp(22px, 5.5vw, 28px);
+  line-height: 1.08;
+}
+.work-row .card3__kind {
+  grid-column: 2;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(36, 34, 31, 0.65);
+}
+.work-row .card3__plus {
+  grid-area: 1 / 3 / 3 / 4;
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(36, 34, 31, 0.16);
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+.work-row .card3__plus::before,
+.work-row .card3__plus::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 11px;
+  height: 1.5px;
+  background: var(--ink);
+  transform: translate(-50%, -50%);
+  transition: transform 0.35s var(--ease-out), opacity 0.25s ease, background 0.25s ease;
+}
+.work-row .card3__plus::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.work-row .card3[data-open] .card3__plus {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.work-row .card3[data-open] .card3__plus::before {
+  background: var(--paper);
+}
+.work-row .card3[data-open] .card3__plus::after {
+  background: var(--paper);
+  transform: translate(-50%, -50%) rotate(0deg);
+  opacity: 0;
+}
+.work-row .card3__drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  overflow: hidden;
+  transition: grid-template-rows 0.38s var(--ease-out);
+}
+.work-row .card3[data-open] .card3__drawer {
+  grid-template-rows: 1fr;
+}
+.work-row .card3__drawer-inner {
+  overflow: hidden;
+  min-height: 0;
+  padding: 2px 2px 0;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.26s ease, transform 0.38s var(--ease-out);
+}
+.work-row .card3[data-open] .card3__drawer-inner {
+  opacity: 1;
+  transform: translateY(0);
+}
+.work-row .card3__body {
+  border-radius: 14px;
+  box-shadow:
+    0 12px 28px -18px rgba(36, 34, 31, 0.22),
+    0 0 0 1px rgba(36, 34, 31, 0.08);
+}
+.work-row .card3__summary {
+  opacity: 1;
+  margin: 14px 2px 0;
+  font-size: var(--t-small);
+  line-height: 1.5;
+  color: rgba(36, 34, 31, 0.78);
+}
+.work-row .card3__cta {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 1;
+  translate: none;
+  min-height: 44px;
+  margin: 14px 2px 22px;
+  padding: 0 18px;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: none;
+}
+.work-row .card3__cta::after {
+  content: "↗";
+  font-size: 0.95em;
+  color: var(--sand);
+}
+.work-row .card3__cta:hover,
+.work-row .card3__cta:active {
+  background: #964B2E;
+}
+.work-row .work__hint,
+.work-row .work__side { display: none; }
 
 /* the swipe row with the script: only the current project's notes */
 .work-row .about:not([data-current]) { display: none; }
@@ -487,143 +655,8 @@ a.card3__body:not([href]) { cursor: default; }
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.14 0 0 0 0 0.13 0 0 0 0 0.12 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
     #F0EBE3;
 }
-.motion.work-row .work {
-  position: relative;
-  z-index: 5;
-  margin-top: -100vh;
-  margin-top: -100svh;
-  padding-top: 0;
-}
-.motion.work-row .work[data-waiting] { visibility: hidden; }
-.motion.work-row .work__stage {
-  padding-top: clamp(124px, 17vh, 160px);
-  opacity: var(--handover, 1);
-}
-.motion.work-row .work[data-pinned] .work__stage {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  min-height: 100vh;
-  min-height: 100svh;
-}
-.motion.work-row .work[data-over-hero] .work__stage {
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.14 0 0 0 0 0.13 0 0 0 0 0.12 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    var(--paper);
-}
 
-/* phones with motion (.work-rowdrive, js/projects.js): the heading and the
-   row stick in the middle of the screen while the page's scroll slides the
-   row; only that block sticks (--stage-h, measured), so About follows right
-   under it, with no empty paper. The section is just tall enough for the
-   ride: (100svh + the block) / 2, plus --work-step per project after the first.
-   The row doesn't snap by itself (the script settles a swipe on a project). */
-.motion.work-rowdrive .work {
-  height: calc(100svh + var(--intro-step, 540px) + (var(--n, 5) - 1) * var(--work-step, 240px) + 20svh);
-  padding-bottom: 0;
-}
-.motion.work-rowdrive .work__stage {
-  top: 0;
-  display: block;
-  height: 100vh;
-  height: 100svh;
-  overflow: hidden;
-  position: sticky;
-  perspective: 1000px;
-  perspective-origin: 50% 50%;
-}
-.motion.work-rowdrive .work__top {
-  opacity: var(--work-ui-o, 0);
-  pointer-events: none;
-  transition: opacity 0.25s ease;
-}
-.motion.work-rowdrive .work__cards,
-.motion.work-rowdrive .work__lens,
-.motion.work-rowdrive .work__dots,
-.motion.work-rowdrive .work__side {
-  opacity: var(--work-cards-o, 0);
-  transition: opacity 0.25s ease;
-}
-.motion.work-rowdrive .work[data-gallery-active] .work__top,
-.motion.work-rowdrive .work[data-gallery-active] .work__side {
-  pointer-events: auto;
-}
-/* held by the hero, the block is the same size in the same spot (so the lens
-   lines up), and a full-screen sheet of paper behind it covers the hero */
-.motion.work-rowdrive .work[data-over-hero] .work__stage { background: none; }
-.motion.work-rowdrive .work[data-over-hero] .work__stage::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: 0;
-  right: 0;
-  top: calc((var(--stage-h, 100svh) - 100svh) / 2);
-  height: 100vh;
-  height: 100svh;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.14 0 0 0 0 0.13 0 0 0 0 0.12 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    var(--paper);
-}
-.motion.work-rowdrive .work__cards { scroll-snap-type: none; }
-.motion.work-rowdrive.work-rowlens .work__cards {
-  padding-left: calc((100% - min(78vw, 460px)) / 2);
-  padding-right: calc((100% - min(78vw, 460px)) / 2);
-  padding-bottom: 28px;
-}
-.motion.work-rowdrive.work-rowlens .work__cards .card3 { flex-basis: min(78vw, 460px); }
-/* where you are among the projects: a dot each, the current one a terracotta dash */
 .work__dots { display: none; }
-.motion.work-rowdrive .work__dots {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  margin-top: 4px;
-}
-.work__dots i {
-  width: 6px;
-  height: 6px;
-  border-radius: 3px;
-  background: rgba(36, 34, 31, 0.18);
-  transition: width 0.35s var(--ease-out), background 0.3s ease;
-}
-.work__dots i[data-on] { width: 20px; background: var(--terra); }
-
-/* phones: a smaller way in, so the screen stays the thing you see */
-@media (max-width: 760px) {
-  .card3__cta { min-height: 44px; padding: 10px 14px; font-size: var(--t-label); }
-  .card3__head { margin-bottom: 10px; }
-  /* a plain swipe row (js/projects.js): flat cards, each snapping to the
-     middle with the next one peeking in */
-  .work-row .work__cards {
-    gap: 12px;
-    padding-left: calc((100% - 82vw) / 2);
-    padding-right: calc((100% - 82vw) / 2);
-    scroll-padding: 0;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-  }
-  .work-row .work__cards .card3 { flex-basis: 82vw; }
-
-  /* no dots on phones: the cards peeking in at the sides say there's more */
-  .work-row .work__dots,
-  .motion.work-rowdrive .work__dots { display: none; }
-  /* no drop shadow: the row scrolls sideways, which clips it to a hard
-     grey edge under the cards */
-  .work-row .card3__body { box-shadow: 0 0 0 1px rgba(36, 34, 31, 0.07); }
-  /* with the hero's handover: one full screen of paper, the gallery in its
-     middle, so nothing of the laptop shows through under the row */
-  .motion.work-row:not(.work-rowdrive) .work__stage {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 100vh;
-    min-height: 100svh;
-    padding-top: 72px;
-    padding-bottom: 24px;
-    background: var(--paper);
-  }
-}
 
 /* ---------- the lens (WebGL, js/projects.js) ----------
    The canvas behind draws the cards, bent and blurred by where they are on
@@ -788,90 +821,5 @@ html:has(.keycard[open]) { overflow: hidden; }
   margin: 0;
 }
 
-/* ---------- Mobile & compact screens: scroll-stacking cards (.work-stack) ---------- */
-.work-stack .work {
-  height: auto;
-  padding: clamp(48px, 7vh, 72px) var(--edge) clamp(56px, 8vh, 84px);
-  background: var(--paper);
-  overflow: visible;
-}
-.work-stack .work__stage {
-  position: static;
-  height: auto;
-  overflow: visible;
-  perspective: none;
-}
-.work-stack .work__top {
-  position: static;
-  opacity: 1;
-  padding: 0;
-  margin-bottom: 24px;
-}
-.work-stack .work__cards {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  position: static;
-  overflow: visible;
-  padding: 0;
-  margin: 0;
-}
-.work-stack .card3 {
-  position: sticky;
-  top: calc(var(--dock-h, 74px) + 12px + var(--stack-i, 0) * 14px);
-  z-index: calc(10 + var(--stack-i, 0));
-  width: 100%;
-  flex: none;
-  background: #F7F3EC;
-  border-radius: 20px;
-  padding: 16px;
-  box-shadow:
-    0 -8px 24px -10px rgba(36, 34, 31, 0.08),
-    0 16px 36px -18px rgba(36, 34, 31, 0.18),
-    0 0 0 1px rgba(36, 34, 31, 0.09);
-  cursor: pointer;
-  transition: transform 0.25s var(--ease-out);
-}
-.work-stack .card3:active {
-  transform: scale(0.985);
-}
-.work-stack .card3__head {
-  margin-bottom: 12px;
-  opacity: 1;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
-}
-.work-stack .card3__name {
-  font-size: clamp(20px, 5vw, 24px);
-}
-.work-stack .card3__kind {
-  font-size: 11px;
-  text-align: right;
-}
-.work-stack .card3__body {
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 0 0 1px rgba(36, 34, 31, 0.06);
-}
-.work-stack .card3__cta {
-  opacity: 1;
-  translate: none;
-  min-height: 44px;
-  padding: 10px 14px;
-}
-.work-stack .card3__summary {
-  opacity: 1;
-  margin-top: 12px;
-  font-size: var(--t-small);
-  line-height: 1.48;
-  color: var(--ink-soft);
-}
-.work-stack .work__lens,
-.work-stack .work__dots,
-.work-stack .work__side,
-.work-stack .work__hint {
-  display: none;
-}
+
 
