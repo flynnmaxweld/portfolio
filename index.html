@@ -30,9 +30,10 @@
     })();
   </script>
   <script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a[href*='work/'], a[href*='index.html']"},"eagerness":"moderate"}]}</script>
-  <script defer src="js/hero-awwwards.js"></script>
   <script defer src="js/nav.js"></script>
+  <script defer src="js/hero-poetics.js"></script>
   <script defer src="js/projects.js"></script>
+
   <script defer src="js/about-story.js"></script>
   <script defer src="js/toolset.js"></script>
   <script defer src="js/outro.js"></script>
@@ -80,14 +81,13 @@
   <main id="top">
     <section class="hero is-interactive" data-hero aria-labelledby="hero-name">
       <div class="hero__frame">
-        <h1 class="hero__headline" id="hero-name">
-          <span>Learning how<br> systems work.</span>
-          <em>Designing how<br> they feel.</em>
-        </h1>
-        <button class="hero__sculpture" type="button" aria-label="Rotate the copper sculpture" title="Drag or click to rotate" hidden>
-          <canvas data-sculpture aria-hidden="true"></canvas>
-          <span aria-hidden="true" class="hero__gesture">&#8596;</span>
-        </button>
+        <canvas class="hero__poetics" data-hero-poetics aria-hidden="true"></canvas>
+        <div class="hero__center">
+          <h1 class="hero__headline" id="hero-name">
+            <span class="hero__line"><span class="hero__headline-lead">Learning how systems work.</span></span>
+            <span class="hero__line"><em class="hero__headline-accent">Designing how they feel.</em></span>
+          </h1>
+        </div>
       </div>
     </section>
 
@@ -145,30 +145,6 @@
               <a class="card3__cta" href="work/project.html?project=aris" aria-label="View A.R.I.S. case study">View case study</a>
             </div>
             <p class="card3__summary">LLM-driven threat modeling that simulates vulnerabilities and suggests real-time mitigation.</p>
-          </li>
-          <li class="card3" data-card aria-label="Locked project in development">
-            <div class="card3__body card3--ultron card3--locked">
-              <span class="card3__shot"><img src="assets/projects/ultron-thumb.svg" alt="" width="1200" height="750" decoding="async" loading="lazy"></span>
-              <span class="card3__seal" aria-hidden="true">
-                <span class="card3__lock" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor" focusable="false"><path d="M80,80V56a48,48,0,0,1,96,0V80H160V56a32,32,0,0,0-64,0V80ZM48,80H208a16,16,0,0,1,16,16V208a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V96A16,16,0,0,1,48,80Z"/></svg></span>
-              </span>
-            </div>
-          </li>
-          <li class="card3" data-card aria-label="Locked project in development">
-            <div class="card3__body card3--photography card3--locked">
-              <span class="card3__shot"><img src="assets/projects/photography-thumb.svg" alt="" width="1200" height="750" decoding="async" loading="lazy"></span>
-              <span class="card3__seal" aria-hidden="true">
-                <span class="card3__lock" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor" focusable="false"><path d="M80,80V56a48,48,0,0,1,96,0V80H160V56a32,32,0,0,0-64,0V80ZM48,80H208a16,16,0,0,1,16,16V208a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V96A16,16,0,0,1,48,80Z"/></svg></span>
-              </span>
-            </div>
-          </li>
-          <li class="card3" data-card aria-label="Locked project in development">
-            <div class="card3__body card3--mono card3--locked">
-              <span class="card3__shot"><img src="assets/projects/mono-thumb.svg" alt="" width="1200" height="750" decoding="async" loading="lazy"></span>
-              <span class="card3__seal" aria-hidden="true">
-                <span class="card3__lock" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor" focusable="false"><path d="M80,80V56a48,48,0,0,1,96,0V80H160V56a32,32,0,0,0-64,0V80ZM48,80H208a16,16,0,0,1,16,16V208a16,16,0,0,1-16-16H48a16,16,0,0,1-16-16V96A16,16,0,0,1,48,80Z"/></svg></span>
-              </span>
-            </div>
           </li>
         </ol>
         <!-- once the last project is in focus (data-end, js/projects.js):

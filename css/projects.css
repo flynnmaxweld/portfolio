@@ -368,7 +368,7 @@ a.card3__body:not([href]) { cursor: default; }
   top: clamp(112px, 14vh, 150px);
   opacity: var(--work-ui-o, 0);
   pointer-events: none;
-  transition: opacity 0.2s ease;
+  will-change: opacity;
 }
 .work-live .work__cards {
   display: block;
@@ -385,7 +385,7 @@ a.card3__body:not([href]) { cursor: default; }
   top: 0;
   width: var(--card-w, 640px);
   transform:
-    translate(calc(var(--x, 0px) - 50%), calc(var(--y, 0px) - 50%))
+    translate3d(calc(var(--x, 0px) - 50%), calc(var(--y, 0px) - 50%), 0)
     rotate(calc(var(--rz, 0) * 1deg)) scale(var(--s, 1));
   filter: blur(calc(var(--blur, 0) * 1px));
   opacity: var(--o, 1);
@@ -414,7 +414,7 @@ a.card3__body:not([href]) { cursor: default; }
   padding: 0;
   opacity: var(--work-ui-o, 0);
   pointer-events: none;
-  transition: opacity 0.2s ease;
+  will-change: opacity;
 }
 .work-live .work[data-gallery-active] .work__top,
 .work-live .work[data-gallery-active] .work__side {
@@ -591,7 +591,7 @@ a.card3__body:not([href]) { cursor: default; }
 
 /* phones: a smaller way in, so the screen stays the thing you see */
 @media (max-width: 760px) {
-  .card3__cta { padding: 8px 12px 9px; font-size: var(--t-label); }
+  .card3__cta { min-height: 44px; padding: 10px 14px; font-size: var(--t-label); }
   .card3__head { margin-bottom: 10px; }
   /* a plain swipe row (js/projects.js): flat cards, each snapping to the
      middle with the next one peeking in */
@@ -600,6 +600,8 @@ a.card3__body:not([href]) { cursor: default; }
     padding-left: calc((100% - 82vw) / 2);
     padding-right: calc((100% - 82vw) / 2);
     scroll-padding: 0;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
   }
   .work-row .work__cards .card3 { flex-basis: 82vw; }
 

@@ -83,16 +83,22 @@
       copy.style.transform = `translate3d(0, ${((1 - amount) * 28).toFixed(1)}px, 0)`;
     }
   }
-  function frame() {
+  let lastT = 0;
+  function frame(now) {
     raf = 0;
     const target = progress();
-    last = last === null ? target : last + (target - last) * .22;
-    if (Math.abs(target - last) < .0003) last = target;
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
+    lastT = now;
+    last = last === null ? target : last + (target - last) * (1 - Math.exp(-dt * 15));
+    if (Math.abs(target - last) < .0002) last = target;
     paint(last);
     if (active && last !== target) raf = requestAnimationFrame(frame);
   }
   function schedule() {
-    if (!raf && active) raf = requestAnimationFrame(frame);
+    if (!raf && active) {
+      lastT = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
   }
   new IntersectionObserver(entries => {
     active = entries[entries.length - 1].isIntersecting;

@@ -39,12 +39,13 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--paper); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--paper); overflow-x: clip; }
 /* no blue box on tap (phones): everything here shows its own pressed state */
 html { -webkit-tap-highlight-color: transparent; }
 body {
   position: relative;
   margin: 0;
+  overflow-x: clip;
   color: var(--ink);
   font-family: var(--text);
   font-size: var(--t-body);
@@ -298,7 +299,7 @@ a { color: inherit; }
     -webkit-tap-highlight-color: transparent;
     display: inline-flex;
     align-items: center;
-    height: 36px;
+    height: 40px;
     padding: 0 12px;
     border: 0;
     border-radius: 10px;
@@ -308,6 +309,7 @@ a { color: inherit; }
     font-size: var(--t-small);
     font-weight: 500;
     text-decoration: none;
+    white-space: nowrap;
     cursor: pointer;
     transition: background 0.25s ease;
   }
@@ -413,10 +415,19 @@ a { color: inherit; }
     padding: 8px 12px 6px;
     font-size: 13px;
   }
-  .dock__extra a { color: var(--ink-soft); text-decoration: none; }
+  .dock__extra a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-soft); text-decoration: none; }
   .dock__extra a:active { color: var(--terra); }
   /* open, Close already sits on its sand chip: no ring around it as well */
   .dock[data-open] .dock__burger:focus-visible { outline: none; }
+}
+@media (max-width: 440px) {
+  .dock { --edge: 16px; gap: 8px; }
+  .dock__name { font-size: clamp(17px, 4.6vw, 20px); white-space: nowrap; }
+  .dock__designation { font-size: 11px; }
+  .dock__pill { padding: 3px; border-radius: 12px; }
+  .dock__cta, .dock__burger { padding: 0 9px; font-size: 13px; }
+  .dock__burger { gap: 6px; }
+  .dock__nav { width: min(220px, calc(100vw - 32px)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .dock__nav, .dock__bars i, .dock__link, .dock__extra, .dock__burger-word span { transition: none !important; }

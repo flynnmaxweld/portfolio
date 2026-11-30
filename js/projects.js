@@ -146,21 +146,20 @@
     };
   }
 
-  // Smooth hero dissolution: in-place fade, subtle scale recession and defocus
+  // Smooth hero dissolution: in-place fade and subtle scale recession (compositor-only)
   function getHeroDissolution(p) {
-    if (p > -0.58) return { o: 0, s: 0.965, y: -28, blur: 4, visible: false, interactive: false };
-    const th = clamp01((p - (-1.0)) / 0.42);
+    if (p > -0.35) return { o: 0, s: 0.97, y: -22, blur: 0, visible: false, interactive: false };
+    const th = clamp01((p - (-1.0)) / 0.65);
     const fade = smoothstep(0.0, 1.0, th);
     const o = 1.0 - fade;
-    const s = 1.0 - 0.035 * fade;
-    const y = -28 * fade;
-    const blur = 3.5 * Math.pow(fade, 1.4);
+    const s = 1.0 - 0.03 * fade;
+    const y = -22 * fade;
     return {
       o,
       s,
       y,
-      blur,
-      visible: o > 0.005,
+      blur: 0,
+      visible: o > 0.004,
       interactive: p <= -0.92,
     };
   }
@@ -480,20 +479,20 @@
       heroEl.style.visibility = h.visible ? "visible" : "hidden";
     }
 
-    // 2. Modulate Work UI (Heading & Side notes/nav)
-    const tc = p < 0 ? clamp01((p - (-0.58)) / 0.58) : 1.0;
-    const uiAlpha = p < -0.58 ? 0.0 : (p < 0 ? smoothstep(0.35, 0.95, tc) : 1.0);
-    const cardEntranceAlpha = p < -0.58 ? 0.0 : (p < 0 ? smoothstep(0.0, 0.65, tc) : 1.0);
+    // 2. Modulate Work UI (Heading & Side notes/nav) — overlaps smoothly with hero exit
+    const tc = p < 0 ? clamp01((p + 0.72) / 0.72) : 1.0;
+    const uiAlpha = p < -0.72 ? 0.0 : (p < 0 ? smoothstep(0.25, 0.92, tc) : 1.0);
+    const cardEntranceAlpha = p < -0.72 ? 0.0 : (p < 0 ? smoothstep(0.0, 0.68, tc) : 1.0);
     section.style.setProperty("--work-ui-o", uiAlpha.toFixed(3));
     section.style.setProperty("--work-cards-o", cardEntranceAlpha.toFixed(3));
     section.toggleAttribute("data-gallery-active", p >= -0.05);
 
     // 3. Transform Project Cards
-    const yLift = p < 0 && p >= -0.58 ? (1 - tc) * (1 - tc) * 35 : (p < -0.58 ? 35 : 0);
+    const yLift = p < 0 && p >= -0.72 ? (1 - tc) * (1 - tc) * 28 : (p < -0.72 ? 28 : 0);
 
     cards.forEach((c, j) => {
       const o = optical(j - p);
-      const alpha = p < -0.58 ? 0 : (j === 0 ? o.o * cardEntranceAlpha : (p < 0 ? o.o * cardEntranceAlpha * smoothstep(0.15, 0.75, tc) : o.o));
+      const alpha = p < -0.72 ? 0 : (j === 0 ? o.o * cardEntranceAlpha : (p < 0 ? o.o * cardEntranceAlpha * smoothstep(0.15, 0.78, tc) : o.o));
       const st = c.style;
       st.setProperty("--x", `${o.x.toFixed(1)}px`);
       st.setProperty("--y", `${(o.y + yLift).toFixed(1)}px`);
@@ -503,23 +502,29 @@
       st.setProperty("--o", alpha.toFixed(3));
       st.setProperty("--f", o.f.toFixed(3));
       st.setProperty("--z", String(100 - Math.round(Math.abs(j - p) * 10)));
-      c.style.visibility = alpha > 0.005 ? "visible" : "hidden";
+      c.style.visibility = alpha > 0.004 ? "visible" : "hidden";
     });
 
     if (lensOn) lens.draw(p);
     if (p >= -0.3) setCurrent(Math.max(0, Math.round(p)));
   }
 
-  // the row glides after the scroll rather than jumping with each wheel
-  // step: it eases toward where the scroll says it should be
+  // Frame-rate independent 120Hz+ exponential glide toward target scroll progress
   let queued = false;
   let shown = null;
   let lastT = 0;
   function tick(now) {
     queued = false;
     const target = progress();
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
     lastT = now;
-    shown = target;
+    if (shown === null || easing) {
+      shown = target;
+    } else {
+      const k = 1 - Math.exp(-dt * 16);
+      shown += (target - shown) * k;
+      if (Math.abs(target - shown) < 0.00015) shown = target;
+    }
     place(shown);
     if (shown !== target) {
       queued = true;
@@ -702,7 +707,7 @@
      way there, otherwise back. Any new scroll, swipe, key or touch stops
      the ease at once, so it never fights you. The hero above and About
      below are never touched. */
-  const settleEase = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const settleEase = (t) => (t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2);
   let easing = false, easeRaf = 0, lastY = scrollY, lastDirY = 0, fingers = 0, idleTimer = 0;
   // where the row is in project steps (may run past 0 above the first, or
   // past n - 1 below the last)
@@ -734,8 +739,8 @@
     const y0 = scrollY, d = y - y0;
     if (Math.abs(d) < 1) return;
     if (reduce.matches) { scrollTo({ top: y, behavior: "instant" }); return; }
-    // a short way: a little over half a second; further: up to 0.9s
-    const dur = Math.min(900, 520 + Math.abs(d) * 0.9);
+    // responsive slide-to-slide glide: 480ms short settle up to 820ms full jump
+    const dur = Math.min(820, 480 + Math.abs(d) * 0.65);
     const t0 = performance.now();
     easing = true;
     const frame = (now) => {
@@ -753,7 +758,8 @@
   // the page's scroll to project i, eased
   function scrollToProject(i) {
     i = Math.max(-1, Math.min(n - 1, i));
-    easeTo(section.getBoundingClientRect().top + scrollY + offsetFor(i));
+    const workTop = section.getBoundingClientRect().top + scrollY;
+    easeTo(i < 0 ? 0 : workTop + (live || drive ? offsetFor(i) : 0));
   }
   // at rest between two projects: ease on (or back)
   function settleRow() {

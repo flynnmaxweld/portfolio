@@ -283,7 +283,8 @@
 .fchip { width: 56px; height: 56px; }
 .fpanel__copy { bottom: 26px; right: 0; left: 0; text-align: center; color: rgba(36,34,31,.68); }
 @media (max-width: 600px) {
-  .fpanel { padding: 70px 20px 82px; gap: 30px; }
-  .fchip { width: 52px; height: 52px; }
-  .fpanel__copy { bottom: 24px; padding-inline: 12px; }
+  .fpanel { padding: 64px 20px max(82px, calc(64px + env(safe-area-inset-bottom))); gap: 28px; }
+  .fchips { flex-wrap: wrap; justify-content: center; }
+  .fchip { width: 50px; height: 50px; }
+  .fpanel__copy { bottom: max(20px, env(safe-area-inset-bottom)); padding-inline: 12px; }
 }
