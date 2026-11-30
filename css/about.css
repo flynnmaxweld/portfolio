@@ -828,11 +828,12 @@ html:has(.songs[open]) { overflow: hidden; }
    all carry about the same weight: equal area, so a portrait stands tall and
    a landscape lies wide, never filling the screen */
 .gallery__media img {
-  --k: 68vmin;
   display: block;
-  width: min(var(--k) * var(--sq, 1), 84vw, 82svh * var(--ar, 1));
+  width: auto;
   height: auto;
-  aspect-ratio: var(--ar, auto);
+  max-width: min(84vw, 1100px);
+  max-height: 80svh;
+  object-fit: contain;
   border-radius: 4px;
   box-shadow: 0 24px 60px -24px rgba(20, 18, 16, 0.45);
 }
@@ -910,7 +911,7 @@ html:has(.songs[open]) { overflow: hidden; }
   .bento .tile__tag { left: 12px; bottom: 10px; }
 }
 @media (max-width: 760px) {
-  .gallery__media img { --k: 94vmin; width: min(var(--k) * var(--sq, 1), calc(100vw - 24px), calc(100svh - 190px) * var(--ar, 1)); }
+  .gallery__media img { max-width: calc(100vw - 24px); max-height: calc(100svh - 190px); }
   .gallery__arrow { top: auto; bottom: max(24px, env(safe-area-inset-bottom)); margin: 0; width: 52px; height: 52px; }
   .gallery__arrow--prev { left: calc(50% - 68px); }
   .gallery__arrow--next { right: calc(50% - 68px); }

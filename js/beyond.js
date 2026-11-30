@@ -126,9 +126,17 @@
   let previousFocus;
   const showImage = () => {
     const image = items[position].querySelector('img').cloneNode(true);
+    image.removeAttribute('width');
+    image.removeAttribute('height');
     image.loading = 'eager';
-    image.style.setProperty('--ar', image.width / image.height);
-    image.style.setProperty('--sq', Math.sqrt(image.width / image.height));
+    const syncAspect = () => {
+      if (!image.naturalWidth || !image.naturalHeight) return;
+      const ratio = image.naturalWidth / image.naturalHeight;
+      image.style.setProperty('--ar', ratio);
+      image.style.setProperty('--sq', Math.sqrt(ratio));
+    };
+    if (image.complete && image.naturalWidth) syncAspect();
+    else image.addEventListener('load', syncAspect, { once: true });
     media.replaceChildren(image);
     count.textContent = `${position + 1} of ${items.length}`;
   };
