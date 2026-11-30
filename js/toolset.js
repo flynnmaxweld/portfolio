@@ -77,6 +77,6 @@
     observer.disconnect();
     start = performance.now();
     frame = requestAnimationFrame(draw);
-  }, { threshold: .45 });
+  }, { threshold: .15 });
   observer.observe(line);
 })();

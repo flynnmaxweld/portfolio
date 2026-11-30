@@ -24,6 +24,7 @@
       const word = document.createElement('span');
       mask.className = 'w';
       word.textContent = part;
+      word.style.setProperty('--wi', String(index));
       mask.append(word);
       inner.push(word);
       return index ? [' ', mask] : [mask];
@@ -41,6 +42,7 @@
   function syncMode() {
     isLive = desktop.matches;
     story.classList.toggle('is-live', isLive);
+    story.classList.toggle('is-mobile-anim', !isLive);
     if (!isLive) {
       raf = 0;
       lines.forEach((line, index) => {
@@ -51,7 +53,6 @@
       label.style.removeProperty('opacity');
       meet.style.removeProperty('visibility');
       picture.style.removeProperty('transform');
-      if (portrait) portrait.classList.add('is-in');
       if (character) {
         character.style.removeProperty('opacity');
         character.style.removeProperty('transform');
@@ -61,6 +62,21 @@
         copy.style.removeProperty('transform');
       }
     }
+  }
+
+  // Mobile reveal choreography: statements, portrait, and bio animate in as you scroll
+  if ('IntersectionObserver' in window) {
+    const mobileTargets = [...lines, picture, copy].filter(Boolean);
+    const mobileIo = new IntersectionObserver((entries) => {
+      if (isLive) return;
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        if (entry.target === picture && portrait) portrait.classList.add('is-in');
+        mobileIo.unobserve(entry.target);
+      });
+    }, { threshold: 0.18 });
+    mobileTargets.forEach((el) => mobileIo.observe(el));
   }
 
   function measure() {

@@ -122,6 +122,21 @@
   const media = gallery.querySelector('[data-g-media]');
   const count = gallery.querySelector('[data-g-count]');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Staggered entrance for Beyond tiles (Photography & On repeat)
+  const beyond = document.querySelector('[data-beyond]');
+  if (beyond && !reduceMotion.matches && 'IntersectionObserver' in window) {
+    const tiles = [...beyond.querySelectorAll('.tile')];
+    if (tiles.length) {
+      beyond.classList.add('is-live');
+      const tileIo = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        tileIo.disconnect();
+        tiles.forEach((t) => t.classList.add('is-in'));
+      }, { threshold: 0.15 });
+      tileIo.observe(beyond.querySelector('[data-bento]') || beyond);
+    }
+  }
   let items = [];
   let position = 0;
   let previousFocus;

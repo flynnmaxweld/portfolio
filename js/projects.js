@@ -582,6 +582,22 @@
     }
   });
 
+  // Mobile reveal: stagger the 01-05 rows in when #work enters the viewport
+  if ("IntersectionObserver" in window && !reduce.matches) {
+    const rowIo = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      rowIo.disconnect();
+      cards.forEach((c, j) => {
+        c.style.setProperty("--row-i", String(j));
+        c.classList.add("is-in");
+      });
+    }, { threshold: 0.12 });
+    if (!live) {
+      section.classList.add("is-reveal");
+      rowIo.observe(row);
+    }
+  }
+
   function setRowOpen(i) {
     if (live) return;
     openIdx = i;

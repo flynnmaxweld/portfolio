@@ -479,6 +479,17 @@ a.card3__body:not([href]) { cursor: default; }
   width: 100%;
   border-bottom: 1px solid rgba(36, 34, 31, 0.14);
 }
+.work-row .work.is-reveal .card3 {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.work-row .work.is-reveal .card3.is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.45s ease calc(var(--row-i, 0) * 0.055s),
+    transform 0.6s var(--ease-out) calc(var(--row-i, 0) * 0.055s);
+}
 .work-row .card3__head {
   display: grid;
   grid-template-columns: 28px minmax(0, 1fr) auto;
