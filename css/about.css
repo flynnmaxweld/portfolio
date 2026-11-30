@@ -797,45 +797,76 @@ html:has(.songs[open]) { overflow: hidden; }
   .deck__btn--play { width: 52px; height: 52px; }
 }
 
-/* ---------- the gallery: one picture at a time, over the page itself, softly
-   blurred and a little darker (no solid backdrop) ---------- */
+/* ---------- the gallery: full cinematic exhibition with adaptive ambient light ---------- */
 .gallery {
+  --amb-a: rgba(182, 106, 75, 0.26);
+  --amb-b: rgba(216, 200, 180, 0.14);
   position: fixed;
   z-index: 80;
   inset: 0;
   display: grid;
   place-items: center;
-  background: rgba(36, 34, 31, 0.32);
-  -webkit-backdrop-filter: blur(28px) saturate(1.05);
-  backdrop-filter: blur(28px) saturate(1.05);
+  overflow: hidden;
+  background: rgba(14, 13, 11, 0.92);
+  -webkit-backdrop-filter: blur(24px) saturate(1.1);
+  backdrop-filter: blur(24px) saturate(1.1);
+  touch-action: none;
+}
+.gallery::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(52% 48% at 50% 48%, var(--amb-a), transparent 72%),
+    radial-gradient(64% 58% at 50% 52%, var(--amb-b), transparent 78%);
+  filter: blur(42px);
+  opacity: 0.9;
+  transition: opacity 0.5s ease;
 }
 .gallery[hidden] { display: none; }
 /* opening: a plain, quick fade */
-.gallery:not([hidden]) { animation: gallery-in 0.2s ease; }
+.gallery:not([hidden]) { animation: gallery-in 0.28s var(--ease-out); }
 @keyframes gallery-in { from { opacity: 0; } }
 .has-gallery { overflow: hidden; }
-/* the gallery owns every gesture: a sideways drag moves the picture
-   (js/about.js), and there's nothing behind it to scroll */
-.gallery { touch-action: none; }
 .gallery__media {
+  position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
   user-select: none;
   -webkit-user-select: none;
+  will-change: transform, opacity;
 }
 .gallery__media > * { -webkit-user-drag: none; will-change: transform; }
-/* each picture keeps its own shape (--ar, w / h, from js/about.js) and they
-   all carry about the same weight: equal area, so a portrait stands tall and
-   a landscape lies wide, never filling the screen */
 .gallery__media img {
   display: block;
   width: auto;
   height: auto;
-  max-width: min(84vw, 1100px);
-  max-height: 80svh;
+  max-width: min(86vw, 1160px);
+  max-height: 82svh;
   object-fit: contain;
-  border-radius: 4px;
-  box-shadow: 0 24px 60px -24px rgba(20, 18, 16, 0.45);
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 32px 80px -20px rgba(0, 0, 0, 0.78);
+}
+.gallery__counter {
+  position: absolute;
+  z-index: 2;
+  top: max(clamp(18px, 2.6vw, 34px), env(safe-area-inset-top));
+  left: max(clamp(18px, 2.6vw, 44px), env(safe-area-inset-left));
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(243, 239, 231, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(243, 239, 231, 0.88);
+  font-size: var(--t-label);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
 }
 .gallery__media .ph {
   width: min(70vw, 70svh * var(--ar, 1.5));
@@ -849,30 +880,39 @@ html:has(.songs[open]) { overflow: hidden; }
   background: #E3D6C6;
 }
 .gallery__media .ph b { font-family: var(--display); font-weight: 400; font-size: var(--t-h2); }
-.gallery__media > .is-in { animation: pic-in 0.55s var(--ease-out); }
-@keyframes pic-in { from { opacity: 0; transform: translateX(calc(var(--dir, 1) * var(--from, 40px))); } }
+.gallery__media > .is-in { animation: pic-in 0.42s var(--ease-out); }
+@keyframes pic-in { from { opacity: 0; transform: translate3d(calc(var(--dir, 1) * 44px), 0, 0) scale(0.985); } }
 .gallery__arrow,
 .gallery__close {
   position: absolute;
+  z-index: 2;
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
-  border: 0;
+  width: 50px;
+  height: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 50%;
-  background: var(--paper);
-  color: var(--ink);
+  background: rgba(243, 239, 231, 0.12);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #F3EFE7;
   font: 400 22px/1 var(--text);
   cursor: pointer;
-  transition: background 0.25s ease, color 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s var(--ease-out);
 }
-.gallery__arrow { top: 50%; margin-top: -28px; }
-.gallery__arrow--prev { left: clamp(16px, 2.4vw, 44px); }
-.gallery__arrow--next { right: clamp(16px, 2.4vw, 44px); }
-.gallery__close { top: clamp(16px, 2.4vw, 32px); right: clamp(16px, 2.4vw, 44px); }
+.gallery__arrow { top: 50%; margin-top: -25px; }
+.gallery__arrow--prev { left: max(clamp(16px, 2.4vw, 44px), env(safe-area-inset-left)); }
+.gallery__arrow--next { right: max(clamp(16px, 2.4vw, 44px), env(safe-area-inset-right)); }
+.gallery__close {
+  top: max(clamp(16px, 2.4vw, 32px), env(safe-area-inset-top));
+  right: max(clamp(16px, 2.4vw, 44px), env(safe-area-inset-right));
+}
 .gallery__arrow .icon, .gallery__close .icon { width: 20px; height: 20px; }
 .gallery__arrow:hover,
-.gallery__close:hover { background: var(--terra); color: var(--white); }
+.gallery__close:hover,
+.gallery__arrow:active,
+.gallery__close:active { background: #964B2E; border-color: #964B2E; color: var(--white); }
 .gallery button:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
 
 /* ---------- phones: clean 2-column Photography + Music row ---------- */

@@ -121,48 +121,156 @@
   if (!gallery) return;
   const media = gallery.querySelector('[data-g-media]');
   const count = gallery.querySelector('[data-g-count]');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let items = [];
   let position = 0;
   let previousFocus;
-  const showImage = () => {
+
+  const sampleAmbient = (img) => {
+    try {
+      const c = document.createElement('canvas');
+      c.width = c.height = 24;
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, 24, 24);
+      const data = ctx.getImageData(0, 0, 24, 24).data;
+      let r1 = 0, g1 = 0, b1 = 0, n1 = 0;
+      let r2 = 0, g2 = 0, b2 = 0, n2 = 0;
+      for (let i = 0; i < data.length; i += 16) {
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        const lum = r * 0.299 + g * 0.587 + b * 0.114;
+        if (lum > 35 && lum < 230) {
+          if (i < data.length / 2) { r1 += r; g1 += g; b1 += b; n1++; }
+          else { r2 += r; g2 += g; b2 += b; n2++; }
+        }
+      }
+      if (n1) gallery.style.setProperty('--amb-a', `rgba(${Math.round(r1 / n1)}, ${Math.round(g1 / n1)}, ${Math.round(b1 / n1)}, 0.42)`);
+      if (n2) gallery.style.setProperty('--amb-b', `rgba(${Math.round(r2 / n2)}, ${Math.round(g2 / n2)}, ${Math.round(b2 / n2)}, 0.28)`);
+    } catch (_) {
+      gallery.style.removeProperty('--amb-a');
+      gallery.style.removeProperty('--amb-b');
+    }
+  };
+
+  const showImage = (dir = 0) => {
     const image = items[position].querySelector('img').cloneNode(true);
     image.removeAttribute('width');
     image.removeAttribute('height');
     image.loading = 'eager';
-    const syncAspect = () => {
-      if (!image.naturalWidth || !image.naturalHeight) return;
-      const ratio = image.naturalWidth / image.naturalHeight;
-      image.style.setProperty('--ar', ratio);
-      image.style.setProperty('--sq', Math.sqrt(ratio));
+    const onReady = () => {
+      if (image.naturalWidth && image.naturalHeight) {
+        const ratio = image.naturalWidth / image.naturalHeight;
+        image.style.setProperty('--ar', ratio);
+        image.style.setProperty('--sq', Math.sqrt(ratio));
+      }
+      sampleAmbient(image);
     };
-    if (image.complete && image.naturalWidth) syncAspect();
-    else image.addEventListener('load', syncAspect, { once: true });
+    if (image.complete && image.naturalWidth) onReady();
+    else image.addEventListener('load', onReady, { once: true });
+
+    media.style.transition = '';
+    media.style.transform = '';
+    media.style.opacity = '';
+    if (dir && !reduceMotion.matches) {
+      image.style.setProperty('--dir', String(dir));
+      image.classList.add('is-in');
+    }
     media.replaceChildren(image);
-    count.textContent = `${position + 1} of ${items.length}`;
+    count.textContent = `${String(position + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
   };
+
+  const stepGallery = (dir) => {
+    if (!items.length) return;
+    position = (position + dir + items.length) % items.length;
+    showImage(dir);
+  };
+
   const closeGallery = () => {
     gallery.hidden = true;
     document.body.style.overflow = '';
+    media.style.transition = '';
+    media.style.transform = '';
+    media.style.opacity = '';
     previousFocus?.focus();
   };
+
   document.querySelectorAll('[data-gallery-open]').forEach((button) => button.addEventListener('click', () => {
     const source = document.querySelector(`[data-source="${button.dataset.galleryOpen}"]`);
     items = [...source.querySelectorAll('li')];
     if (!items.length) return;
     position = 0;
     previousFocus = button;
-    showImage();
+    showImage(0);
     gallery.hidden = false;
     document.body.style.overflow = 'hidden';
     gallery.querySelector('[data-g-close]').focus();
   }));
+
   gallery.querySelector('[data-g-close]').addEventListener('click', closeGallery);
-  gallery.querySelector('[data-g-prev]').addEventListener('click', () => { position = (position - 1 + items.length) % items.length; showImage(); });
-  gallery.querySelector('[data-g-next]').addEventListener('click', () => { position = (position + 1) % items.length; showImage(); });
+  gallery.querySelector('[data-g-prev]').addEventListener('click', () => stepGallery(-1));
+  gallery.querySelector('[data-g-next]').addEventListener('click', () => stepGallery(1));
+  gallery.addEventListener('click', (e) => {
+    if (e.target === gallery) closeGallery();
+  });
+
+  // 1:1 finger-tracked swipe (horizontal = prev/next, vertical down = close)
+  let gDrag = null;
+  gallery.addEventListener('touchstart', (e) => {
+    if (gallery.hidden || e.touches.length !== 1 || e.target.closest('button')) return;
+    const t = e.touches[0];
+    gDrag = { x0: t.clientX, y0: t.clientY, dx: 0, dy: 0, t0: performance.now(), axis: null };
+    media.style.transition = 'none';
+  }, { passive: true });
+  gallery.addEventListener('touchmove', (e) => {
+    if (!gDrag || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    const dx = t.clientX - gDrag.x0;
+    const dy = t.clientY - gDrag.y0;
+    if (!gDrag.axis) {
+      if (Math.abs(dx) > 8 || Math.abs(dy) > 8) gDrag.axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+      else return;
+    }
+    e.preventDefault();
+    gDrag.dx = dx;
+    gDrag.dy = dy;
+    if (gDrag.axis === 'x') {
+      const s = 1 - Math.min(0.05, Math.abs(dx) / 2400);
+      const o = 1 - Math.min(0.35, Math.abs(dx) / 900);
+      media.style.transform = `translate3d(${dx.toFixed(1)}px, 0, 0) scale(${s.toFixed(4)})`;
+      media.style.opacity = o.toFixed(3);
+    } else if (dy > 0) {
+      const o = 1 - Math.min(0.6, dy / 360);
+      media.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0)`;
+      media.style.opacity = o.toFixed(3);
+    }
+  }, { passive: false });
+  const endGalleryDrag = () => {
+    if (!gDrag) return;
+    const { dx, dy, t0, axis } = gDrag;
+    gDrag = null;
+    if (!axis) return;
+    const dt = performance.now() - t0;
+    if (axis === 'x') {
+      const flick = Math.abs(dx) > 28 && dt < 280;
+      const far = Math.abs(dx) > innerWidth * 0.18;
+      if (flick || far) {
+        stepGallery(dx < 0 ? 1 : -1);
+        return;
+      }
+    } else if (axis === 'y' && dy > 95) {
+      closeGallery();
+      return;
+    }
+    media.style.transition = 'transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease';
+    media.style.transform = '';
+    media.style.opacity = '';
+  };
+  gallery.addEventListener('touchend', endGalleryDrag, { passive: true });
+  gallery.addEventListener('touchcancel', endGalleryDrag, { passive: true });
+
   document.addEventListener('keydown', (event) => {
     if (gallery.hidden) return;
     if (event.key === 'Escape') closeGallery();
-    if (event.key === 'ArrowLeft') gallery.querySelector('[data-g-prev]').click();
-    if (event.key === 'ArrowRight') gallery.querySelector('[data-g-next]').click();
+    if (event.key === 'ArrowLeft') stepGallery(-1);
+    if (event.key === 'ArrowRight') stepGallery(1);
   });
 })();
