@@ -25,9 +25,9 @@
   gap: clamp(32px, 5vh, 56px);
   padding: clamp(48px, 7vh, 88px) clamp(24px, 6vw, 88px) max(28px, 3.5vh, env(safe-area-inset-bottom));
   background:
-    radial-gradient(65% 55% at 88% 18%, rgba(235, 182, 146, 0.34), rgba(235, 182, 146, 0) 70%),
-    radial-gradient(60% 50% at 10% 85%, rgba(182, 106, 75, 0.18), rgba(182, 106, 75, 0) 70%),
-    linear-gradient(125deg, #EFE6DA 0%, #F3EFE7 48%, #E4D3C0 100%);
+    radial-gradient(65% 55% at 88% 18%, rgba(222, 168, 139, 0.30), rgba(222, 168, 139, 0) 70%),
+    radial-gradient(60% 50% at 10% 85%, rgba(166, 75, 42, 0.16), rgba(166, 75, 42, 0) 70%),
+    linear-gradient(125deg, #E6E1D9 0%, #ECEAE4 48%, #DDD4C8 100%);
   will-change: clip-path;
   touch-action: pan-y;
 }
@@ -88,7 +88,7 @@
 }
 .fquote p span { display: block; }
 .fquote p span + span {
-  color: #8F492E;
+  color: #82361B;
   margin-top: 0.08em;
 }
 .fquote figcaption {

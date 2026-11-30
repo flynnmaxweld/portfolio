@@ -43,9 +43,9 @@
   overflow: hidden;
   /* Rich fallback wash if WebGL is unavailable */
   background:
-    radial-gradient(75% 60% at 88% 35%, rgba(235, 182, 146, 0.42), rgba(235, 182, 146, 0) 70%),
-    radial-gradient(65% 50% at 15% 15%, rgba(198, 111, 75, 0.34), rgba(198, 111, 75, 0) 72%),
-    linear-gradient(to bottom, #D7B49D 0%, #E3CEBC 34%, #EDE3D5 70%, var(--paper) 100%);
+    radial-gradient(75% 60% at 88% 35%, rgba(222, 168, 139, 0.34), rgba(222, 168, 139, 0) 70%),
+    radial-gradient(65% 50% at 15% 15%, rgba(166, 75, 42, 0.24), rgba(166, 75, 42, 0) 72%),
+    linear-gradient(to bottom, #D6C7B9 0%, #DFD6CA 36%, #E6E2DA 70%, var(--paper) 100%);
 }
 
 .hero__poetics {
@@ -110,7 +110,7 @@
 .hero__headline-accent {
   font-style: italic;
   font-family: var(--display);
-  color: #6E2E17;
+  color: #82361B;
   animation-delay: 0.16s;
 }
 

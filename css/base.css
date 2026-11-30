@@ -11,13 +11,13 @@
 }
 
 :root {
-  --paper: #F3EFE7;
-  --ink: #24221F;
-  --terra: #B66A4B;
-  --sand: #D8C8B4;
+  --paper: #ECEAE4;
+  --ink: #191816;
+  --terra: #A64B2A;
+  --sand: #D4CBC0;
   --white: #FFFFFF;
-  --ink-soft: rgba(36, 34, 31, 0.72);
-  --hair: rgba(36, 34, 31, 0.12);
+  --ink-soft: rgba(25, 24, 22, 0.72);
+  --hair: rgba(25, 24, 22, 0.13);
 
   --display: "PP Fragment Glare", "Times New Roman", serif;
   --text: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;

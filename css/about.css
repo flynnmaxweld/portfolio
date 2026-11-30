@@ -465,6 +465,27 @@ button.tile { cursor: pointer; }
 .tile--e { background: #d9d1c5; }
 .tile--a:hover, .tile--a:focus-visible { background: #ded3c3; }
 .tile--e:hover, .tile--e:focus-visible { background: #cec3b5; }
+.tile--a:has(.tile__media) {
+  color: #FBF9F5;
+  background: #24221F;
+}
+.tile--a:has(.tile__media)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 18, 16, 0.42) 0%,
+    rgba(20, 18, 16, 0.14) 45%,
+    rgba(20, 18, 16, 0.78) 100%
+  );
+  pointer-events: none;
+}
+.tile--a:has(.tile__media) .tile__media { z-index: -2; }
+.tile--a:has(.tile__media) .tile__media::after { display: none; }
+.tile--a:has(.tile__media) .tile__category,
+.tile--a:has(.tile__media) .tile__hint { color: rgba(251, 249, 245, 0.88); }
 .tile__category, .tile__hint {
   font-size: clamp(11px, 0.9vw, 12px);
   letter-spacing: 0.1em;

@@ -73,11 +73,11 @@
       float q = fbm(p * 1.35 + vec2(t * 0.6, -t * 0.4));
       float r = fbm(p * 1.85 + vec2(q * 1.4 - t * 0.35, t * 0.5));
 
-      // Palette anchored to portfolio's paper, sand, and terracotta
-      vec3 colPaper = vec3(0.953, 0.937, 0.906); // #F3EFE7
-      vec3 colSand  = vec3(0.878, 0.776, 0.678); // #E0C6AD
-      vec3 colTerra = vec3(0.776, 0.435, 0.294); // #C66F4B
-      vec3 colAmber = vec3(0.922, 0.714, 0.573); // #EBB692
+      // Palette anchored to portfolio's mineral limestone, warm stone, and burnt sienna
+      vec3 colPaper = vec3(0.925, 0.918, 0.894); // #ECEAE4
+      vec3 colSand  = vec3(0.831, 0.796, 0.753); // #D4CBC0
+      vec3 colTerra = vec3(0.651, 0.294, 0.165); // #A64B2A
+      vec3 colAmber = vec3(0.871, 0.659, 0.545); // #DEA88B
 
       // Visible, sculptural light wash across upper & diagonal planes
       float upperWash = smoothstep(0.05, 0.95, uv.y * 0.75 + (1.0 - uv.x) * 0.25);
