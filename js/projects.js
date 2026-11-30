@@ -462,6 +462,7 @@
   }
 
   function place(p = progress()) {
+    if (!live) return;
     // 1. Transform Hero (Smooth in-place dissolution)
     if (heroEl) {
       const h = getHeroDissolution(p);
@@ -515,6 +516,7 @@
   let lastT = 0;
   function tick(now) {
     queued = false;
+    if (!live) return;
     const target = progress();
     const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
     lastT = now;
@@ -532,7 +534,7 @@
     }
   }
   const schedule = () => {
-    if (queued) return;
+    if (!live || queued) return;
     queued = true;
     lastT = performance.now();
     requestAnimationFrame(tick);
