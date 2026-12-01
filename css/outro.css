@@ -88,7 +88,7 @@
 }
 .fquote p span { display: block; }
 .fquote p span + span {
-  color: #82361B;
+  color: var(--terra-deep);
   margin-top: 0.08em;
 }
 .fquote figcaption {
@@ -96,7 +96,7 @@
   font-size: var(--t-small);
   font-weight: 500;
   letter-spacing: 0.03em;
-  color: rgba(36, 34, 31, 0.65);
+  color: var(--ink-soft);
 }
 
 /* Right: Hybrid editorial connect */
@@ -117,7 +117,7 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(36, 34, 31, 0.72);
+  color: var(--ink-soft);
 }
 
 .fstatus__dot {
@@ -175,7 +175,7 @@
 .fchip__b {
   translate: 0 120%;
   opacity: 0;
-  color: #8F492E;
+  color: var(--terra-deep);
   font-weight: 500;
 }
 
@@ -218,7 +218,7 @@
 }
 
 .flink:hover {
-  color: #8F492E;
+  color: var(--terra-deep);
 }
 
 .flink:hover span {
@@ -238,7 +238,7 @@
   justify-content: space-between;
   gap: 16px;
   padding-top: 18px;
-  border-top: 1px solid rgba(36, 34, 31, 0.12);
+  border-top: 1px solid var(--hair);
 }
 
 .fpanel__copy {
@@ -246,7 +246,7 @@
   font-size: var(--t-label);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(36, 34, 31, 0.62);
+  color: var(--ink-soft);
 }
 
 .ftop {
@@ -269,7 +269,7 @@
 }
 
 .ftop:hover {
-  color: #8F492E;
+  color: var(--terra-deep);
 }
 
 .ftop:hover span {

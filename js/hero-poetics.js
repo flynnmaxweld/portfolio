@@ -15,9 +15,17 @@
     stencil: false,
     powerPreference: "high-performance",
   });
-  if (!gl) return;
-
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Check rendering capabilities BEFORE compiling the expensive shader
+  const dbg = gl ? gl.getExtension("WEBGL_debug_renderer_info") : null;
+  const renderer = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || "") : "";
+  const isSoftware = /swiftshader|llvmpipe|software|microsoft basic render/i.test(renderer);
+
+  if (!gl || reduce.matches || isSoftware) {
+    canvas.style.opacity = "0";
+    return;
+  }
 
   const vertSrc = `
     attribute vec2 aPos;
@@ -129,13 +137,33 @@
   const uRes = gl.getUniformLocation(prog, "uRes");
   const uTime = gl.getUniformLocation(prog, "uTime");
 
-  let width = 0, height = 0, raf = 0, visible = true;
-  let lastT = performance.now(), simTime = 0;
+  let width = 0, height = 0, raf = 0, visible = true, contextLost = false;
+  let lastT = performance.now(), simTime = 0, lastDrawT = 0;
+
+  // Adaptive quality: "high" | "balanced" | "static"
+  const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+  const renderer = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || "") : "";
+  const isSoftware = /swiftshader|llvmpipe|software|microsoft basic render/i.test(renderer);
+  let quality = (reduce.matches || isSoftware) ? "static" : "high";
+  let slowFrames = 0;
+
+  function setQuality(next) {
+    if (quality === next) return;
+    quality = next;
+    slowFrames = 0;
+    resize();
+    if (quality === "static") {
+      stop();
+      draw(performance.now());
+    }
+  }
 
   function resize() {
+    if (contextLost) return;
     const r = canvas.getBoundingClientRect();
     if (!r.width || !r.height) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const maxDpr = quality === "high" ? 1.5 : 1.0;
+    const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
     width = Math.round(r.width * dpr);
     height = Math.round(r.height * dpr);
     if (canvas.width !== width || canvas.height !== height) {
@@ -144,25 +172,44 @@
     }
     gl.viewport(0, 0, width, height);
     gl.uniform2f(uRes, width, height);
-    if (reduce.matches) draw(lastT);
+    if (quality === "static" || reduce.matches) draw(lastT);
   }
 
   function draw(now) {
     raf = 0;
-    const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
+    if (contextLost) return;
+
+    if (quality === "balanced" && now - lastDrawT < 32) {
+      if (visible && !document.hidden && !reduce.matches) {
+        raf = requestAnimationFrame(draw);
+      }
+      return;
+    }
+
+    const frameMs = now - lastT;
+    const dt = Math.min(0.05, Math.max(0.001, frameMs / 1000));
     lastT = now;
-    if (!reduce.matches) simTime += dt;
+    lastDrawT = now;
+    if (quality !== "static" && !reduce.matches) simTime += dt;
 
     gl.uniform1f(uTime, simTime);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
-    if (visible && !reduce.matches) {
+    if (quality === "high" && frameMs > 36) {
+      if (++slowFrames >= 12) setQuality("balanced");
+    } else if (quality === "balanced" && frameMs > 55) {
+      if (++slowFrames >= 20) setQuality("static");
+    } else {
+      slowFrames = 0;
+    }
+
+    if (visible && !document.hidden && quality !== "static" && !reduce.matches) {
       raf = requestAnimationFrame(draw);
     }
   }
 
   function start() {
-    if (!raf && visible && !reduce.matches) {
+    if (!raf && visible && !document.hidden && !contextLost && quality !== "static" && !reduce.matches) {
       lastT = performance.now();
       raf = requestAnimationFrame(draw);
     }
@@ -181,15 +228,50 @@
     else stop();
   }, { threshold: 0.02 }).observe(hero);
 
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+    else start();
+  });
+
+  canvas.addEventListener("webglcontextlost", (e) => {
+    e.preventDefault();
+    contextLost = true;
+    stop();
+  });
+  canvas.addEventListener("webglcontextrestored", () => {
+    contextLost = false;
+    resize();
+    start();
+  });
+
   addEventListener("resize", resize, { passive: true });
   reduce.addEventListener("change", () => {
     if (reduce.matches) {
-      stop();
-      draw(performance.now());
-    } else {
+      setQuality("static");
+    } else if (!isSoftware) {
+      setQuality("high");
       start();
     }
   });
+
+  // Pure typographic optical focus shift + scroll cue fade
+  function syncHeroFocus() {
+    const y = Math.max(0, window.scrollY || 0);
+    const cueO = Math.max(0, 1 - y / 56);
+    hero.style.setProperty("--cue-o", cueO.toFixed(3));
+    if (reduce.matches) {
+      hero.style.removeProperty("--hero-lead-o");
+      hero.style.removeProperty("--hero-lead-y");
+      hero.style.removeProperty("--hero-accent-s");
+      return;
+    }
+    const t = Math.min(1, y / 220);
+    hero.style.setProperty("--hero-lead-o", (1 - t * 0.42).toFixed(3));
+    hero.style.setProperty("--hero-lead-y", `${(-t * 5).toFixed(1)}px`);
+    hero.style.setProperty("--hero-accent-s", (1 + t * 0.022).toFixed(4));
+  }
+  addEventListener("scroll", syncHeroFocus, { passive: true });
+  syncHeroFocus();
 
   resize();
   if (reduce.matches) draw(performance.now());

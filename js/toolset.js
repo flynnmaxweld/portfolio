@@ -19,8 +19,8 @@
     return fly;
   });
   const groups = [[0, 3, 6], [1, 4], [2, 5]];
-  const starts = [0, 450, 900];
-  const travel = 1050, hold = 240, leave = 520, step = travel + hold + leave;
+  const starts = [0, 220, 440];
+  const travel = 620, hold = 140, leave = 320, step = travel + hold + leave;
   let started = false, start = 0, frame = 0;
   const clamp = x => Math.max(0, Math.min(1, x));
   const ease = x => 1 - Math.pow(1 - clamp(x), 3);
@@ -32,11 +32,27 @@
     element.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
   };
 
+  let bounds = { left: 0, top: 0, width: 1, height: 1 };
+  let size = 44;
+  let targets = [];
+  const opened = new Array(chips.length).fill(false);
+  const landed = new Array(chips.length).fill(false);
+
+  function measureChips() {
+    size = parseFloat(getComputedStyle(line).fontSize) * 1.08;
+    stage.style.setProperty('--chip', `${size}px`);
+    chips.forEach((c) => c.classList.add('is-open'));
+    bounds = stage.getBoundingClientRect();
+    targets = chips.map((chip) => {
+      const rect = chip.getBoundingClientRect();
+      return [rect.left - bounds.left + rect.width / 2, rect.top - bounds.top + rect.height / 2];
+    });
+    chips.forEach((c, i) => { if (!opened[i]) c.classList.remove('is-open'); });
+  }
+  addEventListener('resize', measureChips, { passive: true });
+
   function draw(now) {
     const elapsed = (now - start) / 1000;
-    const bounds = stage.getBoundingClientRect();
-    const size = parseFloat(getComputedStyle(line).fontSize) * 1.08;
-    stage.style.setProperty('--chip', `${size}px`);
     groups.forEach((group, groupIndex) => {
       const cursor = cursors[groupIndex];
       const home = origin(groupIndex, bounds.width, bounds.height);
@@ -50,9 +66,11 @@
       const index = group[item];
       const chip = chips[index];
       const fly = flies[index];
-      if (phase > travel * .58) chip.classList.add('is-open');
-      const rect = chip.getBoundingClientRect();
-      const target = [rect.left - bounds.left + rect.width / 2, rect.top - bounds.top + rect.height / 2];
+      if (!opened[index] && phase > travel * .58) {
+        opened[index] = true;
+        chip.classList.add('is-open');
+      }
+      const target = targets[index] || [bounds.width / 2, bounds.height / 2];
       const arriving = ease(phase / travel);
       const departing = ease((phase - travel - hold) / leave);
       const x = phase < travel + hold ? mix(home[0], target[0], arriving) : mix(target[0], home[0], departing);
@@ -64,7 +82,10 @@
         position(fly, x - size / 2, y - size / 2);
       } else {
         fly.hidden = true;
-        chip.classList.add('is-in');
+        if (!landed[index]) {
+          landed[index] = true;
+          chip.classList.add('is-in');
+        }
       }
     });
     const finish = Math.max(...groups.map((group, index) => starts[index] + group.length * step));
@@ -75,6 +96,7 @@
     if (started || !entries.some(entry => entry.isIntersecting)) return;
     started = true;
     observer.disconnect();
+    measureChips();
     start = performance.now();
     frame = requestAnimationFrame(draw);
   }, { threshold: .15 });

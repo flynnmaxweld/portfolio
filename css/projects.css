@@ -90,27 +90,19 @@
 a.card3__body:not([href]) { cursor: default; }
 
 /* each panel's colour, kept in --panel so the lens can paint it too */
-.card3__body { background-color: var(--panel, #E6DACB); }
-.card3--spacture { --panel: #CDB79F; }
-.card3--craft { --panel: #2E2724; }
-.card3--flex { --panel: #DCCDB9; }
-.card3--spatiallite { --panel: #24221F; color: #F3EFE7; }
-.card3--locked { --panel: #E2D4C2; }
+.card3__body { background-color: var(--panel, var(--sand)); }
 .card3--vision { --panel: #35322e; }
 .card3--aeris-pod { --panel: #162b31; }
 .card3--vigilant-dex { --panel: #282b2a; }
 .card3--void { --panel: #222629; }
 .card3--aris { --panel: #20252b; }
-.card3--ultron { --panel: #1d252b; }
-.card3--photography { --panel: #272625; }
-.card3--mono { --panel: #21242d; }
 
 /* the real screen, filling the panel */
 .card3__shot {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: #E6DACB;
+  background: var(--sand);
 }
 .card3__shot img {
   display: block;
@@ -123,30 +115,6 @@ a.card3__body:not([href]) { cursor: default; }
 .card3__body:hover .card3__shot img,
 .card3__body:focus-visible .card3__shot img { scale: 1.025; }
 
-/* SpatialLite: no shareable screens yet; its real scope, typeset */
-.card3__type {
-  position: absolute;
-  left: 7%;
-  top: 12%;
-  display: flex;
-  flex-direction: column;
-  font-family: var(--display);
-  font-size: 8cqw; /* sized to the card, whatever its width */
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-}
-.card3__type span:nth-child(2) { padding-left: 0.5em; color: #D8C8B4; }
-.card3__type span:nth-child(3) { padding-left: 1em; }
-.card3__note {
-  position: absolute;
-  right: 7%;
-  bottom: 9%;
-  width: 34%;
-  font-size: max(12px, 1.7cqw);
-  line-height: 1.5;
-  color: rgba(243, 239, 231, 0.55);
-}
-
 /* the way in: shown on the card in focus */
 .card3__cta {
   position: absolute;
@@ -156,59 +124,20 @@ a.card3__body:not([href]) { cursor: default; }
   gap: 6px;
   padding: 10px 16px 11px;
   border-radius: 999px;
-  background: #24221F;
-  color: #F3EFE7;
+  background: var(--ink);
+  color: var(--paper);
   text-decoration: none;
   font-size: var(--t-small);
   font-weight: 500;
   line-height: 1;
-  box-shadow: 0 10px 24px -12px rgba(30, 20, 14, 0.6);
+  box-shadow: 0 10px 24px -12px rgba(25, 24, 22, 0.6);
   transition: background 0.3s ease;
 }
 .card3__cta span { transition: transform 0.3s var(--ease-out); }
-.card3__cta--light { background: #F3EFE7; color: #24221F; }
+.card3__cta--light { background: var(--paper); color: var(--ink); }
 .card3__body:hover .card3__cta span,
 .card3__body:focus-visible .card3__cta span { transform: translate(2px, -2px); }
-.card3__body:hover .card3__cta:not(.card3__cta--light) { background: #964B2E; }
-
-/* ---------- Spatial Key: under frosted glass ----------
-   Frosted glass over the whole picture, edge to edge with no outline, so
-   it reads as one soft image rather than a box, with a lock in the middle
-   and an invitation to connect. The lens paints the same pane (paintSeal in js/projects.js):
-   change one, change the other. */
-
-.card3__seal {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: max(10px, 2.4cqw);
-  border-radius: inherit;
-  background: rgba(36, 34, 31, 0.34);
-  -webkit-backdrop-filter: blur(max(14px, 2.6cqw)) saturate(1.15);
-  backdrop-filter: blur(max(14px, 2.6cqw)) saturate(1.15);
-  color: #F3EFE7;
-}
-.card3__lock {
-  display: grid;
-  place-items: center;
-  width: max(40px, 9cqw);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: rgba(243, 239, 231, 0.14);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.32);
-}
-.card3__lock svg { width: 38%; height: auto; overflow: visible; }
-.card3__shackle { transition: translate 0.35s var(--ease-out); }
-.card3__ask {
-  font-family: var(--display);
-  font-size: max(16px, 3.6cqw);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  white-space: nowrap;
-}
+.card3__body:hover .card3__cta:not(.card3__cta--light) { background: var(--terra-deep); }
 
 /* ---------- the notes and the project index ---------- */
 
@@ -246,8 +175,8 @@ a.card3__body:not([href]) { cursor: default; }
   flex: none;
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--hair);
   border-radius: 50%;
   background: transparent;
@@ -350,8 +279,8 @@ a.card3__body:not([href]) { cursor: default; }
 
 /* one project's worth of scroll (js/projects.js eases the rest of the way
    when the scroll stops between two) */
-.work { --work-step: 240px; --intro-step: 800px; }
-.work-live .work { padding: 0; height: calc(100svh + var(--intro-step, 800px) + (var(--n, 5) - 1) * var(--work-step) + 24svh); }
+.work { --work-step: 180px; --intro-step: 340px; }
+.work-live .work { padding: 0; height: calc(100svh + var(--intro-step, 340px) + (var(--n, 5) - 1) * var(--work-step) + 16svh); }
 .work-live .work__stage {
   position: sticky;
   top: 0;
@@ -627,7 +556,7 @@ a.card3__body:not([href]) { cursor: default; }
 }
 .work-row .card3__cta:hover,
 .work-row .card3__cta:active {
-  background: #964B2E;
+  background: var(--terra-deep);
 }
 .work-row .work__hint,
 .work-row .work__side { display: none; }
@@ -657,14 +586,14 @@ a.card3__body:not([href]) { cursor: default; }
   margin-top: calc(-100svh - 45svh);
 }
 .motion.work-live .work[data-waiting] { visibility: hidden; }
-.motion.work-live .work { height: calc(100svh + var(--intro-step, 800px) + (var(--n, 5) - 1) * var(--work-step) + 24svh); }
+.motion.work-live .work { height: calc(100svh + var(--intro-step, 340px) + (var(--n, 5) - 1) * var(--work-step) + 16svh); }
 .motion.work-live .work__stage { opacity: var(--handover, 1); }
 /* a backdrop only while it covers the end of the hero; after that the
    page's own paper and grain show through, so there is no seam */
 .motion.work-live .work[data-over-hero] .work__stage {
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.14 0 0 0 0 0.13 0 0 0 0 0.12 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    #F0EBE3;
+    var(--paper);
 }
 
 .work__dots { display: none; }
@@ -688,116 +617,6 @@ a.card3__body:not([href]) { cursor: default; }
 /* only the card in focus shows its header line and its way in */
 .work-lens .card3__head { opacity: calc((var(--f, 1) - 0.75) * 4); }
 
-/* phones (.work-rowlens): the same lens over the swipe row. Narrower cards,
-   centred, so the neighbours show at the sides, curving away; the canvas
-   sits behind the row (js/projects.js places it), the row's cards lie flat
-   and see-through on top for the links and the swipe itself. */
-.work-rowlens .work__stage { position: relative; }
-.work-rowlens .work__cards {
-  position: relative;
-  gap: 12px;
-  padding-left: calc((100% - min(70vw, 460px)) / 2);
-  padding-right: calc((100% - min(70vw, 460px)) / 2);
-  scroll-padding: 0;
-  padding-top: 24px;
-  padding-bottom: 48px;
-}
-.work-rowlens .work__cards .card3 { flex-basis: min(70vw, 460px); }
-.work-rowlens .card3__head,
-.work-rowlens .card3__summary { opacity: 0; transition: opacity .2s ease; }
-.work-rowlens .card3[data-current] .card3__head,
-.work-rowlens .card3[data-current] .card3__summary { opacity: 1; }
-.work-rowlens .card3__cta { opacity: clamp(0, calc((var(--f, 1) - 0.6) * 2.5), 1); }
-
-/* ---------- Spatial Key's card (js/projects.js) ----------
-   Over the projects, which stay where they are underneath. */
-html:has(.keycard[open]) { overflow: hidden; }
-.keycard {
-  width: min(400px, calc(100vw - 32px));
-  max-width: none;
-  margin: auto;
-  padding: 36px 32px 26px;
-  border: 0;
-  border-radius: 22px;
-  background: linear-gradient(to bottom, #F6F1E8, #EEE6DA);
-  color: var(--ink);
-  text-align: center;
-  box-shadow: 0 40px 90px -40px rgba(20, 16, 12, 0.6);
-  outline: none;
-}
-.keycard::backdrop {
-  background: rgba(36, 34, 31, 0.5);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-}
-.keycard[open] { animation: keycard-in 0.45s var(--ease-out); }
-.keycard[open]::backdrop { animation: keycard-fade 0.3s ease; }
-@keyframes keycard-in { from { opacity: 0; translate: 0 14px; scale: 0.97; } }
-@keyframes keycard-fade { from { opacity: 0; } }
-.keycard__close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 34px;
-  height: 34px;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--ink-soft);
-  font: inherit;
-  font-size: 20px;
-  line-height: 1;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-.keycard__close:hover { background: rgba(36, 34, 31, 0.07); color: var(--ink); }
-.keycard__lock {
-  display: grid;
-  place-items: center;
-  width: 58px;
-  height: 58px;
-  margin: 0 auto 18px;
-  border-radius: 50%;
-  background: rgba(182, 106, 75, 0.12);
-  color: var(--terra);
-}
-.keycard__lock svg { width: 40%; height: auto; overflow: visible; }
-/* the lock opens as the card does */
-.keycard__shackle { transform-box: fill-box; transform-origin: 100% 100%; }
-.keycard[open] .keycard__shackle { animation: keycard-unlock 0.6s var(--ease-out) 0.25s both; }
-@keyframes keycard-unlock { to { transform: translateY(-38px) rotate(24deg); } }
-.keycard__title {
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: var(--t-h3);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-}
-.keycard__line { margin-top: 8px; font-size: var(--t-body); line-height: 1.5; color: var(--ink-soft); }
-.keycard__actions { display: flex; justify-content: center; gap: 10px; margin-top: 24px; }
-.keycard__btn {
-  flex: 1;
-  padding: 12px 14px;
-  border-radius: 12px;
-  box-shadow: inset 0 0 0 1px rgba(36, 34, 31, 0.16);
-  color: var(--ink);
-  font-size: var(--t-small);
-  font-weight: 500;
-  line-height: 1.2;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background 0.25s ease, box-shadow 0.25s ease;
-}
-.keycard__btn:hover { background: rgba(255, 255, 255, 0.55); }
-.keycard__btn--main { background: var(--ink); box-shadow: none; color: #F6F1E8; }
-.keycard__btn--main:hover { background: var(--terra); }
-.keycard__address { margin-top: 14px; font-size: var(--t-small); color: var(--ink-soft); user-select: all; }
-.keycard a:focus-visible, .keycard button:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) {
-  .keycard[open], .keycard[open]::backdrop { animation: none; }
-  .keycard[open] .keycard__shackle { animation: none; transform: translateY(-38px) rotate(24deg); }
-}
-
 /* ---------- "Scroll down": the page goes on below ----------
    Shown once the last project is in focus (data-end, js/projects.js). The
    words and the chevron under them stay still. On roomy
@@ -811,13 +630,7 @@ html:has(.keycard[open]) { overflow: hidden; }
   margin: 22px auto 0;
   font-size: var(--t-small);
   line-height: 1;
-  color: #24221F;
-  text-align: center;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.4s ease, visibility 0s linear 0.4s;
-}
+  color: var(--ink);
 .work[data-end] .work__hint {
   opacity: 1;
   visibility: visible;

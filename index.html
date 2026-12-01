@@ -73,8 +73,8 @@
         <li><a class="dock__link dock__link--resume" href="assets/Flynn-Maxwel-Resume.pdf" target="_blank" rel="noopener" data-resume>Resume</a></li>
       </ul>
       <p class="dock__extra">
-        <a data-link="email">Email</a>
-        <a data-link="linkedin">LinkedIn</a>
+        <a href="mailto:flynnmaxweld@gmail.com" data-link="email">Email</a>
+        <a href="https://www.linkedin.com/in/flynn-maxwel/" target="_blank" rel="noopener" data-link="linkedin">LinkedIn</a>
       </p>
     </nav>
   </header>
@@ -89,6 +89,10 @@
             <span class="hero__line"><em class="hero__headline-accent">Designing how they feel.</em></span>
           </h1>
         </div>
+        <a class="hero__cue" href="#work" aria-label="Scroll to selected projects">
+          <span class="hero__cue-label">Scroll</span>
+          <span class="hero__cue-line" aria-hidden="true"></span>
+        </a>
       </div>
     </section>
 
@@ -105,7 +109,7 @@
           <li class="card3" data-card>
             <p class="card3__head"><span class="card3__name">V.I.S.I.O.N.</span><span class="card3__kind">Computer vision / restoration</span></p>
             <div class="card3__body card3--vision">
-              <span class="card3__shot"><img src="assets/projects/vision-thumb.png" alt="Concept mockup of a damaged photograph being restored, with a before and after split" width="1200" height="750" decoding="async" loading="lazy"></span>
+              <span class="card3__shot"><img src="assets/projects/vision-thumb.webp" alt="Concept mockup of a damaged photograph being restored, with a before and after split" width="1200" height="750" decoding="async" loading="lazy"></span>
               <span class="visually-hidden">Old photo restoration combining OpenCV enhancement with a GAN restoration pipeline, damage mapping, and image download.</span>
               <a class="card3__cta" href="work/project.html?project=vision" aria-label="View V.I.S.I.O.N. case study">View case study</a>
             </div>
@@ -114,7 +118,7 @@
           <li class="card3" data-card>
             <p class="card3__head"><span class="card3__name">AERIS-POD</span><span class="card3__kind">Emergency response / vision</span></p>
             <div class="card3__body card3--aeris-pod">
-              <span class="card3__shot"><img src="assets/projects/aeris-pod-thumb.png" alt="Concept mockup of a floating rescue pod locating a survivor in floodwater" width="1200" height="750" decoding="async" loading="lazy"></span>
+              <span class="card3__shot"><img src="assets/projects/aeris-pod-thumb.webp" alt="Concept mockup of a floating rescue pod locating a survivor in floodwater" width="1200" height="750" decoding="async" loading="lazy"></span>
               <span class="visually-hidden">Aircraft-deployed rescue pod designed for water landing, buoyancy, survivor detection and localization, signaling, and emergency air support.</span>
               <a class="card3__cta" href="work/project.html?project=aeris-pod" aria-label="View AERIS-POD case study">View case study</a>
             </div>
@@ -123,7 +127,7 @@
           <li class="card3" data-card>
             <p class="card3__head"><span class="card3__name">Vigilant DEX</span><span class="card3__kind">Detection / license recognition</span></p>
             <div class="card3__body card3--vigilant-dex">
-              <span class="card3__shot"><img src="assets/projects/vigilant-dex-thumb.png" alt="Concept mockup of a vehicle detection camera with a license plate recognition overlay" width="1200" height="750" decoding="async" loading="lazy"></span>
+              <span class="card3__shot"><img src="assets/projects/vigilant-dex-thumb.webp" alt="Concept mockup of a vehicle detection camera with a license plate recognition overlay" width="1200" height="750" decoding="async" loading="lazy"></span>
               <span class="visually-hidden">Vehicle detection and automatic license plate recognition using YOLO-based computer vision.</span>
               <a class="card3__cta" href="work/project.html?project=vigilant-dex" aria-label="View Vigilant DEX case study">View case study</a>
             </div>
@@ -132,7 +136,7 @@
           <li class="card3" data-card>
             <p class="card3__head"><span class="card3__name">VOID</span><span class="card3__kind">Personal AI workspace</span></p>
             <div class="card3__body card3--void">
-              <span class="card3__shot"><img src="assets/projects/void-thumb.png" alt="Concept mockup of a focused AI workspace with organized tabs, notes, and a conversation panel" width="1200" height="750" decoding="async" loading="lazy"></span>
+              <span class="card3__shot"><img src="assets/projects/void-thumb.webp" alt="Concept mockup of a focused AI workspace with organized tabs, notes, and a conversation panel" width="1200" height="750" decoding="async" loading="lazy"></span>
               <span class="visually-hidden">AI workspace for organizing browser workflows, research, notes, and conversations with fewer distractions.</span>
               <a class="card3__cta" href="work/project.html?project=void" aria-label="View VOID case study">View case study</a>
             </div>
@@ -141,7 +145,7 @@
           <li class="card3" data-card>
             <p class="card3__head"><span class="card3__name">A.R.I.S.</span><span class="card3__kind">Threat modeling / LLMs</span></p>
             <div class="card3__body card3--aris">
-              <span class="card3__shot"><img src="assets/projects/aris-thumb.png" alt="Concept mockup of a system threat graph and real-time mitigation recommendations" width="1200" height="750" decoding="async" loading="lazy"></span>
+              <span class="card3__shot"><img src="assets/projects/aris-thumb.webp" alt="Concept mockup of a system threat graph and real-time mitigation recommendations" width="1200" height="750" decoding="async" loading="lazy"></span>
               <span class="visually-hidden">Advance Response Intelligence System: an integrated LLM threat-modeling framework to simulate complex vulnerabilities and generate real-time mitigation strategies.</span>
               <a class="card3__cta" href="work/project.html?project=aris" aria-label="View A.R.I.S. case study">View case study</a>
             </div>
@@ -164,8 +168,6 @@
         <h2 class="story__label" id="story-title" data-story-label>About me</h2>
         <div class="story__lines">
           <p class="beat__line" data-line>Curiosity beneath the screen.</p>
-          <p class="beat__line" data-line>Understanding how systems work.</p>
-          <p class="beat__line" data-line>Designing how they feel.</p>
         </div>
 
         <div class="meet" data-meet>
@@ -232,14 +234,13 @@
       <div class="beyond__canvas">
         <header class="beyond__head">
           <h2 class="beyond__title" id="beyond-title">Life beyond the screen.</h2>
-          <p class="beyond__line">Technology is a big part of my life, but curiosity takes me elsewhere too. I enjoy capturing moments through photography, exploring new ideas, getting lost in music, and tinkering with things simply to understand how they work. I'm usually exploring something new, even when I have no particular reason to.</p>
+          <p class="beyond__line">Outside systems and code, I spend time with photography and getting lost in music—usually exploring something new just to see how it works.</p>
         </header>
 
         <!-- Photography tile and circular music tile. -->
         <div class="bento" data-bento>
           <button class="tile tile--a" type="button" aria-haspopup="dialog" aria-controls="gallery" data-gallery-open="photography" data-gallery-at="0" style="--i: 0">
             <span class="tile__media" aria-hidden="true"><img src="assets/beyond/photography/01.webp" alt="" width="1333" height="2000" decoding="async" loading="lazy"></span>
-            <span class="tile__category">01 / OFF SCREEN</span>
             <span class="tile__label">Photography</span>
             <span class="tile__hint">View photographs ↗</span>
           </button>
@@ -305,7 +306,6 @@
           </div>
         </div>
         <audio preload="none" data-audio></audio>
-        <a class="repeat__link" href="" target="_blank" rel="noopener" hidden>Open the playlist <span aria-hidden="true"><svg class="i-ph" width="1em" height="1em" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M198,64V168a6,6,0,0,1-12,0V78.48L68.24,196.24a6,6,0,0,1-8.48-8.48L177.52,70H88a6,6,0,0,1,0-12H192A6,6,0,0,1,198,64Z"/></svg></span></a>
         <button class="songs__close" type="button" aria-label="Close" data-songs-close><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M204.24,195.76a6,6,0,1,1-8.48,8.48L128,136.49,60.24,204.24a6,6,0,0,1-8.48-8.48L119.51,128,51.76,60.24a6,6,0,0,1,8.48-8.48L128,119.51l67.76-67.75a6,6,0,0,1,8.48,8.48L136.49,128Z"/></svg></button>
       </dialog>
 
@@ -322,27 +322,18 @@
            two are the photography tiles. To add one:
            <li><img src="assets/beyond/photography/13.webp" alt="What the photo shows" width="2000" height="1333"><p>Optional caption</p></li> -->
       <ol hidden data-source="photography" data-title="Photography" data-kind="Photograph">
-        <li><img src="assets/beyond/photography/01.webp" alt="Close portrait of an elderly woman with grey hair and gold nose studs" width="1333" height="2000"></li>
-        <li><img src="assets/beyond/photography/02.webp" alt="A white-throated kingfisher on a branch under tamarind leaves" width="2000" height="1333"></li>
-        <li><img src="assets/beyond/photography/03.webp" alt="Two blackbuck grazing head to head, their spiral horns crossing" width="1333" height="2000"></li>
-        <li><img src="assets/beyond/photography/04.webp" alt="A pelican gliding across golden, rippled water" width="2000" height="1333"></li>
-        <li><img src="assets/beyond/photography/05.webp" alt="Black and white portrait of an elderly man with a white moustache" width="1333" height="2000"></li>
-        <li><img src="assets/beyond/photography/06.webp" alt="A young bonnet macaque looking up among green leaves" width="2000" height="1333"></li>
-        <li><img src="assets/beyond/photography/07.webp" alt="Ferry boats on a calm, hazy sea under a blue sky" width="1500" height="2000"></li>
-        <li><img src="assets/beyond/photography/08.webp" alt="The carved rock temple at Ellora, framed by the cave's overhang" width="1500" height="2000"></li>
+        <li><img src="assets/beyond/photography/01.webp" alt="Close portrait of an elderly woman with grey hair and gold nose studs" width="1500" height="2000"></li>
+        <li><img src="assets/beyond/photography/02.webp" alt="A white-throated kingfisher on a branch under tamarind leaves" width="1500" height="2000"></li>
+        <li><img src="assets/beyond/photography/03.webp" alt="Two blackbuck grazing head to head, their spiral horns crossing" width="1500" height="2000"></li>
+        <li><img src="assets/beyond/photography/04.webp" alt="A pelican gliding across golden, rippled water" width="2000" height="1110"></li>
+        <li><img src="assets/beyond/photography/05.webp" alt="Black and white portrait of an elderly man with a white moustache" width="1500" height="2000"></li>
+        <li><img src="assets/beyond/photography/06.webp" alt="A young bonnet macaque looking up among green leaves" width="1080" height="1350"></li>
+        <li><img src="assets/beyond/photography/07.webp" alt="Ferry boats on a calm, hazy sea under a blue sky" width="1440" height="1800"></li>
+        <li><img src="assets/beyond/photography/08.webp" alt="The carved rock temple at Ellora, framed by the cave's overhang" width="1440" height="1800"></li>
         <li><img src="assets/beyond/photography/09.webp" alt="A painted stork in flight, seen through soft green leaves against the sky" width="2000" height="1334"></li>
-        <li><img src="assets/beyond/photography/10.webp" alt="Close-up of a tiger's face, looking straight at the camera" width="2000" height="1334"></li>
-        <li><img src="assets/beyond/photography/11.webp" alt="A peacock standing tall in front of a dark grey wall" width="2000" height="1334"></li>
-        <li><img src="assets/beyond/photography/12.webp" alt="A white tiger licking its nose as it walks through green brush" width="2000" height="1334"></li>
-      </ol>
-
-      <!-- your drawings and paintings, the same way (WebP in
-           assets/beyond/drawings); data-kind on each <li> is Drawing or
-           Painting. The first is the Drawings & paintings tile. -->
-      <ol hidden data-source="drawings" data-title="Art &amp; illustration" data-kind="Drawing,Painting">
-        <li data-kind="Painting"><img src="assets/beyond/drawings/01.webp" alt="Watercolour of a red apple up close, its stem and a green leaf, with water droplets on the skin" width="549" height="794"></li>
-        <li data-kind="Painting"><img src="assets/beyond/drawings/02.webp" alt="Watercolour of a sliced blood orange: deep red segments in a pale rind against a dark navy background" width="532" height="794"></li>
-        <li data-kind="Painting"><img src="assets/beyond/drawings/03.webp" alt="Watercolour of a sailboat in silhouette on still water at sunset, under a peach and lilac sky" width="521" height="692"></li>
+        <li><img src="assets/beyond/photography/10.webp" alt="Close-up of a tiger's face, looking straight at the camera" width="1080" height="1920"></li>
+        <li><img src="assets/beyond/photography/11.webp" alt="A peacock standing tall in front of a dark grey wall" width="1080" height="1920"></li>
+        <li><img src="assets/beyond/photography/12.webp" alt="A white tiger licking its nose as it walks through green brush" width="1080" height="1920"></li>
       </ol>
     </section>
 
@@ -366,15 +357,15 @@
               <span class="fstatus__dot" aria-hidden="true"></span>
               Open to collaborations · Coimbatore, IN
             </p>
-            <a class="fchip fchip--wide" data-link="email">
+            <a class="fchip fchip--wide" href="mailto:flynnmaxweld@gmail.com" aria-label="Email me at flynnmaxweld@gmail.com" data-link="email">
               <span class="fchip__a">Email me</span>
-              <span class="fchip__b" aria-hidden="true" data-email-text></span>
+              <span class="fchip__b" data-email-text>flynnmaxweld@gmail.com</span>
             </a>
             <nav class="flinks" aria-label="Social and resume links">
-              <a class="flink" data-link="linkedin">LinkedIn <span aria-hidden="true">↗</span></a>
-              <a class="flink" data-link="github">GitHub <span aria-hidden="true">↗</span></a>
-              <a class="flink" data-link="resume">Resume <span aria-hidden="true">↗</span></a>
-              <a class="flink" data-link="instagram">Instagram <span aria-hidden="true">↗</span></a>
+              <a class="flink" href="https://www.linkedin.com/in/flynn-maxwel/" target="_blank" rel="noopener" data-link="linkedin">LinkedIn <span aria-hidden="true">↗</span></a>
+              <a class="flink" href="https://github.com/flynnmaxweld" target="_blank" rel="noopener" data-link="github">GitHub <span aria-hidden="true">↗</span></a>
+              <a class="flink" href="assets/Flynn-Maxwel-Resume.pdf" target="_blank" rel="noopener" data-link="resume">Resume <span aria-hidden="true">↗</span></a>
+              <a class="flink" href="https://www.instagram.com/flynnmaxwel" target="_blank" rel="noopener" data-link="instagram">Instagram <span aria-hidden="true">↗</span></a>
             </nav>
           </div>
         </div>

@@ -415,8 +415,8 @@
   const topEl = section.querySelector(".work__top");
   const sideEl = section.querySelector(".work__side");
   const heroEl = document.querySelector("[data-hero]");
-  const introDist = () => Math.round(Math.min(innerHeight * 0.95, 800));
-  const galleryDist = () => (n - 1) * 240;
+  const introDist = () => Math.round(Math.min(innerHeight * 0.40, 340));
+  const galleryDist = () => (n - 1) * 180;
 
   function measure() {
     W = stage.clientWidth;
@@ -551,8 +551,6 @@
     const body = card.querySelector(".card3__body");
     const summary = card.querySelector(".card3__summary");
     const cta = card.querySelector(".card3__cta");
-    const img = card.querySelector(".card3__shot img");
-    if (img) img.loading = "eager";
     if (head) {
       head.dataset.index = String(j + 1).padStart(2, "0");
       const plus = document.createElement("span");
@@ -607,6 +605,10 @@
       const isOpen = j === i;
       card.toggleAttribute("data-open", isOpen);
       card.toggleAttribute("data-current", isOpen);
+      if (isOpen) {
+        const img = card.querySelector(".card3__shot img");
+        if (img) img.loading = "eager";
+      }
       const head = card.querySelector(".card3__head");
       if (head) head.setAttribute("aria-expanded", String(isOpen));
       const cta = card.querySelector(".card3__cta");
@@ -988,7 +990,7 @@
       shown = progress();
       place(shown);
     } else {
-      setRowOpen(-1);
+      setRowOpen(0);
     }
     markPinned();
     changed();
@@ -1313,7 +1315,7 @@
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     // stage coordinates (the viewport) -> canvas
     ctx.setTransform(sx, 0, 0, sy, -rect.x * sx, -rect.y * sy);
-    ctx.fillStyle = live ? "#F0EBE3" : "#F3EFE7"; // the stage's own paper
+    ctx.fillStyle = "#ECEAE4"; // the stage's own paper
     ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
     // where the stage will sit on the screen when it shows: its own top
     // (0, or on phones the block centred on the screen, css/projects.css)

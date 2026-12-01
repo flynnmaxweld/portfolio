@@ -287,5 +287,18 @@
     if (event.key === 'Escape') closeGallery();
     if (event.key === 'ArrowLeft') stepGallery(-1);
     if (event.key === 'ArrowRight') stepGallery(1);
+    if (event.key === 'Tab') {
+      const focusables = [...gallery.querySelectorAll('button:not([disabled])')];
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
   });
 })();

@@ -11,7 +11,7 @@
   const portrait = story.querySelector('[data-portrait]');
   const copy = story.querySelector('[data-meet-text]');
   const character = story.querySelector('[data-story-me]');
-  if (lines.length !== 3 || !stage) return;
+  if (!lines.length || !stage) return;
 
   const desktop = matchMedia('(min-width: 761px)');
   let isLive = false;
@@ -36,7 +36,7 @@
   const range = (x, a, b) => clamp((x - a) / (b - a));
   const ease = x => x * x * (3 - 2 * x);
   const out = x => 1 - Math.pow(1 - x, 3);
-  const windows = [[-.24, -.04, .12, .20], [.16, .27, .36, .44], [.40, .51, null, null]];
+  const windows = [[-.18, .08, null, null]];
   let height = innerHeight, typeSize = 60, targetSize = 60, last = null, raf = 0, active = false;
 
   function syncMode() {
@@ -83,7 +83,7 @@
     syncMode();
     if (!isLive) return;
     height = stage.clientHeight;
-    typeSize = parseFloat(getComputedStyle(lines[2]).fontSize) || 60;
+    typeSize = parseFloat(getComputedStyle(lines[lines.length - 1]).fontSize) || 60;
     const probe = document.createElement('span');
     probe.style.fontSize = 'var(--t-h1)';
     stage.append(probe);
@@ -111,23 +111,23 @@
     });
 
     const isPhone = innerWidth <= 760;
-    const lift = ease(range(p, .57, .71));
+    const lift = ease(range(p, .22, .44));
     const scale = (1 - lift) + lift * targetSize / typeSize;
     const liftY = isPhone ? -.34 * height * lift : -.29 * height * lift;
-    lines[2].style.transform = `translate3d(0, ${liftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-    label.style.opacity = (1 - range(p, .55, .63)).toFixed(3);
+    lines[lines.length - 1].style.transform = `translate3d(0, ${liftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+    label.style.opacity = (1 - range(p, .18, .32)).toFixed(3);
 
-    const reveal = out(range(p, .60, .79));
+    const reveal = out(range(p, .28, .56));
     meet.style.visibility = reveal > 0 ? '' : 'hidden';
     picture.style.transform = `translate3d(0, ${((1 - reveal) * height * .55).toFixed(1)}px, 0)`;
     if (portrait) portrait.classList.toggle('is-in', reveal > .85);
     if (character) {
-      const amount = out(range(p, .72, .85));
+      const amount = out(range(p, .42, .62));
       character.style.opacity = amount.toFixed(3);
       character.style.transform = `translate3d(0, ${((1 - amount) * 18).toFixed(2)}%, 0) scale(${(.92 + amount * .08).toFixed(4)})`;
     }
     if (copy) {
-      const amount = out(range(p, .68, .83));
+      const amount = out(range(p, .38, .58));
       copy.style.opacity = amount.toFixed(3);
       copy.style.transform = `translate3d(0, ${((1 - amount) * 28).toFixed(1)}px, 0)`;
     }

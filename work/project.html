@@ -10,74 +10,65 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/outro.css">
+  <script defer src="../js/nav.js"></script>
+  <script defer src="../js/outro.js"></script>
   <style>
-    @font-face {
-      font-family: "PP Fragment Glare";
-      src: local("PP Fragment Glare Regular"), local("PPFragment-GlareRegular"),
-           url("../fonts/PPFragment-GlareRegular.otf") format("opentype");
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    :root {
-      --paper: #ECEAE4;
-      --surface: #F5F4F0;
-      --ink: #191816;
-      --ink-soft: #4F4B46;
-      --terra: #A64B2A;
-      --sand: #D4CBC0;
-      --hair: rgba(25, 24, 22, 0.13);
-      --display: "PP Fragment Glare", Georgia, serif;
-      --text: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      color-scheme: light;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; background: var(--paper); }
-    body {
-      margin: 0;
-      min-height: 100svh;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--text);
-      font-size: 16px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    ::selection { background: rgba(182, 106, 75, 0.22); }
-    a { color: inherit; text-decoration: none; }
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid var(--terra);
-      outline-offset: 3px;
-      border-radius: 4px;
-    }
+    :root { color-scheme: light; }
+    body { background: var(--paper); color: var(--ink); }
 
     .wrap {
       max-width: 920px;
       margin: 0 auto;
       padding:
-        max(24px, env(safe-area-inset-top))
+        calc(max(var(--inset), env(safe-area-inset-top)) + 96px)
         max(clamp(20px, 5vw, 48px), env(safe-area-inset-right))
-        max(48px, env(safe-area-inset-bottom))
+        clamp(48px, 7vh, 80px)
         max(clamp(20px, 5vw, 48px), env(safe-area-inset-left));
     }
 
-    .topbar {
+    .case-nav {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--hair);
+      gap: 12px 24px;
     }
-    .brand {
-      font-family: var(--display);
-      font-size: clamp(22px, 2.5vw, 28px);
-      line-height: 1;
+    .switcher {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 16px;
     }
-    .back {
+    @media (max-width: 600px) {
+      .switcher {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        max-width: 100%;
+      }
+      .switcher::-webkit-scrollbar { display: none; }
+      .switcher a { flex-shrink: 0; white-space: nowrap; }
+    }
+    .switcher a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: var(--t-small);
+      font-weight: 500;
+      color: var(--ink-soft);
+      text-decoration: none;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .switcher a:hover { color: var(--ink); }
+    .switcher a[aria-current="page"] {
+      color: var(--ink);
+      border-bottom-color: var(--terra);
+    }
+    .crumb {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -85,16 +76,18 @@
       padding: 0 14px;
       border-radius: 999px;
       border: 1px solid var(--hair);
-      font-size: 14px;
+      font-size: var(--t-small);
       font-weight: 500;
+      text-decoration: none;
       transition: background 0.25s ease, border-color 0.25s ease;
     }
-    .back:hover { background: rgba(216, 200, 180, 0.35); border-color: rgba(36, 34, 31, 0.25); }
+    .crumb:hover { background: rgba(212, 203, 192, 0.35); border-color: rgba(25, 24, 22, 0.25); }
+    .crumb:focus-visible { outline: 2px solid var(--terra); outline-offset: 3px; }
 
-    .hero {
-      padding: clamp(36px, 6vh, 64px) 0 28px;
+    .case-hero {
+      padding: clamp(20px, 3vh, 36px) 0 28px;
     }
-    .hero h1 {
+    .case-hero h1 {
       margin: 0;
       font-family: var(--display);
       font-weight: 400;
@@ -102,7 +95,7 @@
       line-height: 0.98;
       letter-spacing: -0.03em;
     }
-    .hero__sub {
+    .case-hero__sub {
       margin: 14px 0 0;
       max-width: 52ch;
       font-size: clamp(18px, 2.2vw, 23px);
@@ -120,7 +113,7 @@
       border-bottom: 1px solid var(--hair);
     }
     .meta dt {
-      font-size: 12px;
+      font-size: var(--t-label);
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -137,8 +130,8 @@
       margin: 0 0 clamp(32px, 5vh, 52px);
       border-radius: 16px;
       overflow: hidden;
-      background: #E6DACB;
-      box-shadow: 0 24px 56px -28px rgba(36, 34, 31, 0.28), 0 0 0 1px rgba(36, 34, 31, 0.08);
+      background: var(--sand);
+      box-shadow: 0 24px 56px -28px rgba(25, 24, 22, 0.28), 0 0 0 1px var(--hair);
     }
     .shot img {
       display: block;
@@ -148,12 +141,8 @@
       object-fit: cover;
     }
 
-    .article {
-      max-width: 68ch;
-    }
-    .section {
-      margin-top: clamp(32px, 5vh, 48px);
-    }
+    .article { max-width: 68ch; }
+    .section { margin-top: clamp(32px, 5vh, 48px); }
     .section h2 {
       margin: 0 0 12px;
       font-family: var(--display);
@@ -162,18 +151,11 @@
       line-height: 1.12;
       letter-spacing: -0.02em;
     }
-    .section p {
-      margin: 0 0 12px;
-      color: var(--ink);
-    }
+    .section p { margin: 0 0 12px; color: var(--ink); }
     .section p:last-child { margin-bottom: 0; }
-    .section ul {
-      margin: 12px 0 0;
-      padding-left: 20px;
-    }
-    .section li {
-      margin-bottom: 8px;
-    }
+    .section ul { margin: 12px 0 0; padding-left: 20px; list-style: disc; }
+    .section ul.tags { padding-left: 0; list-style: none; }
+    .section li { margin-bottom: 8px; }
 
     .diagram {
       margin: 14px 0 18px;
@@ -201,9 +183,9 @@
       margin: 0;
       padding: 7px 13px;
       border-radius: 999px;
-      background: rgba(216, 200, 180, 0.35);
-      border: 1px solid rgba(36, 34, 31, 0.1);
-      font-size: 14px;
+      background: rgba(212, 203, 192, 0.35);
+      border: 1px solid var(--hair);
+      font-size: var(--t-small);
       font-weight: 500;
     }
 
@@ -224,12 +206,10 @@
       border-bottom: 1px solid var(--hair);
     }
     .eval-table th:not(:first-child),
-    .eval-table td:not(:first-child) {
-      text-align: right;
-    }
+    .eval-table td:not(:first-child) { text-align: right; }
     .eval-table tr:last-child td { border-bottom: 0; }
     .eval-table th {
-      font-size: 12px;
+      font-size: var(--t-label);
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -253,14 +233,13 @@
       border-radius: 14px;
       background: var(--surface);
       border: 1px solid var(--hair);
+      text-decoration: none;
       transition: border-color 0.25s ease, background 0.25s ease;
     }
-    .pager a:hover {
-      border-color: var(--terra);
-      background: #FDFBF7;
-    }
+    .pager a:hover { border-color: var(--terra); background: var(--paper); }
+    .pager a:focus-visible { outline: 2px solid var(--terra); outline-offset: 3px; }
     .pager__dir {
-      font-size: 12px;
+      font-size: var(--t-label);
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -282,22 +261,63 @@
 
     @media (max-width: 640px) {
       .meta { grid-template-columns: 1fr; gap: 12px; }
+      .diagram { padding: 12px 14px; font-size: 11.5px; }
       .pager { grid-template-columns: 1fr; }
       .pager__next { text-align: left; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .crumb, .pager a { transition: none; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="topbar">
-      <a class="brand" href="../index.html#work">Flynn Maxwel</a>
-      <a class="back" href="../index.html#work">← All projects</a>
-    </header>
+  <a class="skip" href="#case-main">Skip to case study</a>
 
-    <main>
-      <section class="hero">
+  <div class="dock__blur" aria-hidden="true" data-dock-blur><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <header class="dock" data-dock>
+    <div class="dock__identity">
+      <a class="dock__name" href="../index.html">Flynn Maxwel</a>
+      <span class="dock__designation">Design Engineer</span>
+    </div>
+
+    <div class="dock__end">
+      <div class="dock__pill">
+        <a class="dock__cta" href="../assets/Flynn-Maxwel-Resume.pdf" target="_blank" rel="noopener" data-resume>Resume</a>
+        <span class="dock__sep" aria-hidden="true"></span>
+        <button class="dock__burger" type="button" aria-expanded="false" aria-controls="dock-menu" data-burger>
+          <span class="dock__burger-word" aria-hidden="true"><span>Menu</span><span>Close</span></span>
+          <span class="dock__bars" aria-hidden="true"><i></i><i></i></span>
+          <span class="visually-hidden">Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="dock__nav" id="dock-menu" aria-label="Primary">
+      <span class="dock__slab" aria-hidden="true" data-slab></span>
+      <ul class="dock__list">
+        <li><a class="dock__link" href="../index.html#work" aria-current="true">Work</a></li>
+        <li><a class="dock__link" href="../index.html#about">About</a></li>
+        <li><a class="dock__link" href="#contact">Contact</a></li>
+        <li class="dock__rule" aria-hidden="true"></li>
+        <li><a class="dock__link dock__link--resume" href="../assets/Flynn-Maxwel-Resume.pdf" target="_blank" rel="noopener" data-resume>Resume</a></li>
+      </ul>
+      <p class="dock__extra">
+        <a href="mailto:flynnmaxweld@gmail.com" data-link="email">Email</a>
+        <a href="https://www.linkedin.com/in/flynn-maxwel/" target="_blank" rel="noopener" data-link="linkedin">LinkedIn</a>
+      </p>
+    </nav>
+  </header>
+
+  <main id="case-main">
+    <div class="wrap">
+      <div class="case-nav">
+        <a class="crumb" href="../index.html#work">← All projects</a>
+        <nav class="switcher" aria-label="Switch case study" id="project-switcher"></nav>
+      </div>
+
+      <section class="case-hero">
         <h1 id="project-title">Project</h1>
-        <p class="hero__sub" id="project-sub"></p>
+        <p class="case-hero__sub" id="project-sub"></p>
         <dl class="meta">
           <div>
             <dt>Status</dt>
@@ -311,7 +331,7 @@
       </section>
 
       <figure class="shot">
-        <img id="project-img" src="../assets/projects/vision-thumb.png" alt="Concept mockup of a damaged photograph being restored, with a before and after split" width="1200" height="750">
+        <img id="project-img" src="../assets/projects/vision-thumb.webp" alt="Concept mockup of a damaged photograph being restored, with a before and after split" width="1200" height="750">
       </figure>
 
       <article class="article" id="project-body"></article>
@@ -321,8 +341,43 @@
       <p class="note">
         Note: These case studies distinguish implemented prototypes from proposed capabilities and rely on prior project descriptions and reported development results rather than a fresh source-code audit.
       </p>
-    </main>
-  </div>
+    </div>
+
+    <footer class="foot" id="contact" data-foot>
+      <div class="fpanel" data-drop>
+        <div class="fmain">
+          <figure class="fquote">
+            <blockquote>
+              <p><span>“Commit to the LORD whatever you do,</span> <span>and he will establish your plans.”</span></p>
+            </blockquote>
+            <figcaption>Proverbs 16:3 (NIV)</figcaption>
+          </figure>
+
+          <div class="fconnect">
+            <p class="fstatus">
+              <span class="fstatus__dot" aria-hidden="true"></span>
+              Open to collaborations · Coimbatore, IN
+            </p>
+            <a class="fchip fchip--wide" href="mailto:flynnmaxweld@gmail.com" aria-label="Email me at flynnmaxweld@gmail.com" data-link="email">
+              <span class="fchip__a">Email me</span>
+              <span class="fchip__b" data-email-text>flynnmaxweld@gmail.com</span>
+            </a>
+            <nav class="flinks" aria-label="Social and resume links">
+              <a class="flink" href="https://www.linkedin.com/in/flynn-maxwel/" target="_blank" rel="noopener" data-link="linkedin">LinkedIn <span aria-hidden="true">↗</span></a>
+              <a class="flink" href="https://github.com/flynnmaxweld" target="_blank" rel="noopener" data-link="github">GitHub <span aria-hidden="true">↗</span></a>
+              <a class="flink" href="../assets/Flynn-Maxwel-Resume.pdf" target="_blank" rel="noopener" data-link="resume">Resume <span aria-hidden="true">↗</span></a>
+              <a class="flink" href="https://www.instagram.com/flynnmaxwel" target="_blank" rel="noopener" data-link="instagram">Instagram <span aria-hidden="true">↗</span></a>
+            </nav>
+          </div>
+        </div>
+
+        <div class="fbottom">
+          <p class="fpanel__copy">© 2026 Flynn Maxwel D</p>
+          <a class="ftop" href="#case-main">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </footer>
+  </main>
 
   <script>
     const ORDER = ["vision", "aeris-pod", "vigilant-dex", "void", "aris"];
@@ -332,7 +387,7 @@
         sub: "AI-powered photograph restoration",
         status: "Experimental prototype",
         domain: "Computer vision, generative AI",
-        img: "../assets/projects/vision-thumb.png",
+        img: "../assets/projects/vision-thumb.webp",
         alt: "Concept mockup of a damaged photograph being restored, with a before and after split",
         sections: [
           {
@@ -403,7 +458,7 @@
         sub: "Autonomous Emergency Response & Intervention System",
         status: "Concept and software simulation prototype",
         domain: "Disaster response, computer vision, autonomous systems",
-        img: "../assets/projects/aeris-pod-thumb.png",
+        img: "../assets/projects/aeris-pod-thumb.webp",
         alt: "Concept mockup of a floating rescue pod locating a survivor in floodwater",
         sections: [
           {
@@ -470,7 +525,7 @@
         sub: "Intelligent vehicle detection and licence plate recognition",
         status: "Computer vision prototype",
         domain: "Object detection, intelligent transportation",
-        img: "../assets/projects/vigilant-dex-thumb.png",
+        img: "../assets/projects/vigilant-dex-thumb.webp",
         alt: "Concept mockup of a vehicle detection camera with a license plate recognition overlay",
         sections: [
           {
@@ -536,7 +591,7 @@
         sub: "AI-assisted browser workspace",
         status: "Workspace prototype",
         domain: "Productivity, browser extensions, interface design",
-        img: "../assets/projects/void-thumb.png",
+        img: "../assets/projects/void-thumb.webp",
         alt: "Concept mockup of a focused AI workspace with organized tabs, notes, and a conversation panel",
         sections: [
           {
@@ -599,7 +654,7 @@
         sub: "Advance Response Intelligence System",
         status: "In development / prototype",
         domain: "AI-assisted cybersecurity, threat modelling",
-        img: "../assets/projects/aris-thumb.png",
+        img: "../assets/projects/aris-thumb.webp",
         alt: "Concept mockup of a system threat graph and real-time mitigation recommendations",
         sections: [
           {
@@ -706,6 +761,7 @@
         const hr = document.createElement("tr");
         sec.table.headers.forEach((h) => {
           const th = document.createElement("th");
+          th.scope = "col";
           th.textContent = h;
           hr.append(th);
         });
@@ -753,6 +809,10 @@
     });
 
     const idx = ORDER.indexOf(key);
+    const switcher = document.getElementById("project-switcher");
+    switcher.innerHTML = ORDER.map((k) =>
+      `<a href="project.html?project=${k}"${k === key ? ' aria-current="page"' : ""}>${PROJECTS[k].title}</a>`
+    ).join("");
     const prevKey = ORDER[(idx - 1 + ORDER.length) % ORDER.length];
     const nextKey = ORDER[(idx + 1) % ORDER.length];
     const pager = document.getElementById("project-pager");

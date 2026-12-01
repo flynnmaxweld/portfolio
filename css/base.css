@@ -12,8 +12,10 @@
 
 :root {
   --paper: #ECEAE4;
+  --surface: #F5F4F0;
   --ink: #191816;
   --terra: #A64B2A;
+  --terra-deep: #82361B;
   --sand: #D4CBC0;
   --white: #FFFFFF;
   --ink-soft: rgba(25, 24, 22, 0.72);
@@ -159,7 +161,7 @@ a { color: inherit; }
 .dock__blur::after {
   content: "";
   /* eased, so its end never shows as an edge, even over a dark picture */
-  background: linear-gradient(to bottom, rgba(243, 239, 231, 0.500) 0%, rgba(243, 239, 231, 0.397) 10%, rgba(243, 239, 231, 0.306) 20%, rgba(243, 239, 231, 0.228) 30%, rgba(243, 239, 231, 0.163) 40%, rgba(243, 239, 231, 0.109) 50%, rgba(243, 239, 231, 0.067) 60%, rgba(243, 239, 231, 0.035) 70%, rgba(243, 239, 231, 0.014) 80%, rgba(243, 239, 231, 0.003) 90%, rgba(243, 239, 231, 0.000) 100%);
+  background: linear-gradient(to bottom, rgba(236, 234, 228, 0.500) 0%, rgba(236, 234, 228, 0.397) 10%, rgba(236, 234, 228, 0.306) 20%, rgba(236, 234, 228, 0.228) 30%, rgba(236, 234, 228, 0.163) 40%, rgba(236, 234, 228, 0.109) 50%, rgba(236, 234, 228, 0.067) 60%, rgba(236, 234, 228, 0.035) 70%, rgba(236, 234, 228, 0.014) 80%, rgba(236, 234, 228, 0.003) 90%, rgba(236, 234, 228, 0.000) 100%);
 }
 /* The backdrop settles in once the page starts moving beneath the header. */
 .dock__blur[data-on] i { opacity: .4; }
@@ -181,15 +183,13 @@ a { color: inherit; }
   white-space: nowrap;
 }
 .dock__name:focus-visible { outline: 2px solid var(--terra); outline-offset: 4px; border-radius: 4px; }
-/* after a tap or click, no ring in the header (js/nav.js); the keyboard keeps them */
-[data-input="pointer"] .dock :focus-visible { outline: none; }
 .dock__nav {
   position: relative;
   padding: 5px;
   border-radius: 14px;
   /* a sheet of warm paper, slightly translucent: it should not read as glass */
-  background: rgba(243, 239, 231, 0.7);
-  border: 1px solid rgba(36, 34, 31, 0.09);
+  background: rgba(236, 234, 228, 0.72);
+  border: 1px solid var(--hair);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.55),
     0 1px 2px rgba(60, 40, 28, 0.06),
@@ -263,7 +263,7 @@ a { color: inherit; }
   height: calc(100% - 10px);
   width: var(--slab-w, 0px);
   border-radius: 10px;
-  background: rgba(216, 200, 180, 0.55);
+  background: rgba(212, 203, 192, 0.55);
   box-shadow: inset 0 0 0 1px rgba(182, 106, 75, 0.08);
   opacity: 0;
   transform: translateX(var(--slab-x, 0px));
@@ -288,8 +288,8 @@ a { color: inherit; }
     align-items: center;
     padding: 4px;
     border-radius: 14px;
-    background: rgba(243, 239, 231, 0.72);
-    border: 1px solid rgba(36, 34, 31, 0.09);
+    background: rgba(236, 234, 228, 0.74);
+    border: 1px solid var(--hair);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 1px 2px rgba(60, 40, 28, 0.06), 0 12px 28px -18px rgba(60, 40, 28, 0.35);
     -webkit-backdrop-filter: blur(14px) saturate(1.05);
     backdrop-filter: blur(14px) saturate(1.05);
@@ -353,8 +353,8 @@ a { color: inherit; }
     width: 220px;
     padding: 6px;
     border-radius: 16px;
-    background: rgba(243, 239, 231, 0.96);
-    border: 1px solid rgba(36, 34, 31, 0.09);
+    background: rgba(236, 234, 228, 0.96);
+    border: 1px solid var(--hair);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.6),
       0 18px 40px -22px rgba(60, 40, 28, 0.45),
@@ -465,4 +465,12 @@ body::before {
 .icon { display: block; width: 18px; height: 18px; }
 /* icons beside words (Phosphor Light, inline SVG): one glyph's size */
 .i-ph { display: inline-block; flex: none; width: 1em; height: 1em; vertical-align: -0.14em; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
