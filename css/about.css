@@ -444,6 +444,7 @@
   color: #82361B;
   letter-spacing: 0.01em;
 }
+.tile--music .tile__cue { color: #ECEAE4; }
 .tile__cue svg {
   width: 34px;
   height: 18px;
