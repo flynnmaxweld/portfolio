@@ -433,8 +433,26 @@
 }
 .tile--a { grid-area: 1 / 1; }
 .tile--b { grid-area: 1 / 2; }
-.bento > .tile { aspect-ratio: 1; }
-.bento > .tile--music { border-radius: 50%; }
+.bento > .tile { aspect-ratio: 4 / 3; }
+.tile__cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--terra);
+  letter-spacing: 0.01em;
+}
+.tile__cue svg {
+  width: 34px;
+  height: 18px;
+  flex: none;
+  overflow: visible;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tile:hover .tile__cue svg,
+.tile:focus-visible .tile__cue svg { transform: translateX(4px); }
 
 /* a tile */
 .tile {
