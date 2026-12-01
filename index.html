@@ -96,65 +96,114 @@
       </div>
     </section>
 
-    <!-- Projects & Cinematic Intro: an integrated spatial cylindrical exhibition -->
+    <!-- Selected Work: unified cinematic expandable project stack -->
     <section class="work" id="work" aria-labelledby="work-heading" tabindex="-1" data-work>
       <div class="work__stage">
-
         <header class="work__top">
           <h2 class="work__heading" id="work-heading">Selected projects.</h2>
         </header>
 
-        <!-- Scroll-driven project gallery with concept mockup thumbnails. -->
-        <ol class="work__cards" role="list">
-          <li class="card3" data-card>
-            <p class="card3__head"><span class="card3__name">V.I.S.I.O.N.</span><span class="card3__kind">Computer vision / restoration</span></p>
-            <div class="card3__body card3--vision">
-              <span class="card3__shot"><img src="assets/projects/vision-thumb.webp" alt="Concept mockup of a damaged photograph being restored, with a before and after split" width="1200" height="750" decoding="async" loading="lazy"></span>
-              <span class="visually-hidden">Old photo restoration combining OpenCV enhancement with a GAN restoration pipeline, damage mapping, and image download.</span>
-              <a class="card3__cta" href="work/project.html?project=vision" aria-label="View V.I.S.I.O.N. case study">View case study</a>
+        <ol class="work__stack" role="list" data-work-stack>
+          <li class="proj is-active" data-proj="0">
+            <button class="proj__pill" type="button" aria-expanded="true">
+              <img class="proj__pill-thumb" src="assets/projects/vision-thumb.webp" alt="" width="64" height="40" decoding="async" loading="lazy">
+              <span class="proj__pill-name">V.I.S.I.O.N.</span>
+              <span class="proj__pill-kind">Computer vision / restoration</span>
+            </button>
+            <div class="proj__panel">
+              <a class="proj__card" href="work/project.html?project=vision" aria-label="View V.I.S.I.O.N. case study">
+                <img class="proj__img" src="assets/projects/vision-thumb.webp" alt="Concept mockup of a damaged photograph being restored, with a before and after split" width="1200" height="750" decoding="async" loading="lazy">
+                <span class="proj__ambient" aria-hidden="true"></span>
+                <span class="proj__meta">
+                  <span class="proj__kind">Computer vision / restoration</span>
+                  <span class="proj__name">V.I.S.I.O.N.</span>
+                  <span class="proj__desc">Restoring old photographs with image enhancement, damage mapping, and a GAN pipeline.</span>
+                </span>
+                <span class="proj__arrow" aria-hidden="true">↗</span>
+              </a>
             </div>
-            <p class="card3__summary">Restoring old photographs with image enhancement, damage mapping, and a GAN pipeline.</p>
           </li>
-          <li class="card3" data-card>
-            <p class="card3__head"><span class="card3__name">AERIS-POD</span><span class="card3__kind">Emergency response / vision</span></p>
-            <div class="card3__body card3--aeris-pod">
-              <span class="card3__shot"><img src="assets/projects/aeris-pod-thumb.webp" alt="Concept mockup of a floating rescue pod locating a survivor in floodwater" width="1200" height="750" decoding="async" loading="lazy"></span>
-              <span class="visually-hidden">Aircraft-deployed rescue pod designed for water landing, buoyancy, survivor detection and localization, signaling, and emergency air support.</span>
-              <a class="card3__cta" href="work/project.html?project=aeris-pod" aria-label="View AERIS-POD case study">View case study</a>
+
+          <li class="proj" data-proj="1">
+            <button class="proj__pill" type="button" aria-expanded="false">
+              <img class="proj__pill-thumb" src="assets/projects/aeris-pod-thumb.webp" alt="" width="64" height="40" decoding="async" loading="lazy">
+              <span class="proj__pill-name">AERIS-POD</span>
+              <span class="proj__pill-kind">Emergency response / vision</span>
+            </button>
+            <div class="proj__panel">
+              <a class="proj__card" href="work/project.html?project=aeris-pod" aria-label="View AERIS-POD case study">
+                <img class="proj__img" src="assets/projects/aeris-pod-thumb.webp" alt="Concept mockup of a floating rescue pod locating a survivor in floodwater" width="1200" height="750" decoding="async" loading="lazy">
+                <span class="proj__ambient" aria-hidden="true"></span>
+                <span class="proj__meta">
+                  <span class="proj__kind">Emergency response / vision</span>
+                  <span class="proj__name">AERIS-POD</span>
+                  <span class="proj__desc">An aircraft-deployed flood rescue pod that finds survivors and signals for help.</span>
+                </span>
+                <span class="proj__arrow" aria-hidden="true">↗</span>
+              </a>
             </div>
-            <p class="card3__summary">An aircraft-deployed flood rescue pod that finds survivors and signals for help.</p>
           </li>
-          <li class="card3" data-card>
-            <p class="card3__head"><span class="card3__name">Vigilant DEX</span><span class="card3__kind">Detection / license recognition</span></p>
-            <div class="card3__body card3--vigilant-dex">
-              <span class="card3__shot"><img src="assets/projects/vigilant-dex-thumb.webp" alt="Concept mockup of a vehicle detection camera with a license plate recognition overlay" width="1200" height="750" decoding="async" loading="lazy"></span>
-              <span class="visually-hidden">Vehicle detection and automatic license plate recognition using YOLO-based computer vision.</span>
-              <a class="card3__cta" href="work/project.html?project=vigilant-dex" aria-label="View Vigilant DEX case study">View case study</a>
+
+          <li class="proj" data-proj="2">
+            <button class="proj__pill" type="button" aria-expanded="false">
+              <img class="proj__pill-thumb" src="assets/projects/vigilant-dex-thumb.webp" alt="" width="64" height="40" decoding="async" loading="lazy">
+              <span class="proj__pill-name">Vigilant DEX</span>
+              <span class="proj__pill-kind">Detection / license recognition</span>
+            </button>
+            <div class="proj__panel">
+              <a class="proj__card" href="work/project.html?project=vigilant-dex" aria-label="View Vigilant DEX case study">
+                <img class="proj__img" src="assets/projects/vigilant-dex-thumb.webp" alt="Concept mockup of a vehicle detection camera with a license plate recognition overlay" width="1200" height="750" decoding="async" loading="lazy">
+                <span class="proj__ambient" aria-hidden="true"></span>
+                <span class="proj__meta">
+                  <span class="proj__kind">Detection / license recognition</span>
+                  <span class="proj__name">Vigilant DEX</span>
+                  <span class="proj__desc">YOLO-based vehicle detection and automatic license plate recognition.</span>
+                </span>
+                <span class="proj__arrow" aria-hidden="true">↗</span>
+              </a>
             </div>
-            <p class="card3__summary">YOLO-based vehicle detection and automatic license plate recognition.</p>
           </li>
-          <li class="card3" data-card>
-            <p class="card3__head"><span class="card3__name">VOID</span><span class="card3__kind">Personal AI workspace</span></p>
-            <div class="card3__body card3--void">
-              <span class="card3__shot"><img src="assets/projects/void-thumb.webp" alt="Concept mockup of a focused AI workspace with organized tabs, notes, and a conversation panel" width="1200" height="750" decoding="async" loading="lazy"></span>
-              <span class="visually-hidden">AI workspace for organizing browser workflows, research, notes, and conversations with fewer distractions.</span>
-              <a class="card3__cta" href="work/project.html?project=void" aria-label="View VOID case study">View case study</a>
+
+          <li class="proj" data-proj="3">
+            <button class="proj__pill" type="button" aria-expanded="false">
+              <img class="proj__pill-thumb" src="assets/projects/void-thumb.webp" alt="" width="64" height="40" decoding="async" loading="lazy">
+              <span class="proj__pill-name">VOID</span>
+              <span class="proj__pill-kind">Personal AI workspace</span>
+            </button>
+            <div class="proj__panel">
+              <a class="proj__card" href="work/project.html?project=void" aria-label="View VOID case study">
+                <img class="proj__img" src="assets/projects/void-thumb.webp" alt="Concept mockup of a focused AI workspace with organized tabs, notes, and a conversation panel" width="1200" height="750" decoding="async" loading="lazy">
+                <span class="proj__ambient" aria-hidden="true"></span>
+                <span class="proj__meta">
+                  <span class="proj__kind">Personal AI workspace</span>
+                  <span class="proj__name">VOID</span>
+                  <span class="proj__desc">A focused AI workspace for tabs, research, notes, and browser workflows.</span>
+                </span>
+                <span class="proj__arrow" aria-hidden="true">↗</span>
+              </a>
             </div>
-            <p class="card3__summary">A focused AI workspace for tabs, research, notes, and browser workflows.</p>
           </li>
-          <li class="card3" data-card>
-            <p class="card3__head"><span class="card3__name">A.R.I.S.</span><span class="card3__kind">Threat modeling / LLMs</span></p>
-            <div class="card3__body card3--aris">
-              <span class="card3__shot"><img src="assets/projects/aris-thumb.webp" alt="Concept mockup of a system threat graph and real-time mitigation recommendations" width="1200" height="750" decoding="async" loading="lazy"></span>
-              <span class="visually-hidden">Advance Response Intelligence System: an integrated LLM threat-modeling framework to simulate complex vulnerabilities and generate real-time mitigation strategies.</span>
-              <a class="card3__cta" href="work/project.html?project=aris" aria-label="View A.R.I.S. case study">View case study</a>
+
+          <li class="proj" data-proj="4">
+            <button class="proj__pill" type="button" aria-expanded="false">
+              <img class="proj__pill-thumb" src="assets/projects/aris-thumb.webp" alt="" width="64" height="40" decoding="async" loading="lazy">
+              <span class="proj__pill-name">A.R.I.S.</span>
+              <span class="proj__pill-kind">Threat modeling / LLMs</span>
+            </button>
+            <div class="proj__panel">
+              <a class="proj__card" href="work/project.html?project=aris" aria-label="View A.R.I.S. case study">
+                <img class="proj__img" src="assets/projects/aris-thumb.webp" alt="Concept mockup of a system threat graph and real-time mitigation recommendations" width="1200" height="750" decoding="async" loading="lazy">
+                <span class="proj__ambient" aria-hidden="true"></span>
+                <span class="proj__meta">
+                  <span class="proj__kind">Threat modeling / LLMs</span>
+                  <span class="proj__name">A.R.I.S.</span>
+                  <span class="proj__desc">LLM-driven threat modeling that simulates vulnerabilities and suggests real-time mitigation.</span>
+                </span>
+                <span class="proj__arrow" aria-hidden="true">↗</span>
+              </a>
             </div>
-            <p class="card3__summary">LLM-driven threat modeling that simulates vulnerabilities and suggests real-time mitigation.</p>
           </li>
         </ol>
-        <!-- once the last project is in focus (data-end, js/projects.js):
-             a quiet hint that the page goes on below -->
-        <p class="work__hint" aria-hidden="true">Scroll down<svg class="work__hint-arrow" width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M212.24,100.24l-80,80a6,6,0,0,1-8.48,0l-80-80a6,6,0,0,1,8.48-8.48L128,167.51l75.76-75.75a6,6,0,0,1,8.48,8.48Z"/></svg></p>
       </div>
     </section>
 
