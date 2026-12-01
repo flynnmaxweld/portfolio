@@ -38,6 +38,10 @@
   };
   const playPreview = () => audio.play().catch(playbackFailed);
 
+  const musicFrame = document.querySelector('[data-music-frame]');
+  const vinylArt = musicFrame?.querySelector('[data-vinyl-art]');
+  const sleeveArt = musicFrame?.querySelector('[data-sleeve-art]');
+
   const tintFromCover = (url) => {
     const request = ++colorRequest;
     const image = new Image();
@@ -59,8 +63,15 @@
         colors.sort((a, b) => b.saturation - a.saturation);
         const pick = (from) => colors[Math.min(from, colors.length - 1)];
         const pastel = (color) => color ? `rgb(${Math.round(color.r * .35 + 255 * .65)} ${Math.round(color.g * .35 + 255 * .65)} ${Math.round(color.b * .35 + 255 * .65)})` : '#e9d9e4';
+        const glow = (color, alpha) => color ? `rgba(${color.r}, ${color.g}, ${color.b}, ${alpha})` : null;
         dialog.style.setProperty('--glass-a', pastel(pick(0)));
         dialog.style.setProperty('--glass-b', pastel(pick(Math.floor(colors.length * .65))));
+        if (musicFrame) {
+          const ga = glow(pick(0), 0.48);
+          const gb = glow(pick(Math.floor(colors.length * .65)), 0.3);
+          if (ga) musicFrame.style.setProperty('--music-glow-a', ga);
+          if (gb) musicFrame.style.setProperty('--music-glow-b', gb);
+        }
       } catch (_) {
         // The artwork still provides a blurred tint if its server disallows canvas reads.
       }
@@ -84,6 +95,8 @@
     toggle.disabled = false;
     art.classList.remove('is-in');
     art.src = track.dataset.cover;
+    if (vinylArt) vinylArt.src = track.dataset.cover;
+    if (sleeveArt) sleeveArt.src = track.dataset.cover;
     dialog.style.setProperty('--artwork', `url("${track.dataset.cover}")`);
     tintFromCover(track.dataset.cover);
     art.onload = () => art.classList.add('is-in');
@@ -96,6 +109,8 @@
     updateProgress();
     if (play) playPreview();
   };
+
+  if (tracks.length) tintFromCover(tracks[0].dataset.cover);
 
   opener.addEventListener('click', () => {
     setTrack(current);
@@ -123,18 +138,34 @@
   const count = gallery.querySelector('[data-g-count]');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Staggered entrance for Beyond tiles (Photography & On repeat)
+  // Scroll-driven masking reveal & subtle parallax for Photography & Music frames
   const beyond = document.querySelector('[data-beyond]');
-  if (beyond && !reduceMotion.matches && 'IntersectionObserver' in window) {
-    const tiles = [...beyond.querySelectorAll('.tile')];
-    if (tiles.length) {
+  if (beyond && !reduceMotion.matches) {
+    const frames = [...beyond.querySelectorAll('.beyond-frame')];
+    if (frames.length) {
       beyond.classList.add('is-live');
-      const tileIo = new IntersectionObserver((entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        tileIo.disconnect();
-        tiles.forEach((t) => t.classList.add('is-in'));
-      }, { threshold: 0.15 });
-      tileIo.observe(beyond.querySelector('[data-bento]') || beyond);
+      let bRaf = 0;
+      const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+      const updateBeyond = () => {
+        bRaf = 0;
+        const vh = window.innerHeight || 900;
+        frames.forEach((frame, idx) => {
+          const r = frame.getBoundingClientRect();
+          const enterStart = vh * (0.98 - idx * 0.04);
+          const enterEnd = vh * 0.36;
+          const reveal = clamp((enterStart - r.top) / Math.max(1, enterStart - enterEnd), 0, 1);
+          const eased = 1 - Math.pow(1 - reveal, 3);
+          const centerOffset = ((r.top + r.height / 2) - vh / 2) / vh;
+          frame.style.setProperty('--reveal', eased.toFixed(4));
+          frame.style.setProperty('--parallax', clamp(centerOffset, -1, 1).toFixed(4));
+        });
+      };
+      const onBeyondScroll = () => {
+        if (!bRaf) bRaf = requestAnimationFrame(updateBeyond);
+      };
+      window.addEventListener('scroll', onBeyondScroll, { passive: true });
+      window.addEventListener('resize', onBeyondScroll, { passive: true });
+      updateBeyond();
     }
   }
   let items = [];

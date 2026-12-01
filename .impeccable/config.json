@@ -38,6 +38,15 @@
         ],
         "createdAt": "2026-11-30T16:55:47.892Z",
         "reason": "data-now-art img fades in via .is-in when songs dialog opens"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T18:31:05.635Z",
+        "reason": "user requested animated 35mm photography filmstrip; pauses on hover and respects prefers-reduced-motion"
       }
     ]
   }
