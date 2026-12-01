@@ -1039,6 +1039,38 @@
     });
   });
 
+  // Mobile-only (<= 768px): 4:5 portrait frames rise with alternating tilt, straighten, and settle
+  const mobileMq = matchMedia("(max-width: 768px)");
+  const reduceMq = matchMedia("(prefers-reduced-motion: reduce)");
+  const mobileCards = Array.from(document.querySelectorAll(".work__cards .card3"));
+  mobileCards.forEach((c, idx) => c.style.setProperty("--m-idx", String(idx)));
+
+  function syncMobileCards() {
+    if (!mobileMq.matches || reduceMq.matches) {
+      mobileCards.forEach((c) => {
+        c.style.removeProperty("--m-y");
+        c.style.removeProperty("--m-rot");
+        c.style.removeProperty("--m-scale");
+      });
+      return;
+    }
+    const vh = window.innerHeight || 800;
+    mobileCards.forEach((c, idx) => {
+      const top = c.getBoundingClientRect().top;
+      const settleY = 68 + idx * 10;
+      const p = Math.max(0, Math.min(1, (top - settleY) / Math.max(1, vh * 0.55)));
+      const dir = idx % 2 === 0 ? -1 : 1;
+      c.style.setProperty("--m-y", `${(p * 26).toFixed(1)}px`);
+      c.style.setProperty("--m-rot", `${(p * dir * 2.4).toFixed(2)}deg`);
+      c.style.setProperty("--m-scale", (1 - p * 0.03).toFixed(3));
+    });
+  }
+  addEventListener("scroll", syncMobileCards, { passive: true });
+  addEventListener("resize", syncMobileCards, { passive: true });
+  mobileMq.addEventListener("change", syncMobileCards);
+  reduceMq.addEventListener("change", syncMobileCards);
+  syncMobileCards();
+
 
   /* ---------- the carousel's opening view, painted for the laptop ----------
    The hero's 3D laptop shows the carousel before the real one fades in
