@@ -138,6 +138,44 @@
   const count = gallery.querySelector('[data-g-count]');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+  // Hydrate both 35mm filmstrips dynamically from all photos in [data-source="photography"]
+  const photoSource = document.querySelector('[data-source="photography"]');
+  const frontTrack = document.querySelector('[data-filmstrip-front]');
+  const backTrack = document.querySelector('[data-filmstrip-back]');
+  const photoCountBadge = document.querySelector('[data-photo-count]');
+  if (photoSource && frontTrack) {
+    const imgs = [...photoSource.querySelectorAll('li img')];
+    if (imgs.length) {
+      if (photoCountBadge) photoCountBadge.textContent = `35MM · ${imgs.length} FRAMES`;
+      const buildCells = (list) => {
+        const frag = document.createDocumentFragment();
+        const doubled = [...list, ...list];
+        doubled.forEach((srcImg) => {
+          const cell = document.createElement('span');
+          cell.className = 'filmstrip__cell';
+          const img = document.createElement('img');
+          img.src = srcImg.getAttribute('src');
+          img.alt = '';
+          img.decoding = 'async';
+          img.loading = 'lazy';
+          if (srcImg.getAttribute('width')) img.width = Number(srcImg.getAttribute('width'));
+          if (srcImg.getAttribute('height')) img.height = Number(srcImg.getAttribute('height'));
+          cell.append(img);
+          frag.append(cell);
+        });
+        return frag;
+      };
+      const frontList = imgs.filter((_, i) => i % 2 === 0 || imgs.length < 4);
+      const backList = imgs.length >= 4 ? imgs.filter((_, i) => i % 2 === 1) : imgs;
+      frontTrack.replaceChildren(buildCells(frontList));
+      frontTrack.style.animationDuration = `${Math.max(24, frontList.length * 4.5)}s`;
+      if (backTrack) {
+        backTrack.replaceChildren(buildCells(backList));
+        backTrack.style.animationDuration = `${Math.max(36, backList.length * 6.5)}s`;
+      }
+    }
+  }
+
   // Scroll-driven masking reveal & subtle parallax for Photography & Music frames
   const beyond = document.querySelector('[data-beyond]');
   if (beyond && !reduceMotion.matches) {
