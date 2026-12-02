@@ -214,7 +214,13 @@
   transform: translate3d(var(--x, 0px), var(--y, 0px), 0);
   opacity: var(--o, 0);
   pointer-events: none;
+  contain: layout style;
   will-change: transform, width, height, opacity;
+}
+
+.work-stack .slot:not([data-near]) .slot__ambient {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 .work-stack .slot[data-near] {
@@ -228,6 +234,7 @@
   height: auto;
   aspect-ratio: auto;
   overflow: hidden;
+  contain: layout style paint;
   border-radius: calc(
     var(--radius-card) + (var(--h, 0px) / 2 - var(--radius-card)) * var(--a, 0) * var(--a, 0) * var(--a, 0)
   );

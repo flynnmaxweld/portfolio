@@ -186,7 +186,15 @@
     measure();
     q = target = progress();
     draw();
-    addEventListener("scroll", update, { passive: true });
+    let footNear = false;
+    new IntersectionObserver(
+      (entries) => {
+        footNear = entries[entries.length - 1].isIntersecting;
+        if (footNear) update();
+      },
+      { rootMargin: "35% 0px" }
+    ).observe(foot);
+    addEventListener("scroll", () => { if (footNear || raf) update(); }, { passive: true });
     addEventListener("resize", () => { measure(); q = target = progress(); draw(); });
     reduce.addEventListener("change", update);
     // keyboard users get the whole panel at once

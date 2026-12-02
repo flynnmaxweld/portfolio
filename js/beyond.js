@@ -41,6 +41,7 @@
   const musicFrame = document.querySelector('[data-music-frame]');
   const vinylArt = musicFrame?.querySelector('[data-vinyl-art]');
   const sleeveArt = musicFrame?.querySelector('[data-sleeve-art]');
+  const backdropArt = musicFrame?.querySelector('[data-backdrop-art]');
 
   const tintFromCover = (url) => {
     const request = ++colorRequest;
@@ -62,15 +63,16 @@
         }
         colors.sort((a, b) => b.saturation - a.saturation);
         const pick = (from) => colors[Math.min(from, colors.length - 1)];
-        const pastel = (color) => color ? `rgb(${Math.round(color.r * .35 + 255 * .65)} ${Math.round(color.g * .35 + 255 * .65)} ${Math.round(color.b * .35 + 255 * .65)})` : '#e9d9e4';
         const glow = (color, alpha) => color ? `rgba(${color.r}, ${color.g}, ${color.b}, ${alpha})` : null;
-        dialog.style.setProperty('--glass-a', pastel(pick(0)));
-        dialog.style.setProperty('--glass-b', pastel(pick(Math.floor(colors.length * .65))));
+        const ga = glow(pick(0), 0.42);
+        const gb = glow(pick(Math.floor(colors.length * .65)), 0.24);
+        if (ga) dialog.style.setProperty('--glass-a', ga);
+        if (gb) dialog.style.setProperty('--glass-b', gb);
         if (musicFrame) {
-          const ga = glow(pick(0), 0.48);
-          const gb = glow(pick(Math.floor(colors.length * .65)), 0.3);
-          if (ga) musicFrame.style.setProperty('--music-glow-a', ga);
-          if (gb) musicFrame.style.setProperty('--music-glow-b', gb);
+          const fa = glow(pick(0), 0.48);
+          const fb = glow(pick(Math.floor(colors.length * .65)), 0.3);
+          if (fa) musicFrame.style.setProperty('--music-glow-a', fa);
+          if (fb) musicFrame.style.setProperty('--music-glow-b', fb);
         }
       } catch (_) {
         // The artwork still provides a blurred tint if its server disallows canvas reads.
@@ -97,6 +99,7 @@
     art.src = track.dataset.cover;
     if (vinylArt) vinylArt.src = track.dataset.cover;
     if (sleeveArt) sleeveArt.src = track.dataset.cover;
+    if (backdropArt) backdropArt.src = track.dataset.cover;
     dialog.style.setProperty('--artwork', `url("${track.dataset.cover}")`);
     tintFromCover(track.dataset.cover);
     art.onload = () => art.classList.add('is-in');
@@ -136,42 +139,36 @@
   if (!gallery) return;
   const media = gallery.querySelector('[data-g-media]');
   const count = gallery.querySelector('[data-g-count]');
+  const deviceRow = gallery.querySelector('[data-g-device-row]');
+  const deviceVal = gallery.querySelector('[data-g-device]');
+  const settingsRow = gallery.querySelector('[data-g-settings-row]');
+  const settingsVal = gallery.querySelector('[data-g-settings]');
+  const strip = gallery.querySelector('[data-g-strip]');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Hydrate both 35mm filmstrips dynamically from all photos in [data-source="photography"]
+  // Hydrate Photography cinema crossfade reel dynamically from [data-source="photography"]
   const photoSource = document.querySelector('[data-source="photography"]');
-  const frontTrack = document.querySelector('[data-filmstrip-front]');
-  const backTrack = document.querySelector('[data-filmstrip-back]');
+  const photoReel = document.querySelector('[data-photo-reel]');
   const photoCountBadge = document.querySelector('[data-photo-count]');
-  if (photoSource && frontTrack) {
+  if (photoSource && photoReel) {
     const imgs = [...photoSource.querySelectorAll('li img')];
     if (imgs.length) {
-      if (photoCountBadge) photoCountBadge.textContent = `35MM · ${imgs.length} FRAMES`;
-      const buildCells = (list) => {
-        const frag = document.createDocumentFragment();
-        const doubled = [...list, ...list];
-        doubled.forEach((srcImg) => {
-          const cell = document.createElement('span');
-          cell.className = 'filmstrip__cell';
-          const img = document.createElement('img');
-          img.src = srcImg.getAttribute('src');
-          img.alt = '';
-          img.decoding = 'async';
-          img.loading = 'lazy';
-          if (srcImg.getAttribute('width')) img.width = Number(srcImg.getAttribute('width'));
-          if (srcImg.getAttribute('height')) img.height = Number(srcImg.getAttribute('height'));
-          cell.append(img);
-          frag.append(cell);
-        });
-        return frag;
-      };
-      const frontList = imgs.filter((_, i) => i % 2 === 0 || imgs.length < 4);
-      const backList = imgs.length >= 4 ? imgs.filter((_, i) => i % 2 === 1) : imgs;
-      frontTrack.replaceChildren(buildCells(frontList));
-      frontTrack.style.animationDuration = `${Math.max(24, frontList.length * 4.5)}s`;
-      if (backTrack) {
-        backTrack.replaceChildren(buildCells(backList));
-        backTrack.style.animationDuration = `${Math.max(36, backList.length * 6.5)}s`;
+      if (photoCountBadge) photoCountBadge.textContent = `Analog Archive · ${imgs.length} Frames`;
+      const slots = [...photoReel.querySelectorAll('.photo-reel__img')];
+      if (slots.length >= 2 && imgs.length > 1 && !reduceMotion.matches) {
+        let reelIdx = 0;
+        let activeSlot = 0;
+        slots[0].src = imgs[0].getAttribute('src');
+        slots[1].src = imgs[1].getAttribute('src');
+        setInterval(() => {
+          reelIdx = (reelIdx + 1) % imgs.length;
+          const nextSlot = 1 - activeSlot;
+          const nextImg = slots[nextSlot];
+          nextImg.src = imgs[reelIdx].getAttribute('src');
+          nextImg.classList.add('is-active');
+          slots[activeSlot].classList.remove('is-active');
+          activeSlot = nextSlot;
+        }, 5500);
       }
     }
   }
@@ -183,6 +180,7 @@
     if (frames.length) {
       beyond.classList.add('is-live');
       let bRaf = 0;
+      let beyondNear = false;
       const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
       const updateBeyond = () => {
         bRaf = 0;
@@ -199,10 +197,17 @@
         });
       };
       const onBeyondScroll = () => {
-        if (!bRaf) bRaf = requestAnimationFrame(updateBeyond);
+        if (beyondNear && !bRaf) bRaf = requestAnimationFrame(updateBeyond);
       };
+      new IntersectionObserver(
+        (entries) => {
+          beyondNear = entries[entries.length - 1].isIntersecting;
+          if (beyondNear) onBeyondScroll();
+        },
+        { rootMargin: '30% 0px' }
+      ).observe(beyond);
       window.addEventListener('scroll', onBeyondScroll, { passive: true });
-      window.addEventListener('resize', onBeyondScroll, { passive: true });
+      window.addEventListener('resize', () => { if (beyondNear) onBeyondScroll(); }, { passive: true });
       updateBeyond();
     }
   }
@@ -260,6 +265,26 @@
     }
     media.replaceChildren(image);
     count.textContent = `${String(position + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+    const dev = image.dataset.device || '';
+    const set = image.dataset.settings || '';
+    if (deviceRow && deviceVal) {
+      deviceVal.textContent = dev;
+      deviceRow.hidden = !dev;
+    }
+    if (settingsRow && settingsVal) {
+      settingsVal.textContent = set;
+      settingsRow.hidden = !set;
+    }
+    if (strip) {
+      strip.querySelectorAll('.gallery__thumb').forEach((btn, idx) => {
+        const active = idx === position;
+        btn.setAttribute('aria-current', String(active));
+        if (active) {
+          const targetLeft = btn.offsetLeft - strip.clientWidth / 2 + btn.clientWidth / 2;
+          strip.scrollTo({ left: Math.max(0, targetLeft), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        }
+      });
+    }
   };
 
   const stepGallery = (dir) => {
@@ -281,6 +306,30 @@
     const source = document.querySelector(`[data-source="${button.dataset.galleryOpen}"]`);
     items = [...source.querySelectorAll('li')];
     if (!items.length) return;
+    if (strip) {
+      const frag = document.createDocumentFragment();
+      items.forEach((li, idx) => {
+        const srcImg = li.querySelector('img');
+        if (!srcImg) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'gallery__thumb';
+        btn.setAttribute('aria-label', `View photograph ${idx + 1}`);
+        const img = document.createElement('img');
+        img.src = srcImg.getAttribute('src');
+        img.alt = '';
+        img.decoding = 'async';
+        img.loading = 'lazy';
+        btn.append(img);
+        btn.addEventListener('click', () => {
+          const dir = idx === position ? 0 : idx > position ? 1 : -1;
+          position = idx;
+          showImage(dir);
+        });
+        frag.append(btn);
+      });
+      strip.replaceChildren(frag);
+    }
     position = 0;
     previousFocus = button;
     showImage(0);

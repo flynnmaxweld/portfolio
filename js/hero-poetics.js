@@ -140,10 +140,7 @@
   let width = 0, height = 0, raf = 0, visible = true, contextLost = false;
   let lastT = performance.now(), simTime = 0, lastDrawT = 0;
 
-  // Adaptive quality: "high" | "balanced" | "static"
-  const dbg = gl.getExtension("WEBGL_debug_renderer_info");
-  const renderer = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || "") : "";
-  const isSoftware = /swiftshader|llvmpipe|software|microsoft basic render/i.test(renderer);
+  // Adaptive quality: "high" | "balanced" | "static" (reuses capability check above)
   let quality = (reduce.matches || isSoftware) ? "static" : "high";
   let slowFrames = 0;
 

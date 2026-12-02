@@ -46,7 +46,7 @@
   <div class="dock__blur" aria-hidden="true" data-dock-blur><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <header class="dock" data-dock>
     <div class="dock__identity">
-      <a class="dock__name" href="#top">Flynn Maxwel</a>
+      <a class="dock__name" href="#top">Flynn Maxwel D</a>
       <span class="dock__designation">Design Engineer</span>
     </div>
 
@@ -243,7 +243,8 @@
             <!-- me: the photo comes into focus once it's up (js/about.js) -->
             <figure class="meet__photo" data-portrait>
               <svg class="meet__blob" viewBox="0 0 1200 1500" aria-hidden="true" focusable="false"><path d="M640 300C880 270 1120 430 1150 660C1165 770 1185 830 1190 930C1200 1110 1120 1290 960 1400C780 1520 470 1500 300 1390C120 1270 40 1010 70 800C100 560 380 340 640 300Z"/></svg>
-              <img src="assets/about/me-photo.webp" alt="Flynn Maxwel smiling with crossed arms in front of a red wall" width="900" height="1200" decoding="async">
+              <img src="assets/about/me-photo.webp" alt="Flynn Maxwel D smiling with crossed arms in front of a red wall" width="900" height="1200" decoding="async">
+              <span class="meet__grain" aria-hidden="true"></span>
             </figure>
             <!-- your character, the same one as at the top of the page -->
             <figure class="meet__me" data-story-me>
@@ -252,8 +253,8 @@
             </figure>
           </div>
           <div class="meet__text" data-meet-text>
-            <p class="meet__hey">Hey, I’m Flynn Maxwel.</p>
-            <p>I’m a Computer Science Engineering student. I don’t see computers as machines, but as complex systems shaped by structure and intent.</p>
+            <p class="meet__hey">Hey, I’m <span>Flynn Maxwel D.</span></p>
+            <p class="meet__lead">I’m a Computer Science Engineering student. I don’t see computers as machines, but as complex systems shaped by structure and intent.</p>
             <p>What began as curiosity about what happens beneath the screen grew into a passion for building thoughtful systems that balance performance with human experience.</p>
             <p>During periods of isolation, working with logic and machines gave me clarity and shaped the way I approach technology today. I learn by understanding how things work, building them, testing them, and sometimes breaking them.</p>
           </div>
@@ -305,30 +306,20 @@
           <p class="beyond__line">Outside systems and code, I spend time with photography and getting lost in music—usually exploring something new just to see how it works.</p>
         </header>
 
-        <!-- Photography & Music: two oversized cinematic editorial frames -->
+        <!-- Photography & Music: two pure cinema plates -->
         <div class="bento beyond-frames" data-bento>
           <button class="beyond-frame beyond-frame--photo" type="button" aria-haspopup="dialog" aria-controls="gallery" data-gallery-open="photography" data-gallery-at="0">
             <span class="beyond-frame__stage" aria-hidden="true">
-              <span class="photo-lightleak"></span>
-              <span class="filmstrip filmstrip--back">
-                <span class="filmstrip__track filmstrip__track--slow" data-filmstrip-back>
-                  <span class="filmstrip__cell"><img src="assets/beyond/photography/04.webp" alt="" width="2000" height="1110" decoding="async" loading="lazy"></span>
-                  <span class="filmstrip__cell"><img src="assets/beyond/photography/06.webp" alt="" width="1080" height="1350" decoding="async" loading="lazy"></span>
-                </span>
-              </span>
-              <span class="filmstrip filmstrip--front" data-filmstrip>
-                <span class="filmstrip__track" data-filmstrip-front>
-                  <span class="filmstrip__cell"><img src="assets/beyond/photography/01.webp" alt="" width="1500" height="2000" decoding="async" loading="lazy"></span>
-                  <span class="filmstrip__cell"><img src="assets/beyond/photography/02.webp" alt="" width="1500" height="2000" decoding="async" loading="lazy"></span>
-                </span>
+              <span class="photo-reel" data-photo-reel>
+                <img class="photo-reel__img is-active" src="assets/beyond/photography/01.webp" alt="" width="1500" height="2000" decoding="async">
+                <img class="photo-reel__img" src="assets/beyond/photography/02.webp" alt="" width="1500" height="2000" decoding="async">
               </span>
               <span class="beyond-frame__vignette"></span>
               <span class="beyond-frame__grain"></span>
             </span>
-            <span class="beyond-frame__tag" aria-hidden="true" data-photo-count>35MM · 16 FRAMES</span>
             <span class="beyond-frame__ambient" aria-hidden="true"></span>
             <span class="beyond-frame__meta">
-              <span class="beyond-frame__eyebrow">Analog Archive</span>
+              <span class="beyond-frame__eyebrow" data-photo-count>Analog Archive · 17 Frames</span>
               <span class="beyond-frame__title">Photography</span>
               <span class="beyond-frame__sub">Light, wildlife, and quiet portraits on the road.</span>
             </span>
@@ -337,10 +328,9 @@
 
           <button class="beyond-frame beyond-frame--music" type="button" aria-haspopup="dialog" aria-controls="songs" data-open-songs data-music-frame>
             <span class="beyond-frame__stage" aria-hidden="true">
+              <span class="music-backdrop"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/8d/09/40/8d094092-b044-727d-e498-28865eb953a8/886446953571.jpg/600x600bb.jpg" alt="" width="600" height="600" decoding="async" data-backdrop-art></span>
               <span class="vinyl-room__glow"></span>
-              <span class="vinyl-room__lamp"></span>
               <span class="vinyl-rig">
-                <span class="vinyl-platter"></span>
                 <span class="vinyl-disc">
                   <span class="vinyl-disc__grooves"></span>
                   <span class="vinyl-disc__sheen"></span>
@@ -349,11 +339,6 @@
                   </span>
                   <span class="vinyl-disc__spindle"></span>
                 </span>
-                <span class="vinyl-tonearm">
-                  <span class="vinyl-tonearm__pivot"></span>
-                  <span class="vinyl-tonearm__rod"></span>
-                  <span class="vinyl-tonearm__head"></span>
-                </span>
                 <span class="vinyl-sleeve">
                   <img src="https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/8d/09/40/8d094092-b044-727d-e498-28865eb953a8/886446953571.jpg/600x600bb.jpg" alt="" width="600" height="600" decoding="async" data-sleeve-art>
                 </span>
@@ -361,17 +346,15 @@
               <span class="beyond-frame__vignette"></span>
               <span class="beyond-frame__grain"></span>
             </span>
-            <span class="beyond-frame__tag" aria-hidden="true">33 RPM · 13 TRACKS</span>
             <span class="beyond-frame__ambient" aria-hidden="true"></span>
             <span class="beyond-frame__meta">
-              <span class="beyond-frame__eyebrow">Listening Room</span>
+              <span class="beyond-frame__eyebrow">Listening Room · 13 Tracks</span>
               <span class="beyond-frame__title">On repeat</span>
               <span class="beyond-frame__sub">Songs I can’t skip.</span>
             </span>
             <span class="beyond-frame__arrow" aria-hidden="true">↗</span>
           </button>
-        </div>
-      </div>
+        </div></div>
 
       <!-- the songs on repeat, opened from the record -->
       <dialog class="songs" id="songs" aria-labelledby="repeat-title" data-songs>
@@ -393,7 +376,10 @@
              hidden. Nothing loads until the songs open. -->
         <div class="deck">
           <div class="now" data-now>
-            <div class="now__art"><img alt="" width="640" height="640" decoding="async" data-now-art></div>
+            <div class="now__stage">
+              <div class="now__vinyl" aria-hidden="true"><span class="now__vinyl-label"></span></div>
+              <div class="now__art"><img alt="" width="640" height="640" decoding="async" data-now-art></div>
+            </div>
             <p class="now__song" data-now-song></p>
             <p class="now__artist" data-now-artist></p>
             <div class="now__time" aria-hidden="true">
@@ -432,8 +418,17 @@
 
       <!-- the gallery: one picture at a time, full size, ← → and close -->
       <div class="gallery" id="gallery" role="dialog" aria-modal="true" aria-label="Gallery" hidden data-gallery>
-        <div class="gallery__media" data-g-media></div>
-        <p class="gallery__counter" aria-live="polite" data-g-count></p>
+        <div class="gallery__stage">
+          <div class="gallery__media" data-g-media></div>
+          <aside class="gallery__aside" data-g-aside>
+            <p class="gallery__counter" aria-live="polite" data-g-count></p>
+            <dl class="gallery__exif" data-g-exif>
+              <div data-g-device-row><dt>Device</dt><dd data-g-device></dd></div>
+              <div data-g-settings-row><dt>Settings</dt><dd data-g-settings></dd></div>
+            </dl>
+          </aside>
+        </div>
+        <div class="gallery__strip" data-g-strip></div>
         <button class="gallery__arrow gallery__arrow--prev" type="button" aria-label="Previous" data-g-prev><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M164.24,203.76a6,6,0,1,1-8.48,8.48l-80-80a6,6,0,0,1,0-8.48l80-80a6,6,0,0,1,8.48,8.48L88.49,128Z"/></svg></button>
         <button class="gallery__arrow gallery__arrow--next" type="button" aria-label="Next" data-g-next><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M180.24,132.24l-80,80a6,6,0,0,1-8.48-8.48L167.51,128,91.76,52.24a6,6,0,0,1,8.48-8.48l80,80A6,6,0,0,1,180.24,132.24Z"/></svg></button>
         <button class="gallery__close" type="button" aria-label="Close" data-g-close><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M204.24,195.76a6,6,0,1,1-8.48,8.48L128,136.49,60.24,204.24a6,6,0,0,1-8.48-8.48L119.51,128,51.76,60.24a6,6,0,0,1,8.48-8.48L128,119.51l67.76-67.75a6,6,0,0,1,8.48,8.48L136.49,128Z"/></svg></button>
@@ -454,12 +449,12 @@
         <li><img src="assets/beyond/photography/09.webp" alt="A painted stork in flight, seen through soft green leaves against the sky" width="2000" height="1334"></li>
         <li><img src="assets/beyond/photography/10.webp" alt="Close-up of a tiger's face, looking straight at the camera" width="1080" height="1920"></li>
         <li><img src="assets/beyond/photography/11.webp" alt="A peacock standing tall in front of a dark grey wall" width="1080" height="1920"></li>
-        <li><img src="assets/beyond/photography/12.webp" alt="A white tiger licking its nose as it walks through green brush" width="1080" height="1920"></li>
-        <li><img src="assets/beyond/photography/13.webp" alt="Photograph 13 from the analog archive" width="1500" height="2000"></li>
-        <li><img src="assets/beyond/photography/14.webp" alt="Photograph 14 from the analog archive" width="1500" height="2000"></li>
-        <li><img src="assets/beyond/photography/15.webp" alt="Photograph 15 from the analog archive" width="1500" height="2000"></li>
+        <li><img src="assets/beyond/photography/12.webp" alt="A white tiger licking its nose as it walks through green brush" width="1080" height="1920" data-device="SONY DSC-WX300" data-settings="14.7mm · f/11 · 1/320s · ISO 200"></li>
+        <li><img src="assets/beyond/photography/13.webp" alt="Photograph 13 from the analog archive" width="1500" height="2000" data-device="Samsung SM-G985F" data-settings="28mm · f/2 · 1/33s · ISO 1250"></li>
+        <li><img src="assets/beyond/photography/14.webp" alt="Photograph 14 from the analog archive" width="1500" height="2000" data-device="SONY DSC-WX300" data-settings="86mm · f/6.5 · 1/250s · ISO 400"></li>
+        <li><img src="assets/beyond/photography/15.webp" alt="Photograph 15 from the analog archive" width="1500" height="2000" data-device="SONY DSC-WX300" data-settings="86mm · f/6.5 · 1/250s · ISO 640"></li>
         <li><img src="assets/beyond/photography/16.webp" alt="Photograph 16 from the analog archive" width="1500" height="2000"></li>
-        <li><img src="assets/beyond/photography/DSC01466.JPG" alt="Photograph 17 from the analog archive" width="1500" height="2000"></li>
+        <li><img src="assets/beyond/photography/DSC01466.JPG" alt="Photograph 17 from the analog archive" width="1500" height="2000" data-device="SONY DSC-WX300" data-settings="4.3mm · f/3.5 · 1/30s · ISO 160"></li>
       </ol>
     </section>
 

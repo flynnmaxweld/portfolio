@@ -19,13 +19,15 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const live = root.classList.contains("motion") && !reduce.matches;
 
-  // Notify nav.js when #work is visible
+  // Notify nav.js when #work is visible and gate scroll animation to nearby viewport
+  let workNear = true;
   new IntersectionObserver(
     (entries) => {
-      const visible = entries[entries.length - 1].isIntersecting;
-      document.dispatchEvent(new CustomEvent("work:visible", { detail: visible }));
+      const entry = entries[entries.length - 1];
+      workNear = entry.isIntersecting;
+      document.dispatchEvent(new CustomEvent("work:visible", { detail: entry.isIntersecting }));
     },
-    { threshold: 0.1 }
+    { rootMargin: "40% 0px", threshold: 0.01 }
   ).observe(section);
 
   if (!live) return;
@@ -111,6 +113,8 @@
   }
 
   let shown = 0;
+  const lastNear = new Array(n).fill(null);
+  const lastZ = new Array(n).fill("");
   function place(p) {
     atP = p;
     slots.forEach((li, i) => {
@@ -124,8 +128,16 @@
       st.setProperty("--a", b.a.toFixed(4));
       st.setProperty("--o", b.o.toFixed(4));
       st.setProperty("--peek", b.peek.toFixed(4));
-      li.toggleAttribute("data-near", Math.abs(d) < 1.3);
-      li.style.zIndex = String(10 - Math.round(Math.abs(d) * 2));
+      const isNear = Math.abs(d) < 1.3;
+      if (lastNear[i] !== isNear) {
+        lastNear[i] = isNear;
+        li.toggleAttribute("data-near", isNear);
+      }
+      const z = String(10 - Math.round(Math.abs(d) * 2));
+      if (lastZ[i] !== z) {
+        lastZ[i] = z;
+        li.style.zIndex = z;
+      }
     });
     setCurrent(Math.round(p));
     shown = p;
@@ -137,7 +149,7 @@
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
     last = now;
     const target = progress();
-    const k = 1 - Math.exp(-dt * 7.5);
+    const k = 1 - Math.exp(-dt * 10);
     const next = Math.abs(target - shown) < 0.0005 ? target : shown + (target - shown) * k;
     place(next);
     raf = next === target ? 0 : requestAnimationFrame(frame);
@@ -177,19 +189,21 @@
     addEventListener(ev, stopGlide, { passive: true })
   );
 
+  const coarse = matchMedia("(pointer: coarse)");
   function settle() {
-    if (glide) return;
+    if (glide || coarse.matches) return;
     const raw = rawP();
     if (raw <= 0.02 || raw >= n - 1.02) return;
     const target = Math.round(raw);
     if (Math.abs(raw - target) < 0.004) return;
-    glideTo(scrollY + (target - raw) * G.step, 400 + 360 * Math.abs(target - raw));
+    glideTo(scrollY + (target - raw) * G.step, 420 + 360 * Math.abs(target - raw));
   }
 
   function onScroll() {
+    if (!workNear && !raf) return;
     kick();
     clearTimeout(restTimer);
-    if (!glide) restTimer = setTimeout(settle, 140);
+    if (!glide && !coarse.matches) restTimer = setTimeout(settle, 260);
   }
 
   const offsetFor = (i) => section.getBoundingClientRect().top + scrollY + G.lead + i * G.step;
