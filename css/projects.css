@@ -186,6 +186,9 @@
   grid-column: 1;
   position: relative;
   z-index: 3;
+  opacity: var(--work-head-o, 1);
+  transform: translate3d(0, var(--work-head-y, 0px), 0);
+  will-change: transform, opacity;
 }
 
 .work-stack .work__lane {
@@ -203,6 +206,10 @@
   margin: 0;
   z-index: 2;
   pointer-events: none;
+  opacity: var(--work-stack-o, 1);
+  transform: translate3d(0, var(--work-stack-y, 0px), 0) scale(var(--work-stack-s, 1));
+  transform-origin: 50% 45%;
+  will-change: transform, opacity;
 }
 
 .work-stack .slot {

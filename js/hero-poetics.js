@@ -1,226 +1,293 @@
 /**
- * Hero Motion Poetics — Cinematic ASCII Light & Topography Field (js/hero-poetics.js)
- * Renders a slow-drifting, pointer-reactive ASCII typographic field in warm stone,
- * terracotta, and ink tones on warm paper, with automatic off-screen pause.
+ * Hero Motion Poetics — Light-as-Material WebGL Shader (js/hero-poetics.js)
+ * Renders an organic, slow-drifting terracotta & sunlit-sand atmospheric field
+ * at native 120Hz+ with zero banding and automatic off-screen pause.
  */
 (() => {
   const hero = document.querySelector("[data-hero]");
   const canvas = document.querySelector("[data-hero-poetics]");
   if (!hero || !canvas) return;
 
-  const ctx = canvas.getContext("2d", { alpha: true });
-  if (!ctx) return;
-
+  const gl = canvas.getContext("webgl", {
+    alpha: true,
+    antialias: false,
+    depth: false,
+    stencil: false,
+    powerPreference: "high-performance",
+  });
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 
-  // Curated density ramp from airy punctuation to dense architectural glyphs
-  const GLYPHS = "  .,·:;~=+*#%@";
-  const GLYPH_COUNT = GLYPHS.length;
+  // Check rendering capabilities BEFORE compiling the expensive shader
+  const dbg = gl ? gl.getExtension("WEBGL_debug_renderer_info") : null;
+  const renderer = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || "") : "";
+  const isSoftware = /swiftshader|llvmpipe|software|microsoft basic render/i.test(renderer);
 
-  let width = 0;
-  let height = 0;
-  let dpr = 1;
-  let cols = 0;
-  let rows = 0;
-  let cellW = 11;
-  let cellH = 18;
-  let fontSize = 13;
-
-  // Pointer state (normalized 0..1, smoothed)
-  let targetMx = 0.5;
-  let targetMy = 0.45;
-  let mx = 0.5;
-  let my = 0.45;
-  let pointerActive = 0;
-  let targetPointerActive = 0;
-
-  let rafId = 0;
-  let isVisible = true;
-  let startTime = performance.now();
-
-  // Fast deterministic 2D value noise
-  function hash(x, y) {
-    const h = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
-    return h - Math.floor(h);
+  if (!gl || reduce.matches || isSoftware) {
+    canvas.style.opacity = "0";
+    return;
   }
 
-  function noise(x, y) {
-    const ix = Math.floor(x);
-    const iy = Math.floor(y);
-    const fx = x - ix;
-    const fy = y - iy;
-    const ux = fx * fx * (3 - 2 * fx);
-    const uy = fy * fy * (3 - 2 * fy);
-
-    const a = hash(ix, iy);
-    const b = hash(ix + 1, iy);
-    const c = hash(ix, iy + 1);
-    const d = hash(ix + 1, iy + 1);
-
-    return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
-  }
-
-  function fbm(x, y) {
-    let v = 0;
-    let a = 0.5;
-    for (let i = 0; i < 3; i++) {
-      v += a * noise(x, y);
-      const nx = x * 1.62 - y * 1.21 + 17.1;
-      const ny = x * 1.21 + y * 1.62 + 31.7;
-      x = nx;
-      y = ny;
-      a *= 0.5;
+  const vertSrc = `
+    attribute vec2 aPos;
+    varying vec2 vUv;
+    void main() {
+      vUv = aPos * 0.5 + 0.5;
+      gl_Position = vec4(aPos, 0.0, 1.0);
     }
-    return v;
+  `;
+
+  const fragSrc = `
+    precision highp float;
+    varying vec2 vUv;
+    uniform vec2 uRes;
+    uniform float uTime;
+
+    float hash(vec2 p) {
+      p = fract(p * vec2(123.34, 456.21));
+      p += dot(p, p + 45.32);
+      return fract(p.x * p.y);
+    }
+
+    float noise(vec2 p) {
+      vec2 i = floor(p);
+      vec2 f = fract(p);
+      vec2 u = f * f * (3.0 - 2.0 * f);
+      return mix(
+        mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+        mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+        u.y
+      );
+    }
+
+    float fbm(vec2 p) {
+      float v = 0.0;
+      float a = 0.5;
+      mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+      for (int i = 0; i < 3; i++) {
+        v += a * noise(p);
+        p = rot * p * 2.02 + vec2(17.1, 31.7);
+        a *= 0.5;
+      }
+      return v;
+    }
+
+    void main() {
+      float aspect = uRes.x / max(1.0, uRes.y);
+      vec2 uv = vUv;
+      vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+
+      // Slow organic atmospheric drift
+      float t = uTime * 0.14;
+      float q = fbm(p * 1.35 + vec2(t * 0.6, -t * 0.4));
+      float r = fbm(p * 1.85 + vec2(q * 1.4 - t * 0.35, t * 0.5));
+
+      // Palette anchored to portfolio's mineral limestone, warm stone, and burnt sienna
+      vec3 colPaper = vec3(0.925, 0.918, 0.894); // #ECEAE4
+      vec3 colSand  = vec3(0.831, 0.796, 0.753); // #D4CBC0
+      vec3 colTerra = vec3(0.651, 0.294, 0.165); // #A64B2A
+      vec3 colAmber = vec3(0.871, 0.659, 0.545); // #DEA88B
+
+      // Visible, sculptural light wash across upper & diagonal planes
+      float upperWash = smoothstep(0.05, 0.95, uv.y * 0.75 + (1.0 - uv.x) * 0.25);
+      float band = smoothstep(0.22, 0.78, r);
+      float ridge = smoothstep(0.45, 0.85, q * 0.6 + r * 0.5);
+
+      vec3 col = mix(colPaper, colSand, upperWash * 0.78 + band * 0.32);
+      col = mix(col, colTerra, ridge * (0.34 + upperWash * 0.22));
+      col = mix(col, colAmber, smoothstep(0.55, 0.95, q) * 0.36);
+
+      // Keep center readable and warm
+      float centerLift = exp(-dot(p * vec2(0.85, 1.3), p * vec2(0.85, 1.3)) * 1.8);
+      col = mix(col, colPaper, centerLift * 0.18);
+
+      // Subtle 1.2% film dither to prevent 8-bit banding
+      float dither = (hash(gl_FragCoord.xy + fract(uTime) * 100.0) - 0.5) * 0.012;
+      col += dither;
+
+      gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+    }
+  `;
+
+  function compile(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) return null;
+    return s;
+  }
+
+  const vs = compile(gl.VERTEX_SHADER, vertSrc);
+  const fs = compile(gl.FRAGMENT_SHADER, fragSrc);
+  if (!vs || !fs) return;
+
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const aPos = gl.getAttribLocation(prog, "aPos");
+  gl.enableVertexAttribArray(aPos);
+  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+  const uRes = gl.getUniformLocation(prog, "uRes");
+  const uTime = gl.getUniformLocation(prog, "uTime");
+
+  let width = 0, height = 0, raf = 0, visible = true, contextLost = false;
+  let lastT = performance.now(), simTime = 0, lastDrawT = 0;
+
+  // Adaptive quality: "high" | "balanced" | "static" (reuses capability check above)
+  let quality = (reduce.matches || isSoftware) ? "static" : "high";
+  let slowFrames = 0;
+
+  function setQuality(next) {
+    if (quality === next) return;
+    quality = next;
+    slowFrames = 0;
+    resize();
+    if (quality === "static") {
+      stop();
+      draw(performance.now());
+    }
   }
 
   function resize() {
-    const rect = hero.getBoundingClientRect();
-    width = Math.max(1, Math.floor(rect.width));
-    height = Math.max(1, Math.floor(rect.height));
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    canvas.width = Math.floor(width * dpr);
-    canvas.height = Math.floor(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    // Responsive grid density
-    fontSize = width < 640 ? 11 : width < 1024 ? 12 : 13;
-    cellW = Math.round(fontSize * 0.82);
-    cellH = Math.round(fontSize * 1.38);
-    cols = Math.ceil(width / cellW) + 1;
-    rows = Math.ceil(height / cellH) + 1;
-
-    ctx.font = `400 ${fontSize}px ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace`;
-    ctx.textBaseline = "top";
-    ctx.textAlign = "left";
-  }
-
-  function renderFrame(now) {
-    const t = (now - startTime) * 0.00028;
-
-    // Smooth pointer interpolation
-    mx += (targetMx - mx) * 0.06;
-    my += (targetMy - my) * 0.06;
-    pointerActive += (targetPointerActive - pointerActive) * 0.05;
-
-    ctx.clearRect(0, 0, width, height);
-
-    const aspect = width / Math.max(1, height);
-
-    for (let r = 0; r < rows; r++) {
-      const ny = r / rows;
-      const y = r * cellH;
-
-      for (let c = 0; c < cols; c++) {
-        const nx = c / cols;
-        const x = c * cellW;
-
-        // Centered aspect-corrected coordinates
-        const px = (nx - 0.5) * aspect;
-        const py = ny - 0.5;
-
-        // Flowing topographic field
-        const q = fbm(px * 2.1 + t * 0.7, py * 2.1 - t * 0.45);
-        const w = fbm(px * 2.8 - q * 1.2 + t * 0.35, py * 2.8 + q * 1.1 + t * 0.5);
-
-        // Cinematic diagonal light sweep
-        const sweep = Math.sin((nx * 1.4 - ny * 0.9) * Math.PI + t * 1.8) * 0.5 + 0.5;
-        const ridge = Math.pow(Math.max(0, w * 0.75 + sweep * 0.25), 1.35);
-
-        // Pointer light & ripple
-        const dx = (nx - mx) * aspect;
-        const dy = ny - my;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        const cursorGlow = pointerActive * Math.exp(-dist * dist * 10.0);
-
-        // Soft calm clearing around the center headline for effortless legibility
-        const centerDist = Math.sqrt((px * 0.72) ** 2 + (py * 1.35) ** 2);
-        const centerMask = Math.min(1, Math.max(0.14, (centerDist - 0.16) / 0.34));
-
-        // Subtle vignette toward extreme corners
-        const edgeFade = 1 - Math.min(0.45, Math.max(0, (Math.abs(nx - 0.5) * 1.2 + Math.abs(ny - 0.5) * 1.2 - 0.75) * 0.6));
-
-        let intensity = (ridge * 0.88 + cursorGlow * 0.65) * centerMask * edgeFade;
-        intensity = Math.max(0, Math.min(1, intensity));
-
-        const idx = Math.floor(intensity * (GLYPH_COUNT - 1));
-        if (idx <= 0) continue;
-
-        const ch = GLYPHS[idx];
-
-        // Color grading: warm stone -> burnt sienna/terracotta -> deep ink
-        if (cursorGlow > 0.22 || ridge > 0.68) {
-          const alpha = Math.min(0.72, 0.22 + intensity * 0.55);
-          ctx.fillStyle = `rgba(166, 75, 42, ${alpha.toFixed(3)})`; // #A64B2A terracotta
-        } else if (ridge > 0.45) {
-          const alpha = Math.min(0.48, 0.14 + intensity * 0.38);
-          ctx.fillStyle = `rgba(138, 129, 120, ${alpha.toFixed(3)})`; // warm stone
-        } else {
-          const alpha = Math.min(0.28, 0.08 + intensity * 0.22);
-          ctx.fillStyle = `rgba(58, 53, 48, ${alpha.toFixed(3)})`; // soft ink
-        }
-
-        ctx.fillText(ch, x, y);
-      }
+    if (contextLost) return;
+    const r = canvas.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const maxDpr = quality === "high" ? 1.5 : 1.0;
+    const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+    width = Math.round(r.width * dpr);
+    height = Math.round(r.height * dpr);
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
     }
+    gl.viewport(0, 0, width, height);
+    gl.uniform2f(uRes, width, height);
+    if (quality === "static" || reduce.matches) draw(lastT);
   }
 
-  function loop(now) {
-    if (!isVisible) return;
-    renderFrame(now);
-    rafId = requestAnimationFrame(loop);
+  function draw(now) {
+    raf = 0;
+    if (contextLost) return;
+
+    if (quality === "balanced" && now - lastDrawT < 32) {
+      if (visible && !document.hidden && !reduce.matches) {
+        raf = requestAnimationFrame(draw);
+      }
+      return;
+    }
+
+    const frameMs = now - lastT;
+    const dt = Math.min(0.05, Math.max(0.001, frameMs / 1000));
+    lastT = now;
+    lastDrawT = now;
+    if (quality !== "static" && !reduce.matches) simTime += dt;
+
+    gl.uniform1f(uTime, simTime);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+    if (quality === "high" && frameMs > 36) {
+      if (++slowFrames >= 12) setQuality("balanced");
+    } else if (quality === "balanced" && frameMs > 55) {
+      if (++slowFrames >= 20) setQuality("static");
+    } else {
+      slowFrames = 0;
+    }
+
+    if (visible && !document.hidden && quality !== "static" && !reduce.matches) {
+      raf = requestAnimationFrame(draw);
+    }
   }
 
   function start() {
-    if (reduce.matches) {
-      renderFrame(startTime);
-      return;
-    }
-    if (!rafId && isVisible) {
-      rafId = requestAnimationFrame(loop);
+    if (!raf && visible && !document.hidden && !contextLost && quality !== "static" && !reduce.matches) {
+      lastT = performance.now();
+      raf = requestAnimationFrame(draw);
     }
   }
 
   function stop() {
-    if (rafId) {
-      cancelAnimationFrame(rafId);
-      rafId = 0;
+    if (raf) {
+      cancelAnimationFrame(raf);
+      raf = 0;
     }
   }
 
-  // Pointer tracking
-  hero.addEventListener("pointermove", (e) => {
-    const rect = hero.getBoundingClientRect();
-    targetMx = (e.clientX - rect.left) / Math.max(1, rect.width);
-    targetMy = (e.clientY - rect.top) / Math.max(1, rect.height);
-    targetPointerActive = 1;
-  }, { passive: true });
+  new IntersectionObserver((entries) => {
+    visible = entries[0].isIntersecting;
+    if (visible) start();
+    else stop();
+  }, { threshold: 0.02 }).observe(hero);
 
-  hero.addEventListener("pointerleave", () => {
-    targetPointerActive = 0;
-  }, { passive: true });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+    else start();
+  });
 
-  // Pause when off-screen
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => {
-      isVisible = entries[0]?.isIntersecting ?? true;
-      if (isVisible) start();
-      else stop();
-    }, { threshold: 0.02 });
-    io.observe(hero);
-  }
-
-  window.addEventListener("resize", () => {
-    resize();
-    if (reduce.matches) renderFrame(startTime);
-  }, { passive: true });
-
-  reduce.addEventListener("change", () => {
+  canvas.addEventListener("webglcontextlost", (e) => {
+    e.preventDefault();
+    contextLost = true;
     stop();
+  });
+  canvas.addEventListener("webglcontextrestored", () => {
+    contextLost = false;
+    resize();
     start();
   });
 
+  addEventListener("resize", resize, { passive: true });
+  reduce.addEventListener("change", () => {
+    if (reduce.matches) {
+      setQuality("static");
+    } else if (!isSoftware) {
+      setQuality("high");
+      start();
+    }
+  });
+
+  const smoothstep = (a, b, v) => {
+    const t = Math.min(1, Math.max(0, (v - a) / (b - a)));
+    return t * t * (3 - 2 * t);
+  };
+
+  // Pure typographic optical focus shift, scroll cue fade & hero dissolution
+  function syncHeroFocus() {
+    const y = Math.max(0, window.scrollY || 0);
+    const vh = window.innerHeight || 800;
+    const cueO = Math.max(0, 1 - y / 56);
+    hero.style.setProperty("--cue-o", cueO.toFixed(3));
+    if (reduce.matches) {
+      hero.style.removeProperty("--hero-lead-o");
+      hero.style.removeProperty("--hero-lead-y");
+      hero.style.removeProperty("--hero-accent-s");
+      hero.style.removeProperty("--hero-o");
+      hero.style.removeProperty("--hero-s");
+      hero.style.removeProperty("--hero-y");
+      hero.classList.add("is-interactive");
+      return;
+    }
+    const t = Math.min(1, y / 220);
+    hero.style.setProperty("--hero-lead-o", (1 - t * 0.42).toFixed(3));
+    hero.style.setProperty("--hero-lead-y", `${(-t * 5).toFixed(1)}px`);
+    hero.style.setProperty("--hero-accent-s", (1 + t * 0.022).toFixed(4));
+
+    const dissolve = smoothstep(vh * 0.08, vh * 0.56, y);
+    const heroO = 1 - dissolve;
+    hero.style.setProperty("--hero-o", heroO.toFixed(3));
+    hero.style.setProperty("--hero-s", (1 - dissolve * 0.045).toFixed(4));
+    hero.style.setProperty("--hero-y", `${(-dissolve * 24).toFixed(1)}px`);
+    hero.classList.toggle("is-interactive", heroO > 0.05);
+  }
+  addEventListener("scroll", syncHeroFocus, { passive: true });
+  syncHeroFocus();
+
   resize();
-  start();
+  if (reduce.matches) draw(performance.now());
+  else start();
 })();

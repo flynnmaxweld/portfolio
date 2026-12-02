@@ -395,11 +395,11 @@
   width: 1.08em;
   margin: 0 0.16em 0 0.04em;
 }
-.kit.is-live .chip > * { opacity: 0; transform: scale(0.6); }
+.kit.is-live .chip > * { opacity: 0; transform: scale(0.92); }
 .kit.is-live .chip.is-in > * {
   opacity: 1;
   transform: none;
-  transition: opacity 0.2s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
 /* a logo on its way, in a cursor's hand */
 .kit__fly {
@@ -1118,6 +1118,9 @@ html:has(.songs[open]) { overflow: hidden; }
 }
 
 /* ---------- the gallery: full cinematic exhibition with adaptive ambient light ---------- */
+@property --amb-a { syntax: '<color>'; inherits: true; initial-value: rgba(182, 106, 75, 0.26); }
+@property --amb-b { syntax: '<color>'; inherits: true; initial-value: rgba(216, 200, 180, 0.14); }
+
 .gallery {
   --amb-a: rgba(182, 106, 75, 0.26);
   --amb-b: rgba(216, 200, 180, 0.14);
@@ -1127,22 +1130,23 @@ html:has(.songs[open]) { overflow: hidden; }
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: rgba(14, 13, 11, 0.92);
-  -webkit-backdrop-filter: blur(24px) saturate(1.1);
-  backdrop-filter: blur(24px) saturate(1.1);
+  background: rgba(12, 11, 10, 0.92);
+  -webkit-backdrop-filter: blur(28px) saturate(1.15);
+  backdrop-filter: blur(28px) saturate(1.15);
+  transition: --amb-a 0.9s ease, --amb-b 0.9s ease;
   touch-action: none;
 }
 .gallery::before {
   content: "";
   position: absolute;
-  inset: -12%;
+  inset: -16%;
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(52% 48% at 50% 48%, var(--amb-a), transparent 72%),
-    radial-gradient(64% 58% at 50% 52%, var(--amb-b), transparent 78%);
-  filter: blur(42px);
-  opacity: 0.9;
+    radial-gradient(58% 52% at 48% 46%, var(--amb-a), transparent 72%),
+    radial-gradient(72% 64% at 54% 56%, var(--amb-b), transparent 78%);
+  filter: blur(52px) saturate(1.35);
+  opacity: 0.95;
   transition: opacity 0.5s ease;
 }
 .gallery[hidden] { display: none; }

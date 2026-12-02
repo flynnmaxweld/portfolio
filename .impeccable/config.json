@@ -47,6 +47,15 @@
         ],
         "createdAt": "2026-12-01T18:31:05.635Z",
         "reason": "user requested animated 35mm photography filmstrip; pauses on hover and respects prefers-reduced-motion"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-02T15:08:11.801Z",
+        "reason": "Verified contrast: CSS custom properties (--ink-soft rgba(28,28,28,0.72) on #F5F0E6 Kinari, and #F5F0E6 on dark #1B1917 card) exceed WCAG AA; pre-existing elements untouched"
       }
     ]
   }

@@ -1,5 +1,15 @@
-@property --glass-a { syntax: '<color>'; inherits: false; initial-value: rgba(166, 75, 42, 0.32); }
-@property --glass-b { syntax: '<color>'; inherits: false; initial-value: rgba(212, 203, 192, 0.14); }
+@property --glass-a {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: rgba(166, 75, 42, 0.32);
+}
+@property --glass-c { syntax: '<color>'; inherits: false; initial-value: rgba(166, 75, 42, 0.16); }
+
+@property --glass-b {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: rgba(212, 203, 192, 0.14);
+}
 
 .songs {
   --cream: #ECEAE4;
@@ -18,7 +28,7 @@
   box-shadow:
     0 44px 104px -20px rgba(0, 0, 0, 0.85),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transition: --glass-a 1s ease, --glass-b 1s ease;
+  transition: --glass-a 1s ease, --glass-b 1s ease, --glass-c 1s ease;
   font-family: var(--text);
   isolation: isolate;
 }
@@ -32,10 +42,26 @@
   background-image: var(--artwork, none);
   background-size: cover;
   background-position: center;
-  filter: blur(56px) saturate(1.3) brightness(0.42);
-  opacity: 0.72;
-  transition: background-image 0.8s ease;
+  filter: blur(48px) saturate(1.55) brightness(0.62);
+  opacity: 0.92;
+  transition: background-image 0.8s ease, opacity 0.8s ease;
   pointer-events: none;
+}
+
+.songs.is-playing::before {
+  animation: ambient-breathe 14s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-breathe {
+  0% {
+    transform: scale(1.02) rotate(0deg);
+    opacity: 0.68;
+  }
+
+  100% {
+    transform: scale(1.1) rotate(3deg);
+    opacity: 0.88;
+  }
 }
 
 .songs::after {
@@ -45,11 +71,15 @@
   z-index: -1;
   background:
     radial-gradient(64% 58% at 14% 16%, var(--glass-a), transparent 68%),
-    linear-gradient(125deg, rgba(16, 14, 12, 0.62) 0%, rgba(12, 10, 9, 0.88) 100%);
+    radial-gradient(58% 54% at 86% 24%, var(--glass-b), transparent 66%),
+    radial-gradient(62% 52% at 52% 92%, var(--glass-c), transparent 68%),
+    linear-gradient(125deg, rgba(16, 14, 12, 0.32) 0%, rgba(12, 10, 9, 0.64) 100%);
   pointer-events: none;
 }
 
-.songs:focus { outline: none; }
+.songs:focus {
+  outline: none;
+}
 
 .songs::backdrop {
   background: rgba(8, 7, 6, 0.82);
@@ -57,8 +87,16 @@
   backdrop-filter: blur(26px);
 }
 
-.songs[open] { animation: songs-enter .42s var(--ease-out); }
-@keyframes songs-enter { from { opacity: 0; transform: translateY(14px) scale(.985); } }
+.songs[open] {
+  animation: songs-enter .42s var(--ease-out);
+}
+
+@keyframes songs-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(.985);
+  }
+}
 
 .songs__eyebrow {
   display: block;
@@ -67,7 +105,7 @@
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #D98666;
+  color: color-mix(in srgb, var(--music-accent) 78%, white);
 }
 
 .songs .repeat__title {
@@ -98,12 +136,20 @@
 }
 
 .songs__close:hover {
-  background: var(--terra);
-  border-color: var(--terra);
+  background: var(--music-accent);
+  border-color: var(--music-accent);
 }
 
-.songs__close .icon { width: 16px; height: 16px; }
-.songs button:focus-visible, .songs .repeat__list:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; }
+.songs__close .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.songs button:focus-visible,
+.songs .repeat__list:focus-visible {
+  outline: 2px solid var(--music-accent);
+  outline-offset: 2px;
+}
 
 .songs .deck {
   display: grid;
@@ -137,7 +183,7 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background:
-    radial-gradient(circle, #141210 0 6%, var(--terra) 6.5% 23%, transparent 23.5%),
+    radial-gradient(circle, #141210 0 6%, var(--music-accent) 6.5% 23%, transparent 23.5%),
     repeating-radial-gradient(circle, #22201D 0 1px, #121110 1px 3px);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72);
   animation: now-vinyl-spin 10s linear infinite;
@@ -151,7 +197,9 @@
 }
 
 @keyframes now-vinyl-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .songs .now__art {
@@ -208,7 +256,7 @@
 
 .songs .now__fill,
 .songs .now__fill::after {
-  background: var(--terra);
+  background: var(--music-accent);
 }
 
 .songs .now__fill::after {
@@ -241,11 +289,28 @@
   mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 24px), transparent 100%);
 }
 
-.songs .repeat__list::-webkit-scrollbar { display: none; }
-.songs .repeat__list li { counter-increment: track; border-bottom: 1px solid rgba(236, 234, 228, 0.06); }
-.songs .repeat__list li:last-child { border-bottom: 0; }
-.songs .repeat__list:focus { outline: none; }
-.songs .repeat__list:focus-visible { outline: 2px solid var(--terra); outline-offset: -2px; border-radius: 8px; }
+.songs .repeat__list::-webkit-scrollbar {
+  display: none;
+}
+
+.songs .repeat__list li {
+  counter-increment: track;
+  border-bottom: 1px solid rgba(236, 234, 228, 0.06);
+}
+
+.songs .repeat__list li:last-child {
+  border-bottom: 0;
+}
+
+.songs .repeat__list:focus {
+  outline: none;
+}
+
+.songs .repeat__list:focus-visible {
+  outline: 2px solid var(--music-accent);
+  outline-offset: -2px;
+  border-radius: 8px;
+}
 
 .songs .track__btn {
   display: grid;
@@ -273,7 +338,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-.songs .track__art { display: none; }
+.songs .track__art {
+  display: none;
+}
 
 .songs .track__song {
   grid-column: 2;
@@ -308,12 +375,20 @@
 .songs .track__btn[aria-current='true'] {
   color: var(--cream);
   background: rgba(236, 234, 228, 0.06);
-  border-left-color: var(--terra);
+  border-left-color: var(--music-accent);
 }
 
-.songs .track__btn[aria-current='true']::before { color: #D98666; }
-.songs .track__eq { grid-area: 1 / 3 / 3 / 4; }
-.songs .track__eq i { background: var(--terra); }
+.songs .track__btn[aria-current='true']::before {
+  color: color-mix(in srgb, var(--music-accent) 78%, white);
+}
+
+.songs .track__eq {
+  grid-area: 1 / 3 / 3 / 4;
+}
+
+.songs .track__eq i {
+  background: var(--music-accent);
+}
 
 .songs .deck__controls {
   flex: none;
@@ -333,29 +408,75 @@
   transition: background .2s, transform .2s;
 }
 
-.songs .deck__btn:hover { background: rgba(236, 234, 228, 0.08); }
-.songs .deck__btn:active { transform: scale(.92); }
+.songs .deck__btn:hover {
+  background: rgba(236, 234, 228, 0.08);
+}
+
+.songs .deck__btn:active {
+  transform: scale(.92);
+}
 
 .songs .deck__btn--play {
   width: 50px;
   height: 50px;
   color: var(--cream);
-  background: var(--terra);
+  background: var(--music-accent);
   box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6);
 }
 
-.songs .deck__btn--play:hover { background: var(--terra-deep); }
-.songs .deck__btn:disabled, .songs .track__btn:disabled { opacity: .42; cursor: not-allowed; }
-.songs .songs__status { margin: 6px 8px 0; color: #E89578; font-size: 12px; line-height: 1.3; text-align: center; }
-.songs .songs__status[hidden] { display: none; }
-.songs .repeat__link { color: var(--cream); }
+.songs .deck__btn--play:hover {
+  background: color-mix(in srgb, var(--music-accent) 78%, black);
+}
+
+.songs .deck__btn:disabled,
+.songs .track__btn:disabled {
+  opacity: .42;
+  cursor: not-allowed;
+}
+
+.songs .songs__status {
+  margin: 6px 8px 0;
+  color: #E89578;
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.songs .songs__status[hidden] {
+  display: none;
+}
+
+.songs .repeat__link {
+  color: var(--cream);
+}
 
 @media (max-width: 700px) {
-  .songs { width: min(450px, calc(100vw - 20px)); padding: 22px 18px 18px; border-radius: 16px; }
-  .songs__eyebrow { padding-right: 48px; }
-  .songs .repeat__title { margin-bottom: 14px; }
-  .songs__close { top: 16px; right: 16px; }
-  .songs .deck { display: flex; flex-direction: column; gap: 12px; height: min(610px, calc(100svh - 120px)); }
+  .songs {
+    width: min(450px, calc(100vw - 20px));
+    padding: 22px 18px 18px;
+    border-radius: 16px;
+  }
+
+  .songs__eyebrow {
+    padding-right: 48px;
+  }
+
+  .songs .repeat__title {
+    margin-bottom: 14px;
+  }
+
+  .songs__close {
+    top: 16px;
+    right: 16px;
+  }
+
+  .songs .deck {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: min(610px, calc(100svh - 120px));
+  }
+
   .songs .now {
     display: grid;
     grid-template-columns: 88px minmax(0, 1fr);
@@ -365,24 +486,80 @@
     border-right: 0;
     border-bottom: 1px solid var(--rule);
   }
-  .songs .now__stage { grid-area: 1 / 1 / 3 / 2; width: 80px; }
-  .songs .now__vinyl { right: -16%; }
-  .songs .now__art { border-radius: 6px; }
-  .songs .now__song { grid-area: 1 / 2; align-self: end; margin: 0; font-size: 20px; }
-  .songs .now__artist { grid-area: 2 / 2; align-self: start; }
-  .songs .now__time { grid-area: 3 / 1 / 4 / 3; margin-top: 14px; padding-top: 0; }
-  .songs .deck__side { flex: 1; }
-  .songs .track__btn { min-height: 54px; }
-  .songs .deck__controls { padding-top: 10px; }
+
+  .songs .now__stage {
+    grid-area: 1 / 1 / 3 / 2;
+    width: 80px;
+  }
+
+  .songs .now__vinyl {
+    right: -16%;
+  }
+
+  .songs .now__art {
+    border-radius: 6px;
+  }
+
+  .songs .now__song {
+    grid-area: 1 / 2;
+    align-self: end;
+    margin: 0;
+    font-size: 20px;
+  }
+
+  .songs .now__artist {
+    grid-area: 2 / 2;
+    align-self: start;
+  }
+
+  .songs .now__time {
+    grid-area: 3 / 1 / 4 / 3;
+    margin-top: 14px;
+    padding-top: 0;
+  }
+
+  .songs .deck__side {
+    flex: 1;
+  }
+
+  .songs .track__btn {
+    min-height: 54px;
+  }
+
+  .songs .deck__controls {
+    padding-top: 10px;
+  }
 }
 
 @media (max-height: 620px) and (min-width: 701px) {
-  .songs { padding-top: 20px; padding-bottom: 20px; }
-  .songs .deck { height: calc(100svh - 125px); }
-  .songs .now__stage { width: min(100%, calc(100svh - 290px)); }
+  .songs {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .songs .deck {
+    height: calc(100svh - 125px);
+  }
+
+  .songs .now__stage {
+    width: min(100%, calc(100svh - 290px));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .songs, .songs .now__art img, .songs .track__btn, .songs .deck__btn, .songs .now__vinyl { transition: none; }
-  .songs[open], .songs.is-playing .track__eq i, .songs.is-playing .now__vinyl { animation: none; }
+
+  .songs,
+  .songs .now__art img,
+  .songs .track__btn,
+  .songs .deck__btn,
+  .songs .now__vinyl {
+    transition: none;
+  }
+
+  .songs[open],
+  .songs.is-playing::before,
+  .songs.is-playing .track__eq i,
+  .songs.is-playing .now__vinyl {
+    animation: none;
+  }
 }

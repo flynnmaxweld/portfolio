@@ -20,16 +20,19 @@
   });
   const groups = [[0, 3, 6], [1, 4], [2, 5]];
   const starts = [0, 220, 440];
-  const travel = 620, hold = 140, leave = 320, step = travel + hold + leave;
+  const travel = 720, hold = 150, leave = 380, step = travel + hold + leave;
   let started = false, start = 0, frame = 0;
   const clamp = x => Math.max(0, Math.min(1, x));
-  const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+  const ease = x => {
+    const t = clamp(x);
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  };
   const mix = (a, b, t) => a + (b - a) * t;
   const origin = (index, width, height) => [
     [-58, height * .42], [width + 48, height * .2], [width * .57, height + 50]
   ][index];
   const position = (element, x, y) => {
-    element.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    element.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
   };
 
   let bounds = { left: 0, top: 0, width: 1, height: 1 };

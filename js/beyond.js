@@ -43,7 +43,33 @@
   const sleeveArt = musicFrame?.querySelector('[data-sleeve-art]');
   const backdropArt = musicFrame?.querySelector('[data-backdrop-art]');
 
-  const tintFromCover = (url) => {
+  const TRACK_PALETTES = {
+    '1341233472': [[214, 152, 92], [166, 88, 52], [112, 64, 48]],   // All Out of Love
+    '1286900030': [[64, 196, 188], [218, 86, 148], [88, 92, 196]],  // Lost in the Wild
+    '1515463768': [[212, 68, 58], [228, 174, 76], [96, 44, 44]],    // Saitama Theme
+    '1754219314': [[196, 126, 78], [148, 96, 68], [218, 186, 142]], // Ho Hey
+    '914556575':  [[78, 132, 206], [168, 184, 212], [48, 74, 128]], // Where Do Broken Hearts Go
+    '1262456924': [[164, 92, 214], [228, 112, 98], [62, 74, 148]],  // Need Somebody
+    '1573372885': [[186, 164, 126], [118, 142, 112], [142, 112, 88]], // Beige
+    '1441846933': [[56, 188, 204], [232, 126, 74], [48, 98, 128]],  // Wonderlust
+    '1384019299': [[214, 62, 72], [234, 132, 68], [92, 36, 44]],    // Ashes
+  };
+
+  const applyPalette = (c1, c2, c3) => {
+    const glow = (c, a) => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
+    dialog.style.setProperty('--glass-a', glow(c1, 0.48));
+    dialog.style.setProperty('--glass-b', glow(c2, 0.34));
+    dialog.style.setProperty('--glass-c', glow(c3, 0.28));
+    dialog.style.setProperty('--music-accent', `rgb(${c1[0]}, ${c1[1]}, ${c1[2]})`);
+    if (musicFrame) {
+      musicFrame.style.setProperty('--music-glow-a', glow(c1, 0.48));
+      musicFrame.style.setProperty('--music-glow-b', glow(c2, 0.32));
+    }
+  };
+
+  const tintFromCover = (url, songId) => {
+    const fallback = TRACK_PALETTES[songId];
+    if (fallback) applyPalette(fallback[0], fallback[1], fallback[2]);
     const request = ++colorRequest;
     const image = new Image();
     image.crossOrigin = 'anonymous';
@@ -62,18 +88,11 @@
           if (saturation > 24 && (r + g + b) > 125 && (r + g + b) < 680) colors.push({ r, g, b, saturation });
         }
         colors.sort((a, b) => b.saturation - a.saturation);
-        const pick = (from) => colors[Math.min(from, colors.length - 1)];
-        const glow = (color, alpha) => color ? `rgba(${color.r}, ${color.g}, ${color.b}, ${alpha})` : null;
-        const ga = glow(pick(0), 0.42);
-        const gb = glow(pick(Math.floor(colors.length * .65)), 0.24);
-        if (ga) dialog.style.setProperty('--glass-a', ga);
-        if (gb) dialog.style.setProperty('--glass-b', gb);
-        if (musicFrame) {
-          const fa = glow(pick(0), 0.48);
-          const fb = glow(pick(Math.floor(colors.length * .65)), 0.3);
-          if (fa) musicFrame.style.setProperty('--music-glow-a', fa);
-          if (fb) musicFrame.style.setProperty('--music-glow-b', fb);
-        }
+        const dist = (a, b) => Math.hypot(a.r - b.r, a.g - b.g, a.b - b.b);
+        const c1 = colors[0];
+        const c2 = (c1 && colors.find(c => dist(c, c1) > 95)) || colors[Math.floor(colors.length * 0.5)] || c1;
+        const c3 = (c1 && colors.find(c => dist(c, c1) > 95 && dist(c, c2) > 95)) || c2;
+        if (c1) applyPalette([c1.r, c1.g, c1.b], [c2.r, c2.g, c2.b], [c3.r, c3.g, c3.b]);
       } catch (_) {
         // The artwork still provides a blurred tint if its server disallows canvas reads.
       }
@@ -101,7 +120,7 @@
     if (sleeveArt) sleeveArt.src = track.dataset.cover;
     if (backdropArt) backdropArt.src = track.dataset.cover;
     dialog.style.setProperty('--artwork', `url("${track.dataset.cover}")`);
-    tintFromCover(track.dataset.cover);
+    tintFromCover(track.dataset.cover, track.dataset.song);
     art.onload = () => art.classList.add('is-in');
     title.textContent = track.querySelector('.track__song').textContent;
     artist.textContent = track.querySelector('.track__artist').textContent;
@@ -113,7 +132,7 @@
     if (play) playPreview();
   };
 
-  if (tracks.length) tintFromCover(tracks[0].dataset.cover);
+  if (tracks.length) tintFromCover(tracks[0].dataset.cover, tracks[0].dataset.song);
 
   opener.addEventListener('click', () => {
     setTrack(current);

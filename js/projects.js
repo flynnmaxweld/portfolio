@@ -199,7 +199,20 @@
     glideTo(scrollY + (target - raw) * G.step, 420 + 360 * Math.abs(target - raw));
   }
 
+  function syncWorkEntrance() {
+    const y = Math.max(0, window.scrollY || 0);
+    const vh = G.vh || innerHeight || 800;
+    const headT = smooth(vh * 0.14, vh * 0.52, y);
+    const stackT = smooth(vh * 0.22, vh * 0.62, y);
+    section.style.setProperty("--work-head-o", headT.toFixed(3));
+    section.style.setProperty("--work-head-y", `${((1 - headT) * 24).toFixed(1)}px`);
+    section.style.setProperty("--work-stack-o", stackT.toFixed(3));
+    section.style.setProperty("--work-stack-y", `${((1 - stackT) * 32).toFixed(1)}px`);
+    section.style.setProperty("--work-stack-s", (0.975 + stackT * 0.025).toFixed(4));
+  }
+
   function onScroll() {
+    syncWorkEntrance();
     if (!workNear && !raf) return;
     kick();
     clearTimeout(restTimer);
@@ -254,4 +267,5 @@
 
   measure();
   place(progress());
+  syncWorkEntrance();
 })();

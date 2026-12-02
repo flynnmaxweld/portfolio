@@ -10,7 +10,6 @@
   const picture = story.querySelector('[data-meet-pic]');
   const portrait = story.querySelector('[data-portrait]');
   const copy = story.querySelector('[data-meet-text]');
-  const character = story.querySelector('[data-story-me]');
   if (!lines.length || !stage) return;
 
   const desktop = matchMedia('(min-width: 761px)');
@@ -53,10 +52,6 @@
       label.style.removeProperty('opacity');
       meet.style.removeProperty('visibility');
       picture.style.removeProperty('transform');
-      if (character) {
-        character.style.removeProperty('opacity');
-        character.style.removeProperty('transform');
-      }
       if (copy) {
         copy.style.removeProperty('opacity');
         copy.style.removeProperty('transform');
@@ -121,11 +116,6 @@
     meet.style.visibility = reveal > 0 ? '' : 'hidden';
     picture.style.transform = `translate3d(0, ${((1 - reveal) * height * .55).toFixed(1)}px, 0)`;
     if (portrait) portrait.classList.toggle('is-in', reveal > .85);
-    if (character) {
-      const amount = out(range(p, .42, .62));
-      character.style.opacity = amount.toFixed(3);
-      character.style.transform = `translate3d(0, ${((1 - amount) * 18).toFixed(2)}%, 0) scale(${(.92 + amount * .08).toFixed(4)})`;
-    }
     if (copy) {
       const amount = out(range(p, .38, .58));
       copy.style.opacity = amount.toFixed(3);
