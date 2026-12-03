@@ -3,8 +3,10 @@
   "version": "1.0.0",
   "description": "Portfolio of Flynn Maxwel D, Computer Science Engineering student building thoughtful systems in AI, robotics, and creative technology.",
   "scripts": {
-    "start": "npx serve . -l 3000",
-    "dev": "npx serve . -l 3000"
+    "sync:photos": "node tools/sync-photos.cjs",
+    "watch:photos": "node tools/sync-photos.cjs --watch",
+    "start": "node tools/sync-photos.cjs && npx serve . -l 3000",
+    "dev": "node tools/sync-photos.cjs && npx serve . -l 3000"
   },
   "keywords": ["portfolio", "ai", "robotics", "systems", "design"],
   "author": "Flynn Maxwel D",

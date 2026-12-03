@@ -31,6 +31,43 @@
   };
   // the address as plain text, for anyone without a mail app
   document.querySelectorAll("[data-email-plain]").forEach((el) => (el.textContent = LINKS.email));
+
+  // live IST local time in Coimbatore
+  const localTimeEl = foot.querySelector("[data-local-time]");
+  if (localTimeEl) {
+    const syncTime = () => {
+      try {
+        const formatted = new Intl.DateTimeFormat("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }).format(new Date());
+        localTimeEl.textContent = `· ${formatted} IST`;
+      } catch (_) {}
+    };
+    syncTime();
+    setInterval(syncTime, 30000);
+  }
+
+  // one-tap copy email pill
+  const copyBtn = foot.querySelector("[data-copy-email]");
+  const copyLabel = foot.querySelector("[data-copy-label]");
+  if (copyBtn && copyLabel) {
+    let copyTimer = 0;
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(LINKS.email);
+        copyBtn.classList.add("is-copied");
+        copyLabel.textContent = "Copied ✓";
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          copyBtn.classList.remove("is-copied");
+          copyLabel.textContent = "Copy";
+        }, 2000);
+      } catch (_) {}
+    });
+  }
   // the footer's links, and the phone menu's
   document.querySelectorAll("[data-link]").forEach((a) => {
     const kind = a.dataset.link;
