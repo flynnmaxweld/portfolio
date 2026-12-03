@@ -283,7 +283,7 @@
       image.classList.add('is-in');
     }
     media.replaceChildren(image);
-    count.textContent = `${String(position + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+    if (count) count.textContent = '';
     const dev = image.dataset.device || '';
     const set = image.dataset.settings || '';
     if (deviceRow && deviceVal) {

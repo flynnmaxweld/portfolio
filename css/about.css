@@ -1157,11 +1157,11 @@ html:has(.songs[open]) { overflow: hidden; }
   position: relative;
   z-index: 1;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  gap: clamp(20px, 3vw, 44px);
+  width: 100%;
   max-width: min(92vw, 1280px);
-  padding-bottom: 44px;
+  padding: clamp(44px, 6vh, 72px) clamp(16px, 5vw, 72px) clamp(84px, 11vh, 108px);
 }
 .gallery__media {
   position: relative;
@@ -1176,13 +1176,11 @@ html:has(.songs[open]) { overflow: hidden; }
   display: block;
   width: auto;
   height: auto;
-  max-width: min(68vw, 960px);
-  max-height: 74svh;
+  max-width: min(88vw, 1200px);
+  max-height: 78svh;
   object-fit: contain;
   border-radius: 4px;
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 36px 88px -20px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 40px 110px -24px rgba(0, 0, 0, 0.9);
 }
 .gallery::after {
   content: "";
@@ -1195,14 +1193,7 @@ html:has(.songs[open]) { overflow: hidden; }
   pointer-events: none;
 }
 .gallery__aside {
-  flex: none;
-  width: 210px;
-  padding-left: 18px;
-  border-left: 1px solid rgba(236, 234, 228, 0.14);
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  color: #ECEAE4;
+  display: none;
 }
 .gallery__aside .gallery__counter {
   position: static;
